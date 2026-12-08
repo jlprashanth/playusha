@@ -9,6 +9,7 @@ import { Icon } from '../ui/Icon';
 import { TextArea } from '../ui/TextArea';
 import { HintLadder } from './HintLadder';
 import { checkCode } from './validate';
+import { strings } from '../i18n/strings';
 
 interface Props {
   step: DoStepData;
@@ -54,9 +55,13 @@ function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean
   const [attempt, setAttempt] = useState(0);
 
   const onCheck = () => {
+    setAttempt((a) => a + 1);
+    if (step.task === 'fix' && code.trim() === initial.trim()) {
+      setAlmost(strings.fixUnchanged);
+      return;
+    }
     const r = checkCode(code, step.check);
     if (r.result === 'empty') return;
-    setAttempt((a) => a + 1);
     if (r.result === 'pass') {
       setAlmost(null);
       setPassed(true);

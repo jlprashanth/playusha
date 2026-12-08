@@ -93,6 +93,10 @@ export const strings = {
     en: 'Now type it into the box yourself. Writing it with your own hands is part of how it sticks.',
     te: 'Ippudu box lo nuvve type cheyyi. Nee chethitho raayadam valle gurthuntundi.',
   },
+  fixUnchanged: {
+    en: "Nothing has changed yet. Read the code line by line and find the one that looks different from the others.",
+    te: "Inka emi maarchaledu. Code ni line by line chadivi, migatha vaatiki different ga unna line ni kanipettu.",
+  },
   almostGeneric: { en: 'Almost — look at this part again.', te: 'Daggaraki vachav — ee part inkosari chudu.' },
 
   /* Say it back */
