@@ -123,7 +123,8 @@ export default defineLesson({
 
 What she types is **normalised** before matching (`src/lesson/validate.ts`), so phone keyboards don't work against her:
 
-- iOS smart quotes `‘ ’ “ ”`, and `"` and `` ` ``, all become `'`
+- iOS smart quotes `‘ ’ “ ”` and `"` become `'`
+- a backtick string with no `${…}` becomes a `'…'` string (it means the same thing); a real template literal with `${…}` **keeps its backticks**, so a lesson can ask for one and match it with `` /`\$\{baseURL\}\/login`/ ``
 - iOS smart dashes `—` / `–` become `--` (iOS turns `--headed` into `—headed`)
 - runs of spaces collapse to one, spaces around line breaks are removed, trailing `;` is dropped, and a leading `$ ` is dropped
 
@@ -159,6 +160,7 @@ npm run dev             # http://localhost:5173/playusha/
 npm run check:content   # content and tone checker
 npm run build           # typecheck + production build to dist/
 npm run preview         # serve dist/ at http://localhost:4173/playusha/
+npm run test:unit       # node:test unit tests in tests/ (normalisation, gym parser/engine)
 npm run test:e2e        # Playwright smoke test of the app (iPhone + desktop)
 ```
 
@@ -185,7 +187,7 @@ IndexedDB (`idb`), database `playusha`:
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs on every push to `main`: it runs `npm ci`, then `check:content`, then `build`, then deploys to GitHub Pages.
+`.github/workflows/deploy.yml` runs on every push to `main`: it runs `npm ci`, then `check:content`, `test:unit` and `build`, then installs Chromium and runs the e2e tests (`--project=desktop`; the `iphone` project needs WebKit and runs locally), and only then deploys to GitHub Pages.
 
 One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 

@@ -30,8 +30,16 @@ jobs:
       # Tone, bilingual completeness, 5-step loop shape, Do-step answers
       - run: npm run check:content
 
+      # Pure-logic tests: answer normalisation, the locator gym's parser and engine
+      - run: npm run test:unit
+
       # Typecheck + production build (base: /playusha/)
       - run: npm run build
+
+      # End-to-end tests against the production build. Only Chromium is
+      # installed here, so only the `desktop` project runs in CI.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --project=desktop
 
       - uses: actions/configure-pages@v5
 
