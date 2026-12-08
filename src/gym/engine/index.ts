@@ -32,3 +32,4 @@ export function evaluateLocator(root: Element | ShadowRoot | Document, input: st
     return { ok: false, kind: 'internal', message: say('internalError'), start: 0, end: input.length };
   }
 }
+export { judge, whyNothing, type Verdict } from './judge';

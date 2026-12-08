@@ -224,6 +224,96 @@ export const gymMessages = {
     en: "Almost — the browser could not read `{sel}` as a CSS selector. Check the brackets and quotes inside it.",
     te: 'Daggaraki vachav — browser `{sel}` ni CSS selector ga chadavaledu. Daani lopala brackets, quotes chudu.',
   },
+  /* ---------- Judging what it matched ---------- */
+  judgeStrictIncludes: {
+    en: 'Almost — strict mode stopped this one. It matched {n} elements, and `.click()` needs exactly one. Your target is in there: it is number {pos}. Narrow it down to just that one.',
+    te: 'Daggaraki vachav — strict mode ikkada aapesindi. Idi {n} elements ni match chesindi, kaani `.click()` ki exactly okkati kaavali. Nee target andulo undi: number {pos}. Daanni okkadaanike narrow cheyyi.',
+  },
+  judgeStrictExcludes: {
+    en: 'Almost — strict mode stopped this one. It matched {n} elements, and `.click()` needs exactly one. None of these is the one the task asks for, so look at the page again for what makes that one different.',
+    te: 'Daggaraki vachav — strict mode ikkada aapesindi. Idi {n} elements ni match chesindi, kaani `.click()` ki exactly okkati kaavali. Task adigindi veetilo ledu — page ni malli chudu, aa element ni vere vaatinunchi edi veru chesthundo.',
+  },
+  judgeOneOther: {
+    en: 'Strict mode is happy — exactly one match — but it is `{preview}`, not the one the task asks for.',
+    te: 'Strict mode ki ok — exactly okka match — kaani adi `{preview}`, task adigindi kaadu.',
+  },
+  judgeNone: {
+    en: 'No elements matched `{locator}`.',
+    te: '`{locator}` ki edi match avvaledu.',
+  },
+  judgeCountSubset: {
+    en: 'Almost — that matched {got} of the {want}. Look at what is different about the other {missing}.',
+    te: 'Daggaraki vachav — {want} lo {got} match ayyayi. Migilina {missing} lo emi veru undo chudu.',
+  },
+  judgeCountSuperset: {
+    en: 'Almost — that matched all {want}, plus {extra} more. The extra ones are outlined in a different colour.',
+    te: 'Daggaraki vachav — {want} anni match ayyayi, inka {extra} extra kuda. Extra vaatiki vere colour outline undi.',
+  },
+  judgeCountPartial: {
+    en: 'Almost — that matched {got}: {hit} of the {want} the task asks for, plus {extra} it does not ask for.',
+    te: 'Daggaraki vachav — idi {got} match chesindi: task adigina {want} lo {hit}, inka task adagani {extra}.',
+  },
+
+  /* ---------- Why nothing matched (facts, not verdicts) ---------- */
+  diagFirstStep: {
+    en: '`{step}` found nothing on this page.',
+    te: '`{step}` ki ee page lo emi dorakaledu.',
+  },
+  diagInside: {
+    en: '`{before}` found {count}; then `.{step}` found nothing inside them.',
+    te: '`{before}` ki {count} dorikayi; tarvatha `.{step}` ki vaati lopala emi dorakaledu.',
+  },
+  diagFilter: {
+    en: '`{before}` found {count}; then `.{step}` kept none of them.',
+    te: '`{before}` ki {count} dorikayi; tarvatha `.{step}` vaatilo okkatini kuda unchaledu.',
+  },
+  diagNth: {
+    en: '`{before}` found {count}, so `.{step}` points past the end. Counting starts at 0.',
+    te: '`{before}` ki {count} dorikayi, anduke `.{step}` end ni daati veltundi. Counting 0 nundi start avuthundi.',
+  },
+  diagRoleNone: {
+    en: "Nothing here has the role `'{role}'`.",
+    te: "Ikkada `'{role}'` role unnadi edi ledu.",
+  },
+  diagRoleName: {
+    en: "Here there {count} with role `'{role}'`, but none whose accessible name contains `'{name}'`.",
+    te: "Ikkada `'{role}'` role tho {countTe} unnayi, kaani evvari accessible name lo `'{name}'` ledu.",
+  },
+  diagExact: {
+    en: 'With `exact: true` the whole text has to match, capitals included. Without it, {count} would match.',
+    te: '`exact: true` unte full text match avvali, capitals tho saha. Adi lekunda {count} match avthayi.',
+  },
+  diagTextNone: {
+    en: "No element's text contains `'{value}'` here.",
+    te: "Ikkada ye element text lo `'{value}'` ledu.",
+  },
+  diagLabelNone: {
+    en: "No label, aria-label or aria-labelledby text contains `'{value}'` here. A placeholder is not a label.",
+    te: "Ikkada ye label, aria-label leda aria-labelledby text lo `'{value}'` ledu. Placeholder label kaadu.",
+  },
+  diagAttrNone: {
+    en: "No `{attr}` attribute contains `'{value}'` here.",
+    te: "Ikkada ye `{attr}` attribute lo `'{value}'` ledu.",
+  },
+  diagTestIdNone: {
+    en: "No element has `data-testid` exactly `'{value}'`. Test ids always match the whole id.",
+    te: "Ye element ki `data-testid` exactly `'{value}'` ledu. Test ids eppudu full id ne match chesthayi.",
+  },
+  diagCssNone: {
+    en: 'The CSS selector `{sel}` matched nothing here.',
+    te: 'CSS selector `{sel}` ki ikkada edi match avvaledu.',
+  },
+
+  /* ---------- "Worth knowing" after a pass: facts about the page or Playwright ---------- */
+  noteNth: {
+    en: 'Worth knowing: `.{method}()` picks by position, so it depends on the order on the page. If these were sorted differently, the same locator would point at a different element. Text or a role name that belongs to the element stays with it.',
+    te: 'Telusukovalsindi: `.{method}()` position batti pick chesthundi, anduke page meedi order meeda depend avuthundi. Ivi vere order lo unte, ade locator vere element ni chupisthundi. Element ki sontha text leda role name daanitho ne untayi.',
+  },
+  noteCss: {
+    en: 'Worth knowing: `{part}` comes from how this page is built and styled, and a redesign can change it without anything changing for the user. Roles, names and text are what the user sees.',
+    te: 'Telusukovalsindi: `{part}` ee page ni ela build/style chesaro daani nundi vasthundi — user ki emi maarakapoyina redesign lo adi maaripovachu. Roles, names, text — ivi user chuse vi.',
+  },
+
   internalError: {
     en: 'The gym tripped over that one — that is on the gym, not your locator. Try writing it a slightly different way.',
     te: 'Gym ikkada tadabadindi — adi gym problem, nee locator di kaadu. Konchem vere laaga raasi chudu.',
