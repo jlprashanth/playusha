@@ -1,0 +1,38 @@
+import type { Lesson, Module } from '../content/types';
+import type { LessonProgress } from '../storage/db';
+
+export type ModuleAccess = { state: 'open' } | { state: 'locked'; after: number } | { state: 'soon' };
+
+/**
+ * Module N opens when every lesson in module N-1 has ANY status: "got it"
+ * or "coming back to this". Coming back never blocks her.
+ * Modules with no lessons yet are "coming soon".
+ */
+export function moduleAccess(modules: Module[], progress: Record<string, LessonProgress>): Record<string, ModuleAccess> {
+  const out: Record<string, ModuleAccess> = {};
+  modules.forEach((m, i) => {
+    if (m.lessons.length === 0) {
+      out[m.id] = { state: 'soon' };
+      return;
+    }
+    const prev = modules[i - 1];
+    const prevFinished = !prev || (prev.lessons.length > 0 && prev.lessons.every((l) => progress[l.id]));
+    const prevOpen = !prev || out[prev.id]?.state === 'open';
+    out[m.id] = prevFinished && prevOpen ? { state: 'open' } : { state: 'locked', after: prev.number };
+  });
+  return out;
+}
+
+/** The first lesson, in an open module, that she hasn't finished yet. */
+export function nextUp(
+  modules: Module[],
+  progress: Record<string, LessonProgress>,
+  access: Record<string, ModuleAccess>,
+): { module: Module; lesson: Lesson; index: number } | undefined {
+  for (const module of modules) {
+    if (access[module.id]?.state !== 'open') continue;
+    const index = module.lessons.findIndex((l) => !progress[l.id]);
+    if (index >= 0) return { module, lesson: module.lessons[index], index };
+  }
+  return undefined;
+}

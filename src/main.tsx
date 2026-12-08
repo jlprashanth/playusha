@@ -4,6 +4,7 @@ import '@fontsource-variable/roboto-flex/wdth.css';
 import './theme/global.css';
 import './ui/ui.css';
 import './lesson/lesson.css';
+import './screens/screens.css';
 import { App } from './App';
 import { LanguageProvider, loadInitialLang } from './i18n/LanguageContext';
 import { ProgressProvider } from './storage/ProgressContext';
