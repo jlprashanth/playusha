@@ -59,6 +59,8 @@ interface CodeBlockProps {
   copyable?: boolean;
   /** Visual tag shown at the top, e.g. "Selenium (Java)". */
   tag?: string;
+  /** Wrap long lines (hanging indent) instead of scrolling sideways. */
+  wrap?: boolean;
 }
 
 export function CodeBlock({
@@ -67,6 +69,7 @@ export function CodeBlock({
   filename,
   copyable,
   tag,
+  wrap,
 }: CodeBlockProps) {
   const { ui } = useLang();
   const [copied, setCopied] = useState(false);
@@ -83,7 +86,7 @@ export function CodeBlock({
 
   const header = filename || tag || copyable;
   return (
-    <figure className={`code code--${lang}`}>
+    <figure className={`code code--${lang}${wrap ? ' code--wrap' : ''}`}>
       {header && (
         <figcaption className="code__header">
           <span className="code__name t-label-medium">
@@ -102,14 +105,37 @@ export function CodeBlock({
       <Highlight code={code.replace(/\n$/, '')} language={PRISM_LANG[lang]} theme={tokenTheme}>
         {({ tokens, getLineProps, getTokenProps }) => (
           <pre className="code__pre" tabIndex={0}>
-            {tokens.map((line, i) => (
-              <div key={i} {...getLineProps({ line })}>
-                {lang === 'bash' && <span className="code__prompt" aria-hidden="true">$ </span>}
-                {line.map((token, key) => (
-                  <span key={key} {...getTokenProps({ token })} />
-                ))}
-              </div>
-            ))}
+            {tokens.map((line, i) => {
+              // In wrap mode the line's own indent becomes padding, so wrapped
+              // continuation lines hang 2ch deeper than the line they belong to.
+              let indent = 0;
+              let shown = line;
+              if (wrap) {
+                const lead = line.map((t) => t.content).join('').match(/^ */)?.[0].length ?? 0;
+                indent = lead;
+                let drop = lead;
+                shown = line
+                  .map((t) => {
+                    const cut = Math.min(drop, t.content.length - t.content.trimStart().length);
+                    drop -= cut;
+                    return { ...t, content: t.content.slice(cut) };
+                  })
+                  .filter((t) => t.content !== '');
+              }
+              const lineProps = getLineProps({ line });
+              return (
+                <div
+                  key={i}
+                  {...lineProps}
+                  style={wrap ? { ...lineProps.style, paddingLeft: `${indent + 2}ch`, textIndent: '-2ch' } : lineProps.style}
+                >
+                  {lang === 'bash' && <span className="code__prompt" aria-hidden="true">$ </span>}
+                  {shown.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </div>
+              );
+            })}
           </pre>
         )}
       </Highlight>

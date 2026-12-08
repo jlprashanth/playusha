@@ -123,16 +123,37 @@
 }
 
 /* ---------- Selenium bridge ---------- */
+/* Stacked by default; side-by-side only when the container itself is wide
+   enough (container query, not viewport). Code wraps, never scrolls. */
 .bridge {
+  container-type: inline-size;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
-@media (min-width: 720px) {
-  .bridge {
+.bridge__grid {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+.bridge__grid > .code {
+  min-width: 0;
+}
+.bridge .code__pre {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 13px;
+  line-height: 20px;
+}
+.bridge .code__tag {
+  font-size: 14px;
+}
+.bridge__note {
+  max-width: var(--pl-prose-max);
+}
+@container (min-width: 780px) {
+  .bridge__grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .bridge__note {
-    grid-column: 1 / -1;
   }
 }
 

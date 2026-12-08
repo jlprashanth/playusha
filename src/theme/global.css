@@ -126,10 +126,12 @@ pre {
 }
 .t-body {
   font: var(--md-sys-typescale-body-large);
+  max-width: var(--pl-prose-max);
   letter-spacing: 0.25px;
 }
 .t-reading {
   font: var(--pl-typescale-reading);
+  max-width: var(--pl-prose-max);
 }
 .t-body-medium {
   font: var(--md-sys-typescale-body-medium);

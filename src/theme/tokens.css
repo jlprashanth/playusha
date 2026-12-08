@@ -141,8 +141,15 @@
 
   /* ---------- Layout ---------- */
   --pl-content-max: 640px;
+  --pl-prose-max: 68ch;
   --pl-gutter: 16px;
   --pl-touch-min: 48px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --pl-content-max: 840px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
