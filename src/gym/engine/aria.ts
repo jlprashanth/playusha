@@ -19,19 +19,56 @@ function styleOf(el: Element): CSSStyleDeclaration | undefined {
 }
 
 export function ariaRole(el: Element): string | null {
+  // Corrections apply to IMPLICIT roles only; an explicit role="…" goes to
+  // dom-accessibility-api unchanged.
+  if (!el.hasAttribute('role')) {
+    switch (el.nodeName) {
+      // CORRECTION 1. Playwright maps <p> to 'paragraph' (ARIA 1.3);
+      // dom-accessibility-api gives no role. Parity: getByRole('paragraph').
+      case 'P':
+        return 'paragraph';
+      // CORRECTION 2. Playwright gives <form> the 'form' role only when it has
+      // an explicit accessible name (aria-label / aria-labelledby);
+      // dom-accessibility-api always does. Parity: getByRole('form').
+      case 'FORM':
+        return el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby') ? 'form' : null;
+      // CORRECTION 3. Playwright treats <input type=password> as 'textbox';
+      // dom-accessibility-api gives no role. Parity: getByRole('textbox').
+      case 'INPUT':
+        if ((el as HTMLInputElement).type === 'password') return 'textbox';
+        break;
+    }
+  }
   return getRole(el);
 }
+
+/** Input types where Playwright falls back to the placeholder for the name. */
+const PLACEHOLDER_NAMED = ['text', 'password', 'number', 'search', 'tel', 'email', 'url'];
 
 export function accessibleName(el: Element): string {
   const view = el.ownerDocument.defaultView!;
   // jsdom (used by the content checker) cannot compute pseudo-element styles
   const supportsPseudo = !/jsdom/i.test(view.navigator?.userAgent ?? '');
-  return normalizeWhiteSpace(
+  const name = normalizeWhiteSpace(
     computeAccessibleName(el, {
       getComputedStyle: view.getComputedStyle.bind(view),
       computedStyleSupportsPseudoElements: supportsPseudo,
     }),
   );
+  if (name) return name;
+  // CORRECTION 4. For an unlabelled text-like input or textarea, Playwright
+  // uses the title, or failing that the placeholder, as the accessible name;
+  // dom-accessibility-api gives ''. Parity:
+  // getByRole('searchbox', { name: 'Search products' }).
+  const usesPlaceholder =
+    (el.nodeName === 'INPUT' && PLACEHOLDER_NAMED.includes((el as HTMLInputElement).type)) || el.nodeName === 'TEXTAREA';
+  const unlabelled =
+    !el.hasAttribute('aria-labelledby') &&
+    !(el.getAttribute('aria-label') ?? '').trim() &&
+    !((el as HTMLInputElement).labels?.length);
+  if (usesPlaceholder && unlabelled)
+    return normalizeWhiteSpace(el.getAttribute('title') || el.getAttribute('placeholder') || '');
+  return name;
 }
 
 /* ---------- Ported from Playwright: isElementHiddenForAria ---------- */

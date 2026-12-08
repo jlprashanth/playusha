@@ -1,5 +1,6 @@
 import { ariaChecked, ariaDisabled, ariaLevel, ariaRole, accessibleName, isHiddenForAria } from './aria';
 import type { Locator, Step } from './build';
+import { compounds, scopedSelector, splitSelectorList } from './css';
 import { GymInputError } from './errors';
 import { say } from './messages';
 import { elementMatchesText, elementText, normalizeWhiteSpace, textMatcher, type TextCache } from './text';
@@ -101,9 +102,14 @@ function runStep(ctx: Ctx, step: Exclude<Step, { kind: 'nth' }>, scope: Scope): 
       return Array.from(scope.querySelectorAll('[data-testid]')).filter((el) => el.getAttribute('data-testid') === step.value);
 
     case 'css': {
-      if (scope === ctx.root) checkPageLevelCss(ownerDocument(ctx.root), step.selector, step.span);
+      const pageLevel = scope === ctx.root;
+      if (pageLevel) checkPageLevelCss(ownerDocument(ctx.root), step.selector, step.span);
       try {
-        return Array.from(scope.querySelectorAll(step.selector));
+        // Chained: every part of the selector must match inside the scope
+        // element (Playwright's rule; native querySelectorAll would also let
+        // ancestors outside the scope match). Found by the parity test:
+        // locator('tbody').locator('table button') matches nothing in Playwright.
+        return Array.from(scope.querySelectorAll(pageLevel ? step.selector : scopedSelector(step.selector)));
       } catch {
         throw new GymInputError('syntax', say('cssInvalid', { sel: step.selector }), step.span.start, step.span.end);
       }
@@ -160,22 +166,33 @@ function labelsOf(ctx: Ctx, el: Element) {
 }
 
 /**
- * A page-level CSS selector that would match <html>, <head> or <body> in a
- * real page cannot be reproduced here (the mock page has none of them), so
- * it is refused rather than silently giving a different answer. Checked
- * against an empty real document.
+ * In a real page, a page-level selector can match <html>, <head> or <body>,
+ * or use them as ancestors (`:not(main) > header` matches because <body> is
+ * not <main>). The mock page has none of them, so any selector where one of
+ * them could take part is refused rather than silently answered differently.
+ * Checked against an empty real document: the whole selector must not match
+ * them, and no ancestor/sibling part of it may match them either.
  */
 function checkPageLevelCss(doc: Document, selector: string, span: { start: number; end: number }) {
   const blank = doc.implementation.createHTMLDocument('');
-  let hits: Element[];
+  const structural = [blank.body, blank.documentElement, blank.head, ...Array.from(blank.head.children)];
+  const refuse = (el: Element): never => {
+    throw new GymInputError('unsupported', say('cssRoot', { tag: `<${el.nodeName.toLowerCase()}>` }), span.start, span.end);
+  };
   try {
-    hits = Array.from(blank.querySelectorAll(selector));
-  } catch {
+    const hit = Array.from(blank.querySelectorAll(selector)).find((e) => structural.includes(e));
+    if (hit) refuse(hit);
+    for (const complex of splitSelectorList(selector)) {
+      const parts = compounds(complex);
+      for (const part of parts.slice(0, -1)) {
+        const el = structural.find((s) => s.matches(part));
+        if (el) refuse(el);
+      }
+    }
+  } catch (e) {
+    if (e instanceof GymInputError) throw e;
     throw new GymInputError('syntax', say('cssInvalid', { sel: selector }), span.start, span.end);
   }
-  const structural = hits.find((e) => ['HTML', 'HEAD', 'BODY', 'TITLE'].includes(e.nodeName));
-  if (structural)
-    throw new GymInputError('unsupported', say('cssRoot', { tag: `<${structural.nodeName.toLowerCase()}>` }), span.start, span.end);
 }
 
 function ownerDocument(s: Scope): Document {
