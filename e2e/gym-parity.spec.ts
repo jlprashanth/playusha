@@ -2,6 +2,7 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 import { buildSync } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { mockPages } from '../src/content/gym/pages';
+import { alsoWorks, practice } from '../src/content/gym/practice';
 import type { MockPageId } from '../src/content/types';
 import { buildLocator, type Step } from '../src/gym/engine/build';
 
@@ -252,7 +253,10 @@ for (const id of Object.keys(mockPages) as MockPageId[]) {
     await page.evaluate((pageId) => window.__gym.mount(pageId), id);
 
     const generated: string[] = await page.evaluate(() => window.__gym.corpus());
-    const corpus = [...new Set([...generated, ...HANDWRITTEN[id]])];
+    const challenges = practice
+      .filter((c) => c.do.page === id)
+      .flatMap((c) => [c.do.hints[2].code!, ...(alsoWorks[c.id] ?? [])]);
+    const corpus = [...new Set([...generated, ...HANDWRITTEN[id], ...challenges])];
 
     const mismatches: string[] = [];
     let compared = 0;

@@ -48,6 +48,15 @@ export function HomeScreen() {
           </a>
         )}
 
+        <a className="practice-home" href={href({ name: 'practice' })} data-testid="practice-card">
+          <Icon name="code" />
+          <span className="practice-home__text">
+            <span className="t-title">{ui('practiceHomeTitle')}</span>
+            <span className="t-body-medium">{ui('practiceHomeBody')}</span>
+          </span>
+          <Icon name="chevronRight" />
+        </a>
+
         <ol className="modules" aria-label="Modules">
           {curriculum.map((m) => {
             const a = access[m.id];

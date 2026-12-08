@@ -6,19 +6,27 @@ import { useEffect, useState } from 'react';
  *   #/              home
  *   #/m/<moduleId>  module
  *   #/l/<lessonId>  lesson
+ *   #/practice      locator gym challenges
+ *   #/practice/<id> one challenge
  */
-export type Route = { name: 'home' } | { name: 'module'; id: string } | { name: 'lesson'; id: string };
+export type Route =
+  | { name: 'home' }
+  | { name: 'module'; id: string }
+  | { name: 'lesson'; id: string }
+  | { name: 'practice'; id?: string };
 
 export function parseHash(hash: string): Route {
   const [, kind, id] = hash.replace(/^#/, '').split('/');
   if (kind === 'm' && id) return { name: 'module', id: decodeURIComponent(id) };
   if (kind === 'l' && id) return { name: 'lesson', id: decodeURIComponent(id) };
+  if (kind === 'practice') return id ? { name: 'practice', id: decodeURIComponent(id) } : { name: 'practice' };
   return { name: 'home' };
 }
 
 export function href(route: Route): string {
   if (route.name === 'module') return `#/m/${encodeURIComponent(route.id)}`;
   if (route.name === 'lesson') return `#/l/${encodeURIComponent(route.id)}`;
+  if (route.name === 'practice') return route.id ? `#/practice/${encodeURIComponent(route.id)}` : '#/practice';
   return '#/';
 }
 

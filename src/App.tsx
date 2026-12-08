@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { curriculum, findLesson } from './content';
 import { useLang } from './i18n/LanguageContext';
+import { strings } from './i18n/strings';
 import { LessonPlayer } from './lesson/LessonPlayer';
 import { navigate, useRoute } from './router';
 import { HomeScreen } from './screens/HomeScreen';
 import { ModuleScreen } from './screens/ModuleScreen';
+import { PracticeScreen } from './screens/PracticeScreen';
 import { moduleAccess } from './screens/unlock';
 import { useProgress } from './storage/ProgressContext';
 
@@ -20,6 +22,10 @@ export function App() {
 
   if (route.name === 'home') {
     page = <HomeScreen />;
+  } else if (route.name === 'practice') {
+    // Practice is open from day one and keeps no progress.
+    page = <PracticeScreen key={route.id ?? 'list'} id={route.id} />;
+    title = `${t(strings.practiceTitle)} · Playusha`;
   } else if (route.name === 'module') {
     const module = curriculum.find((m) => m.id === route.id);
     if (module && access[module.id]?.state === 'open') {
@@ -52,6 +58,6 @@ export function App() {
   }, [redirectHome]);
 
   // Wait for progress before deciding what's locked, to avoid a flash of locked content.
-  if (!ready && route.name !== 'home') return null;
+  if (!ready && route.name !== 'home' && route.name !== 'practice') return null;
   return <div className="app">{page}</div>;
 }
