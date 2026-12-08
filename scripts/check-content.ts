@@ -75,7 +75,7 @@ function walk(value: unknown, path: string) {
 
 /* ---------- Positional words in the Selenium bridge note ---------- */
 
-const POSITIONAL = /(right|left|above|below|side[ -]by[ -]side|pakkana|kinda|paina)/i;
+const POSITIONAL = /\b(right|left|above|below|side[ -]by[ -]side|pakkana|kinda|paina)\b/i;
 
 function checkBridgeNote(where: string, note: Bi) {
   for (const lang of ['en', 'te'] as const) {
