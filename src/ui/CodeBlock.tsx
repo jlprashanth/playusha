@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Highlight, Prism, type PrismTheme } from 'prism-react-renderer';
 import { Icon } from './Icon';
+import { useLang } from '../i18n/LanguageContext';
 
 // prism-react-renderer ships TypeScript but not Java; add a small Java grammar.
 const P = Prism as unknown as {
@@ -56,8 +57,6 @@ interface CodeBlockProps {
   filename?: string;
   /** Show a copy button. Real-task commands and files always have one. */
   copyable?: boolean;
-  copyLabel?: string;
-  copiedLabel?: string;
   /** Visual tag shown at the top, e.g. "Selenium (Java)". */
   tag?: string;
 }
@@ -67,10 +66,9 @@ export function CodeBlock({
   lang = 'ts',
   filename,
   copyable,
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
   tag,
 }: CodeBlockProps) {
+  const { ui } = useLang();
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -91,12 +89,12 @@ export function CodeBlock({
           <span className="code__name t-label-medium">
             {tag && <span className="code__tag">{tag}</span>}
             {filename}
-            {!filename && !tag && lang === 'bash' && 'Terminal'}
+            {!filename && !tag && lang === 'bash' && ui('terminal')}
           </span>
           {copyable && (
             <button type="button" className="code__copy t-label" onClick={onCopy} aria-live="polite">
               <Icon name={copied ? 'check' : 'copy'} size={18} />
-              {copied ? copiedLabel : copyLabel}
+              {copied ? ui('copied') : ui('copy')}
             </button>
           )}
         </figcaption>

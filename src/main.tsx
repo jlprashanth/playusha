@@ -1,23 +1,26 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/roboto-flex/wdth.css';
 import './theme/global.css';
 import './ui/ui.css';
-import { Button } from './ui/Button';
-import { Card } from './ui/Card';
-import { CodeBlock } from './ui/CodeBlock';
-import { Shape } from './ui/Shape';
+import { App } from './App';
+import { LanguageProvider, loadInitialLang } from './i18n/LanguageContext';
+import { ProgressProvider } from './storage/ProgressContext';
+import { requestPersistence } from './storage/db';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <main className="page">
-      <h1 className="t-display">Playusha</h1>
-      <Card accent="tertiary">
-        <Shape name="cookie" size={56} fill="var(--card-strong)" color="var(--md-sys-color-on-tertiary)">
-          1
-        </Shape>
-      </Card>
-      <CodeBlock code={"npx playwright test"} lang="bash" copyable />
-      <Button>Next</Button>
-    </main>
-  </StrictMode>,
-);
+async function boot() {
+  // Read the saved language before the first paint, so there is no flash of the wrong language.
+  const lang = await loadInitialLang();
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <LanguageProvider initial={lang}>
+        <ProgressProvider>
+          <App />
+        </ProgressProvider>
+      </LanguageProvider>
+    </StrictMode>,
+  );
+  void requestPersistence();
+}
+
+void boot();
