@@ -42,8 +42,8 @@ export const practice: PracticeChallenge[] = [
         },
       ],
       success: {
-        en: 'That matched the Sign in button and nothing else. Role plus name is the habit to build.',
-        te: 'Idi Sign in button ni matrame match chesindi. Role plus name — ide alavaatu chesukovali.',
+        en: 'That matched the Sign in button and nothing else. Role plus name finds a button the way a user, or a screen reader, does.',
+        te: 'Idi Sign in button ni matrame match chesindi. Role plus name user, screen reader button ni ela kanukkuntaro alaage kanukkuntundi.',
       },
     },
   },
@@ -301,8 +301,8 @@ export const practice: PracticeChallenge[] = [
         },
       ],
       success: {
-        en: 'Exactly one button, on the Wireless Headphones card. Narrow to the container, then find inside it: you will use this pattern constantly.',
-        te: 'Exactly okka button, Wireless Headphones card meeda. Mundu container ki narrow chesi, tarvatha lopala vethakadam — ee pattern eppudu vaadathav.',
+        en: 'Exactly one button, on the Wireless Headphones card. Picking the card by its text and then looking inside it is a pattern that comes up constantly in real tests.',
+        te: 'Exactly okka button, Wireless Headphones card meeda. Card ni daani text tho pattukuni, tarvatha daani lopala vethakadam — real tests lo ee pattern chaala sarlu vasthundi.',
       },
     },
   },
@@ -412,8 +412,8 @@ export const practice: PracticeChallenge[] = [
         },
       ],
       success: {
-        en: "Order #1042's Cancel button and nothing else. Row first, then the button: that's table testing in Playwright.",
-        te: '#1042 Cancel button maatrame. Mundu row, tarvatha button — Playwright lo table testing ante ide.',
+        en: "Order #1042's Cancel button and nothing else. In Playwright, tables are usually tested this way round: pick the row, then find inside it.",
+        te: '#1042 Cancel button maatrame. Playwright lo tables ni sadharanamga ilaa test chestharu: mundu row, tarvatha daani lopala.',
       },
     },
   },

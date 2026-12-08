@@ -49,7 +49,10 @@ interface Props {
 export function MockStage({ page, highlights, flash, onMount, label }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
-  const [boxes, setBoxes] = useState<Box[]>([]);
+  // Boxes, with the highlight set they were measured for
+  const [measured, setMeasured] = useState<{ of: Highlight[]; boxes: Box[] }>({ of: [], boxes: [] });
+  const boxes = measured.boxes;
+  const scrolledFor = useRef<Highlight[] | null>(null);
   const onMountRef = useRef(onMount);
   onMountRef.current = onMount;
 
@@ -70,8 +73,9 @@ export function MockStage({ page, highlights, flash, onMount, label }: Props) {
     const sc = scroller.current!;
     const measure = () => {
       const origin = sc.getBoundingClientRect();
-      setBoxes(
-        highlights.map(({ el, n, tone }) => {
+      setMeasured({
+        of: highlights,
+        boxes: highlights.map(({ el, n, tone }) => {
           const r = el.getBoundingClientRect();
           return {
             n,
@@ -82,7 +86,7 @@ export function MockStage({ page, highlights, flash, onMount, label }: Props) {
             height: r.height,
           };
         }),
-      );
+      });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -95,18 +99,39 @@ export function MockStage({ page, highlights, flash, onMount, label }: Props) {
     };
   }, [highlights]);
 
-  // Bring the first match into view inside the stage
+  // Bring the matches into view inside the stage: all of them when they fit
+  // together (so a strict-mode count is visible at a glance), else the first.
   useEffect(() => {
     const sc = scroller.current;
+    if (!sc || !boxes.length || scrolledFor.current === measured.of) return;
+    scrolledFor.current = measured.of;
+    const pad = 16;
+    const union = boxes.reduce(
+      (u, b) => ({
+        top: Math.min(u.top, b.top),
+        left: Math.min(u.left, b.left),
+        bottom: Math.max(u.bottom, b.top + b.height),
+        right: Math.max(u.right, b.left + b.width),
+      }),
+      { top: Infinity, left: Infinity, bottom: -Infinity, right: -Infinity },
+    );
+    const fits =
+      union.bottom - union.top + 2 * pad <= sc.clientHeight && union.right - union.left + 2 * pad <= sc.clientWidth;
     const first = boxes[0];
-    if (!sc || !first) return;
-    const outOfView =
-      first.top < sc.scrollTop || first.top + first.height > sc.scrollTop + sc.clientHeight ||
-      first.left < sc.scrollLeft || first.left + first.width > sc.scrollLeft + sc.clientWidth;
-    if (outOfView)
-      sc.scrollTo({ top: Math.max(0, first.top - 24), left: Math.max(0, first.left - 24), behavior: 'smooth' });
-    // only when a new set of highlights arrives
-  }, [highlights]);
+    const want = fits
+      ? union
+      : { top: first.top, left: first.left, bottom: first.top + first.height, right: first.left + first.width };
+    const inView =
+      want.top >= sc.scrollTop && want.bottom <= sc.scrollTop + sc.clientHeight &&
+      want.left >= sc.scrollLeft && want.right <= sc.scrollLeft + sc.clientWidth;
+    if (inView) return;
+    const centre = (lo: number, hi: number, size: number) => Math.max(0, (lo + hi) / 2 - size / 2);
+    sc.scrollTo({
+      top: fits ? centre(want.top, want.bottom, sc.clientHeight) : Math.max(0, want.top - pad * 2),
+      left: fits ? centre(want.left, want.right, sc.clientWidth) : Math.max(0, want.left - pad * 2),
+      behavior: 'smooth',
+    });
+  }, [measured, boxes]);
 
   // A tapped line scrolls its element into view
   useEffect(() => {

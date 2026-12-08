@@ -31,6 +31,7 @@
   overflow-wrap: anywhere;
 }
 .gym-usage__slot {
+  white-space: nowrap;
   padding: 1px 6px;
   border-radius: var(--md-sys-shape-corner-extra-small);
   border: 1px dashed var(--md-sys-color-outline);
@@ -184,6 +185,9 @@
   border-radius: 4px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  /* Wrapped lines hang under the element, after "    1) " */
+  padding-left: 7ch;
+  text-indent: -7ch;
 }
 .gym-strict__line:hover,
 .gym-strict__line:focus-visible {
