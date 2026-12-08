@@ -1,0 +1,186 @@
+/**
+ * Content types for Playusha.
+ *
+ * Everything a learner reads lives in data files under src/content/modules/
+ * and is typed by these interfaces. App code never imports a specific module.
+ * See README.md → "Content architecture" for the authoring guide.
+ */
+
+export type Lang = 'en' | 'te';
+
+/**
+ * Every piece of learner-facing prose, in both languages. Both fields are
+ * required, so the compiler rejects a lesson that is missing Tenglish.
+ *
+ * - `en`: plain English.
+ * - `te`: Tenglish, meaning Telugu written in Roman script, casual and spoken, like a
+ *   friend explaining over chai.
+ * - In BOTH, technical terms stay in English: locator, await, assertion,
+ *   async, fixture, strict mode, test, config, terminal, etc.
+ * - Inline markup: `code` and **bold**. Nothing else.
+ */
+export interface Bi {
+  en: string;
+  te: string;
+}
+
+export interface Module {
+  /** Stable id, e.g. 'm01-setup'. Progress is stored against lesson ids, so never rename. */
+  id: string;
+  /** 1..n. Sets the order on the home screen and the unlock sequence. */
+  number: number;
+  title: Bi;
+  /** One line shown on the home card. */
+  summary: Bi;
+  /** Empty array = "coming soon". */
+  lessons: Lesson[];
+}
+
+export interface Lesson {
+  /** Stable id, e.g. 'm01-l03-anatomy'. Never rename once published. */
+  id: string;
+  title: Bi;
+  /** Rough time, shown as "about N min". */
+  minutes: number;
+  /** The fixed 5-step loop. A tuple, so the order is enforced by the type system. */
+  loop: [ShowStep, PredictStep, DoStep, SayItBackStep, RealTaskStep];
+}
+
+export type LoopStep = Lesson['loop'][number];
+export type StepKind = LoopStep['kind'];
+
+export interface CodeSnippet {
+  /** 'text' is for terminal output, folder listings and similar. */
+  lang: 'ts' | 'java' | 'bash' | 'text';
+  /** Code is never translated. Keep comments in English. */
+  code: string;
+  filename?: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Show: one concept, 3–4 sentences maximum.                        */
+/* ------------------------------------------------------------------ */
+export interface ShowStep {
+  kind: 'show';
+  /** 3–4 sentences, no more (the content checker enforces this). */
+  body: Bi;
+  code?: CodeSnippet;
+  /** Optional side-by-side: what she knows from Selenium and the Playwright way. */
+  selenium?: { java: CodeSnippet; playwright: CodeSnippet; note: Bi };
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Predict: she commits to a free-text guess BEFORE any explanation. */
+/* ------------------------------------------------------------------ */
+export interface PredictStep {
+  kind: 'predict';
+  /** "What will this code do?", asked before anything is explained. */
+  question: Bi;
+  code?: CodeSnippet;
+  /** Optional nudge if she can't even start a guess. Never gives the answer. */
+  nudge?: Bi;
+  /** What actually happens. Hidden until she submits her prediction. */
+  reveal: Bi;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Do: she produces something, validated in-app.                    */
+/*                                                                     */
+/* RULE: the Do step must require a DECISION, not recall. If the       */
+/* answer appears verbatim in this lesson's Show step, it is recall and */
+/* `npm run check:content` fails. Change something: a different         */
+/* browser, a broken setup to diagnose, a bug to find.                  */
+/* ------------------------------------------------------------------ */
+
+/** Graduated hints: a nudge, then a bigger hint, then the answer with an explanation. */
+export type Hints = [
+  nudge: Bi,
+  bigger: Bi,
+  answer: {
+    /** For write/fix tasks: the answer code. It must pass `check` (checked by the content checker). */
+    code?: string;
+    /** For choose tasks, or extra words. */
+    text?: Bi;
+    /** Why this is the answer. */
+    why: Bi;
+  },
+];
+
+interface DoBase {
+  kind: 'do';
+  /** What she has to do. */
+  prompt: Bi;
+  /**
+   * Author-facing only (not shown): the decision she has to make that was
+   * not handed to her in the Show step. Forces authors to design for thinking.
+   */
+  decision: string;
+  hints: Hints;
+  /** Shown when she gets it. Calm, specific, with no exclamation marks. */
+  success: Bi;
+}
+
+export interface CodeCheck {
+  /** Any match passes. Input is normalised first (see lesson/validate.ts). */
+  accept: RegExp[];
+  /** Known near-misses with a specific pointer, checked in order before `otherwise`. */
+  almost: { when: RegExp; say: Bi }[];
+  /** Generic "almost — look at this part again" pointer. */
+  otherwise: Bi;
+}
+
+/** She writes code or a command from scratch. */
+export interface DoWrite extends DoBase {
+  task: 'write';
+  /** Read-only material to decide from: code, terminal output, a config. */
+  context?: CodeSnippet;
+  /** Language of her answer, for the editor font and placeholder. */
+  answerLang: 'ts' | 'bash';
+  placeholder?: string;
+  check: CodeCheck;
+}
+
+/** She edits broken code. The editor starts with `buggy` in it. */
+export interface DoFix extends DoBase {
+  task: 'fix';
+  buggy: CodeSnippet;
+  check: CodeCheck;
+}
+
+/** She picks one option. Every option explains itself when chosen. */
+export interface DoChoose extends DoBase {
+  task: 'choose';
+  context?: CodeSnippet;
+  options: { label: Bi; correct: boolean; feedback: Bi }[];
+}
+
+export type DoStep = DoWrite | DoFix | DoChoose;
+
+/* ------------------------------------------------------------------ */
+/* 4. Say it back: free text in her own words. Never graded.          */
+/* ------------------------------------------------------------------ */
+export interface SayItBackStep {
+  kind: 'sayItBack';
+  /** "In your own words, why…" */
+  prompt: Bi;
+  /** Optional sentence starter, used as placeholder text. */
+  starter?: Bi;
+  /** Revealed only after she submits. */
+  modelAnswer: Bi;
+  /** "Did yours touch on…?" She ticks these herself. Nothing is recorded as a score. */
+  keyIdeas: Bi[];
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Real task: something small to run in VS Code.                   */
+/* ------------------------------------------------------------------ */
+export interface RealTaskStep {
+  kind: 'realTask';
+  intro: Bi;
+  /** Each command or code snippet gets a copy button. */
+  steps: { text: Bi; command?: string; code?: CodeSnippet }[];
+  /** "You should see…" */
+  expect: Bi;
+  /** Common problems and what to do. */
+  ifStuck?: { symptom: Bi; fix: Bi }[];
+}
