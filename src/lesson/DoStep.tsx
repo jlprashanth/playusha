@@ -7,6 +7,7 @@ import { Card } from '../ui/Card';
 import { CodeBlock } from '../ui/CodeBlock';
 import { Icon } from '../ui/Icon';
 import { TextArea } from '../ui/TextArea';
+import { LocateTask } from '../gym/LocateTask';
 import { HintLadder } from './HintLadder';
 import { checkCode } from './validate';
 import { strings } from '../i18n/strings';
@@ -22,7 +23,9 @@ export function DoStep({ step, done, onDone }: Props) {
   return (
     <div className="stack">
       <RichText text={t(step.prompt)} className="t-title-large prompt" />
-      {step.task === 'locate' ? null /* locator gym: wired up in a later step */ : step.task === 'choose' ? (
+      {step.task === 'locate' ? (
+        <LocateTask step={step} done={done} onDone={onDone} />
+      ) : step.task === 'choose' ? (
         <ChooseTask step={step} done={done} onDone={onDone} />
       ) : (
         <CodeTask step={step} done={done} onDone={onDone} />

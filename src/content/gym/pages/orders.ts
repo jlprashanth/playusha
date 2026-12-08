@@ -84,7 +84,7 @@ export const orders: MockPage = {
 </main>
 `,
   css: `
-:host { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1e1b2e; background: #f7f6fb; }
+:host { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1e1b2e; background: #f7f6fb; min-width: 600px; }
 .admin { display: flex; align-items: center; gap: 16px; padding: 10px 14px; background: #1e1b4b; }
 .logo { font-weight: 800; color: #e0e7ff; }
 .tabs { display: flex; gap: 4px; }
@@ -99,7 +99,7 @@ h1 { margin: 0 0 10px; font-size: 21px; }
 .btn { font: inherit; font-weight: 600; font-size: 13px; padding: 5px 11px; border-radius: 7px; border: 1px solid #c7c3d9; background: #fff; color: #1e1b2e; cursor: pointer; }
 .btn[disabled] { color: #a8a3b8; background: #f3f2f7; cursor: not-allowed; }
 .small { padding: 3px 9px; font-size: 12px; }
-.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e4e2ee; border-radius: 10px; }
+.table-wrap { background: #fff; border: 1px solid #e4e2ee; border-radius: 10px; }
 .orders { border-collapse: collapse; width: 100%; min-width: 560px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eeedf4; white-space: nowrap; }
 th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: #6b6785; background: #faf9fd; }

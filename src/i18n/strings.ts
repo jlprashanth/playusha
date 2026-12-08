@@ -141,6 +141,42 @@ export const strings = {
   copied: { en: 'Copied', te: 'Copy ayyindi' },
   terminal: { en: 'Terminal', te: 'Terminal' },
 
+  /* Locator gym */
+  gymHonesty: {
+    en: 'Practice approximation: this mimics how Playwright resolves locators, on a mock page in your browser. The real thing runs against a real browser and can differ at the edges.',
+    te: 'Idi practice approximation: Playwright locators ni ela resolve chesthundo, nee browser lo oka mock page meeda imitate chesthundi. Asalu Playwright real browser meeda run avuthundi, edges lo konchem vere ga undochu.',
+  },
+  gymUsedAs: { en: 'How the test uses your locator', te: 'Test nee locator ni ela vaaduthundi' },
+  gymYourLocator: { en: 'Your locator', te: 'Nee locator' },
+  gymPage: { en: 'Practice page', te: 'Practice page' },
+  gymAkaNote: {
+    en: 'Real Playwright also adds an "aka …" suggestion to each line. The gym leaves those out rather than guess them.',
+    te: 'Real Playwright prathi line ki "aka …" ane suggestion kuda add chesthundi. Gym vaatini guess cheyyakunda vadilesthundi.',
+  },
+  gymTapLine: { en: 'Tap a line to find that element on the page.', te: 'Oka line tap cheyyi, aa element page lo kanipisthundi.' },
+  gymMatchedN: { en: 'Matched {n}', te: '{n} match ayyayi' },
+  gymKeepExploring: {
+    en: 'Keep typing if you want to explore. The page highlights whatever your locator matches.',
+    te: 'Inka explore cheyyali ante type chesthu undu. Nee locator match chesina prathi danini page highlight chesthundi.',
+  },
+  practiceTitle: { en: 'Locator gym', te: 'Locator gym' },
+  practiceHomeTitle: { en: 'Practice: locator gym', te: 'Practice: locator gym' },
+  practiceHomeBody: {
+    en: 'Type a locator, see what it grabs on a real-looking page. Open any time.',
+    te: 'Oka locator type cheyyi, real laaga unna page lo adi emi pattukuntundo chudu. Eppudaina open cheyyochu.',
+  },
+  practiceIntro: {
+    en: 'Each challenge shows a page and asks for one thing on it. Any locator that matches the right element counts, however you write it.',
+    te: 'Prathi challenge lo oka page untundi, andulo okati adugutundi. Correct element ni match chesina ye locator aina saripothundi, nuvvu ela raasina sare.',
+  },
+  practiceChallengeN: { en: 'Challenge {n}', te: 'Challenge {n}' },
+  practiceAll: { en: 'All challenges', te: 'Anni challenges' },
+  practiceNext: { en: 'Next challenge', te: 'Next challenge' },
+  practiceDoneAll: {
+    en: 'That was the last one. Any of them is worth another go with a different locator.',
+    te: 'Idi last di. Ye challenge aina vere locator tho malli try cheyyadam viluvaine.',
+  },
+
   notFound: { en: "That page doesn't exist. Let's go home.", te: 'Aa page ledu. Home ki veldham.' },
 } satisfies Record<string, Bi>;
 

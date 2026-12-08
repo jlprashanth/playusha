@@ -1,0 +1,222 @@
+/* Locator gym. App chrome uses MD3 tokens; the mock page itself is styled
+   only by its own scoped CSS inside the shadow root. */
+
+.gym-honesty {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.gym-honesty svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.gym-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gym-usage__code {
+  font-family: var(--pl-typeface-code);
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--pl-code-surface);
+  color: var(--pl-code-on-surface);
+  overflow-wrap: anywhere;
+}
+.gym-usage__slot {
+  padding: 1px 6px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  border: 1px dashed var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---------- The stage: a small browser window around the mock page ---------- */
+.stage {
+  margin: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant), 0 2px 8px rgb(0 0 0 / 0.06);
+  background: #fff;
+}
+.stage__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.stage__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.stage__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--md-sys-color-outline-variant);
+}
+.stage__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+.stage__scroller {
+  position: relative;
+  max-height: min(62vh, 560px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.stage__host {
+  display: block;
+}
+.stage__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage__box {
+  position: absolute;
+  border-radius: 4px;
+  outline: 3px solid var(--box);
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--box) 12%, transparent);
+  animation: gym-box-in 220ms var(--md-sys-motion-spring-fast-spatial, ease-out);
+}
+.stage__box--match {
+  --box: var(--md-sys-color-primary);
+}
+.stage__box--strict {
+  --box: var(--md-sys-color-tertiary);
+}
+.stage__box--extra {
+  --box: var(--md-sys-color-error);
+  outline-style: dashed;
+}
+.stage__badge {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--box);
+  color: #fff;
+  font: 700 12px/1 var(--md-ref-typeface-plain);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.stage__box.is-flashing {
+  animation: gym-flash 900ms ease-out 2;
+}
+@keyframes gym-box-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes gym-flash {
+  50% {
+    background: color-mix(in srgb, var(--box) 45%, transparent);
+    outline-width: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage__box,
+  .stage__box.is-flashing {
+    animation: none;
+  }
+}
+
+/* ---------- Input problems: her line, with a caret under the spot ---------- */
+.gym-caret {
+  margin: 0;
+  font-family: var(--pl-typeface-code);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre;
+  overflow-x: auto;
+  color: inherit;
+}
+
+/* ---------- Strict mode: Playwright's own error, as a terminal shows it ---------- */
+.gym-strict {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gym-strict__text {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: #1f1b2b;
+  color: #f2eefc;
+  font-family: var(--pl-typeface-code);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+}
+.gym-strict__head {
+  color: #ffb4a8;
+}
+.gym-strict__line {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gym-strict__line:hover,
+.gym-strict__line:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+  outline: none;
+}
+
+.gym-note {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---------- Practice screen ---------- */
+.practice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.practice-home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  text-decoration: none;
+}
+.practice-home__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}

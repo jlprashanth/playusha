@@ -11,9 +11,21 @@ import { Icon } from '../ui/Icon';
  * Nothing about hint use is recorded or shown anywhere.
  * The answer has no copy button: she types it herself.
  */
-export function HintLadder({ hints, answerLang, typeIt }: { hints: Hints; answerLang?: 'ts' | 'bash'; typeIt: boolean }) {
+export function HintLadder({
+  hints,
+  answerLang,
+  typeIt,
+  minLevel = 0,
+}: {
+  hints: Hints;
+  answerLang?: 'ts' | 'bash';
+  typeIt: boolean;
+  /** Open the ladder at least this far (the locator gym opens the nudge when nothing matched). */
+  minLevel?: number;
+}) {
   const { t, ui } = useLang();
-  const [level, setLevel] = useState(0);
+  const [clicked, setLevel] = useState(0);
+  const level = Math.max(clicked, minLevel);
   const [nudge, bigger, answer] = hints;
   const nextLabel = level === 0 ? ui('needHint') : level === 1 ? ui('biggerHint') : ui('showAnswer');
 
@@ -46,7 +58,7 @@ export function HintLadder({ hints, answerLang, typeIt }: { hints: Hints; answer
       )}
       {level < 3 && (
         <div>
-          <Button variant="text" icon="lightbulb" onClick={() => setLevel((l) => l + 1)}>
+          <Button variant="text" icon="lightbulb" onClick={() => setLevel(level + 1)}>
             {nextLabel}
           </Button>
         </div>
