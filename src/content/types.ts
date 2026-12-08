@@ -97,7 +97,11 @@ export type Hints = [
   nudge: Bi,
   bigger: Bi,
   answer: {
-    /** For write/fix tasks: the answer code. It must pass `check` (checked by the content checker). */
+    /**
+     * For write/fix tasks: the answer code. It must pass `check`.
+     * For locate tasks: one working locator. It must match `target` exactly.
+     * (Both are verified by the content checker.)
+     */
     code?: string;
     /** For choose tasks, or extra words. */
     text?: Bi;
@@ -154,7 +158,54 @@ export interface DoChoose extends DoBase {
   options: { label: Bi; correct: boolean; feedback: Bi }[];
 }
 
-export type DoStep = DoWrite | DoFix | DoChoose;
+/**
+ * She types a Playwright locator; the locator gym runs it against a mock page
+ * and judges it on WHAT IT MATCHED, never on how it was written. Any locator
+ * that matches exactly the target elements passes.
+ *
+ * - `target`: anchor names (`data-gym="…"` in the mock page HTML). The
+ *   anchors are removed before her locator runs, so it can never see them.
+ * - `use`: how the locator will be used, shown to her as context.
+ *   'act'   → `await <locator>.click()`: exactly one target; strict mode applies.
+ *   'count' → `await expect(<locator>).toHaveCount(n)`: several targets; no strict mode.
+ * - `hints[2].code`: ONE locator that works, as a teaching example. The
+ *   content checker runs it and fails if it does not match `target` exactly.
+ */
+export interface DoLocate extends DoBase {
+  task: 'locate';
+  page: MockPageId;
+  target: string[];
+  use: 'act' | 'count';
+}
+
+export type DoStep = DoWrite | DoFix | DoChoose | DoLocate;
+
+/* ------------------------------------------------------------------ */
+/* Locator gym: mock pages and standalone practice challenges.         */
+/* ------------------------------------------------------------------ */
+
+export type MockPageId = 'login' | 'products' | 'orders';
+
+/**
+ * A mock page: plain HTML plus scoped CSS, rendered in a shadow root.
+ * Rules (checked by the content checker): no hidden elements, no <style> or
+ * <script> in the HTML, every `data-gym` anchor unique.
+ */
+export interface MockPage {
+  id: MockPageId;
+  /** Shown above the page, e.g. "Acme Cloud · Sign in". */
+  title: Bi;
+  html: string;
+  css: string;
+}
+
+/** A gym challenge on the standalone Practice screen, open at any time. */
+export interface PracticeChallenge {
+  /** Stable id, used in the URL: #/practice/<id>. */
+  id: string;
+  title: Bi;
+  do: DoLocate;
+}
 
 /* ------------------------------------------------------------------ */
 /* 4. Say it back: free text in her own words. Never graded.          */

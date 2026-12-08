@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto-flex": "^5.3.2",
+    "dom-accessibility-api": "^0.7.1",
     "idb": "^8.0.4",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
@@ -22,11 +23,14 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",

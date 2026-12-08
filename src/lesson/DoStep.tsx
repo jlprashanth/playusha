@@ -22,7 +22,7 @@ export function DoStep({ step, done, onDone }: Props) {
   return (
     <div className="stack">
       <RichText text={t(step.prompt)} className="t-title-large prompt" />
-      {step.task === 'choose' ? (
+      {step.task === 'locate' ? null /* locator gym: wired up in a later step */ : step.task === 'choose' ? (
         <ChooseTask step={step} done={done} onDone={onDone} />
       ) : (
         <CodeTask step={step} done={done} onDone={onDone} />

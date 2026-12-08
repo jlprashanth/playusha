@@ -141,7 +141,7 @@ function checkLesson(m: Module, l: Lesson) {
     for (const a of doStep.check.almost)
       if (answer.code && a.when.test(normalise(answer.code)))
         warn(`${where}.do`, `an "almost" rule also matches the correct answer (${a.when}); accept is checked first, but double-check`);
-  } else {
+  } else if (doStep.task === 'choose') {
     const correct = doStep.options.filter((o) => o.correct).length;
     if (correct !== 1) err(`${where}.do`, `choose task needs exactly one correct option (has ${correct})`);
   }
