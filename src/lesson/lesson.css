@@ -1,0 +1,338 @@
+/* Lesson loop styles. Uses only MD3 tokens. */
+
+.lesson__title {
+  margin-top: 4px;
+}
+
+/* ---------- Step indicator ---------- */
+.steps__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+  position: relative;
+}
+.steps__list::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(4px + 22px);
+  height: 2px;
+  background: var(--md-sys-color-outline-variant);
+  z-index: 0;
+}
+.steps__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 68px;
+}
+.steps__dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.steps__item.is-upcoming .steps__shape {
+  color: var(--md-sys-color-surface-container-highest);
+}
+.steps__item.is-upcoming .steps__shape .shape__content {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.steps__item.is-done .steps__shape {
+  color: var(--md-sys-color-primary);
+}
+.steps__item.is-done .steps__shape .shape__content {
+  color: var(--md-sys-color-on-primary);
+}
+.steps__item.is-current .steps__shape {
+  color: var(--md-sys-color-tertiary-container);
+}
+.steps__item.is-current .steps__shape .shape__content {
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.steps__item.is-current .steps__shape svg {
+  animation: pl-spin-in var(--md-sys-motion-spring-default-spatial-duration) var(--md-sys-motion-spring-default-spatial);
+}
+.steps__label {
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+}
+@keyframes pl-spin-in {
+  from {
+    transform: rotate(-40deg) scale(0.7);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Step card ---------- */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+  animation: pl-rise var(--md-sys-motion-spring-default-spatial-duration) var(--md-sys-motion-spring-default-spatial)
+    both;
+}
+.step-card[hidden] {
+  display: none;
+}
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.step-header__shape {
+  color: var(--md-sys-color-tertiary-container);
+}
+.step-header__shape .shape__content {
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.prompt {
+  font-weight: 500;
+}
+
+.second-pass {
+  padding: 12px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.card__eyebrow {
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+.user-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Selenium bridge ---------- */
+.bridge {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .bridge {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bridge__note {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Hints ---------- */
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+}
+.hint__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-sys-color-tertiary);
+}
+.hint--answer {
+  background: var(--md-sys-color-surface-container-highest);
+}
+.hint__note {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---------- Feedback ---------- */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+.feedback__icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------- Choose options ---------- */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-radius var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+    background-color var(--md-sys-motion-spring-default-effects-duration);
+}
+.option:active {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.option.is-picked {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  box-shadow: none;
+}
+.option.is-right {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.option:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.option__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-label-large);
+}
+.option.is-picked .option__mark,
+.option.is-right .option__mark {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
+
+/* ---------- Key ideas ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Past answer ---------- */
+.past {
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+}
+.past summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.past__text {
+  padding-top: 6px;
+  white-space: pre-wrap;
+}
+
+/* ---------- Real task ---------- */
+.task-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.task-step {
+  display: flex;
+  gap: 12px;
+}
+.task-step__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.task-step__body {
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+.phone-note {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.stuck {
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  padding: 4px 16px;
+}
+.stuck summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.stuck__list {
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stuck__item dd {
+  margin: 4px 0 0;
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.finish__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.finish__buttons .btn {
+  flex: 1 1 200px;
+}
+
+/* ---------- Bottom nav ---------- */
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
