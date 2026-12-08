@@ -11,10 +11,8 @@ export function ShowStep({ step }: { step: ShowStepData }) {
       {step.code && <CodeBlock {...step.code} />}
       {step.selenium && (
         <div className="bridge">
-          <div className="bridge__grid">
-            <CodeBlock {...step.selenium.java} tag={ui('seleniumWay')} wrap />
-            <CodeBlock {...step.selenium.playwright} tag={ui('playwrightWay')} wrap />
-          </div>
+          <CodeBlock {...step.selenium.java} tag={ui('seleniumWay')} wrap />
+          <CodeBlock {...step.selenium.playwright} tag={ui('playwrightWay')} wrap />
           <RichText text={t(step.selenium.note)} className="t-body bridge__note" />
         </div>
       )}

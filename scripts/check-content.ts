@@ -10,6 +10,9 @@
  *    task's buggy code does NOT pass; a choose task has exactly one correct
  *    option; and the answer is not sitting verbatim in the Show step
  *    (Do must require a decision, not recall)
+ *  - a Show step's `selenium.note` never refers to position (right, left,
+ *    above, below, side by side; Tenglish pakkana, kinda, paina), because
+ *    the layout changes and content must not assume it
  */
 import { readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -70,6 +73,21 @@ function walk(value: unknown, path: string) {
     for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`);
 }
 
+/* ---------- Positional words in the Selenium bridge note ---------- */
+
+const POSITIONAL = /(right|left|above|below|side[ -]by[ -]side|pakkana|kinda|paina)/i;
+
+function checkBridgeNote(where: string, note: Bi) {
+  for (const lang of ['en', 'te'] as const) {
+    const m = note[lang].match(POSITIONAL);
+    if (m)
+      err(
+        `${where}.show.selenium.note.${lang}`,
+        `positional word "${m[0]}": the layout changes, so name the Playwright/Selenium version instead`,
+      );
+  }
+}
+
 /* ---------- Sentences ---------- */
 
 function sentenceCount(text: string): number {
@@ -91,6 +109,8 @@ function checkLesson(m: Module, l: Lesson) {
     err(where, `loop must be exactly ${ORDER.join(' → ')}`);
 
   const [show, , doStep] = l.loop;
+
+  if (show.selenium) checkBridgeNote(where, show.selenium.note);
 
   for (const lang of ['en', 'te'] as const) {
     const n = sentenceCount(show.body[lang]);

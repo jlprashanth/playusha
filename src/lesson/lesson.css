@@ -123,19 +123,14 @@
 }
 
 /* ---------- Selenium bridge ---------- */
-/* Stacked by default; side-by-side only when the container itself is wide
-   enough (container query, not viewport). Code wraps, never scrolls. */
+/* Always stacked: the Selenium version first, then the Playwright one, in
+   the order you would explain them. Code wraps, never scrolls. Content must
+   not refer to position (check-content enforces this). */
 .bridge {
-  container-type: inline-size;
   display: grid;
   gap: 12px;
 }
-.bridge__grid {
-  display: grid;
-  gap: 12px;
-  align-items: start;
-}
-.bridge__grid > .code {
+.bridge > .code {
   min-width: 0;
 }
 .bridge .code__pre {
@@ -151,12 +146,6 @@
 .bridge__note {
   max-width: var(--pl-prose-max);
 }
-@container (min-width: 780px) {
-  .bridge__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 /* ---------- Hints ---------- */
 .hints {
   display: flex;
