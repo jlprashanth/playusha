@@ -109,7 +109,7 @@ await expect(page).toHaveTitle(/Playwright/);`,
             },
           },
           {
-            when: /expect\(page\.?\w*\)\.toHaveTitle|expect\('|expect\(\)/,
+            when: /expect\(page\.\w+(\(\))?\)\.toHaveTitle|expect\('|expect\(\)/,
             say: {
               en: 'Close. Look at what goes inside `expect(…)`: it is the whole page, just `page`.',
               te: 'Daggaraki vachav. `expect(…)` lopala emi untundo chudu — motham page, ante `page` matrame.',

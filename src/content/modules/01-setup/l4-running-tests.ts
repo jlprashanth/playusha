@@ -113,7 +113,7 @@ test('get started link', async ({ page }) => { /* … */ });`,
             },
           },
           {
-            when: /--project ?= ?|-- project|--projects/,
+            when: /--project (= ?)?|--project= |-- project|--projects/,
             say: {
               en: 'Almost — check the spelling of the project flag. It is `--project=` with no spaces, then the name.',
               te: 'Daggaraki vachav — project flag spelling chudu. `--project=` space lekunda, tarvatha name.',

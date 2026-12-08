@@ -102,7 +102,7 @@ Running 6 tests using 3 workers
             },
           },
           {
-            when: /^npx playwright \w+/,
+            when: /^npx playwright (?!install)\w+/,
             say: {
               en: 'Close — you have the right start. Now pick the word that means "put the missing thing onto my laptop".',
               te: 'Daggaraki vachav — start correct ga undi. Ippudu "miss ayina daanni naa laptop lo pettu" ane ardham vache word select cheyyi.',
