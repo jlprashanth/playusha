@@ -135,8 +135,8 @@ export const gymMessages = {
     te: '`{sel}` Playwright sontha selector syntax ({what}) vaaduthundi, adi gym lo inka ledu. Ikkada plain CSS pani chesthundi, `getBy…` methods kuda.',
   },
   cssRoot: {
-    en: 'The practice page has no `{tag}` of its own, so a selector that uses it would match differently here than in a real page. Start from an element on the page.',
-    te: 'Practice page ki sontha `{tag}` ledu, anduke adi vaadina selector real page lo kanna ikkada vere laaga match avuthundi. Page lo unna oka element nundi start cheyyi.',
+    en: 'In a real page this selector would involve `{tag}`, and the practice page has no `{tag}` of its own, so it would match differently here. Start from an element on the page.',
+    te: 'Real page lo ee selector `{tag}` ni kuda touch chesthundi, kaani practice page ki sontha `{tag}` ledu — anduke ikkada vere laaga match avuthundi. Page lo unna oka element nundi start cheyyi.',
   },
   documentRole: {
     en: "The practice page has no `<html>` element, so `'document'` would match differently here than in a real page. That role is not in the gym.",
