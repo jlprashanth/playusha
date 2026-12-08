@@ -336,3 +336,29 @@
   gap: 8px;
   padding-top: 4px;
 }
+
+/* Expanders: show that they open */
+.stuck summary,
+.past summary {
+  list-style: none;
+  gap: 8px;
+}
+.stuck summary::-webkit-details-marker,
+.past summary::-webkit-details-marker {
+  display: none;
+}
+.stuck summary::after,
+.past summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+}
+.stuck[open] summary::after,
+.past[open] summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}

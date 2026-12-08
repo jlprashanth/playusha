@@ -11,14 +11,12 @@ export type ModuleAccess = { state: 'open' } | { state: 'locked'; after: number 
 export function moduleAccess(modules: Module[], progress: Record<string, LessonProgress>): Record<string, ModuleAccess> {
   const out: Record<string, ModuleAccess> = {};
   modules.forEach((m, i) => {
-    if (m.lessons.length === 0) {
-      out[m.id] = { state: 'soon' };
-      return;
-    }
     const prev = modules[i - 1];
-    const prevFinished = !prev || (prev.lessons.length > 0 && prev.lessons.every((l) => progress[l.id]));
     const prevOpen = !prev || out[prev.id]?.state === 'open';
-    out[m.id] = prevFinished && prevOpen ? { state: 'open' } : { state: 'locked', after: prev.number };
+    const prevFinished = !prev || (prev.lessons.length > 0 && prev.lessons.every((l) => progress[l.id]));
+    if (!(prevOpen && prevFinished)) out[m.id] = { state: 'locked', after: prev.number };
+    else if (m.lessons.length === 0) out[m.id] = { state: 'soon' };
+    else out[m.id] = { state: 'open' };
   });
   return out;
 }

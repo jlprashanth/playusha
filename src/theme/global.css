@@ -36,8 +36,25 @@ textarea {
 }
 
 code,
+pre,
+textarea {
+  /* No ligatures: she must see "=>" as the two characters she will type, not "⇒" */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+code,
 pre {
   font-family: var(--pl-typeface-code);
+}
+
+.rich p + p {
+  margin-top: 0.75em;
+}
+
+/* Short inline code (flags, file names) never breaks at a hyphen */
+.rich code.nowrap {
+  white-space: nowrap;
 }
 
 :focus-visible {

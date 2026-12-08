@@ -20,7 +20,13 @@ function inline(text: string): ReactNode[] {
   // Split on `code` first so ** inside code is left alone.
   return text.split(/(`[^`]+`)/g).map((part, i) => {
     if (part.startsWith('`') && part.endsWith('`') && part.length > 1) {
-      return <code key={i}>{part.slice(1, -1)}</code>;
+      const code = part.slice(1, -1);
+      // Short snippets stay on one line; long ones may wrap so they never overflow a phone screen.
+      return (
+        <code key={i} className={code.length <= 26 ? 'nowrap' : undefined}>
+          {code}
+        </code>
+      );
     }
     return (
       <Fragment key={i}>

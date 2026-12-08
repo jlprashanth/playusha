@@ -433,3 +433,9 @@
   flex-direction: column;
   gap: 2px;
 }
+
+/* Terminal commands wrap instead of scrolling, so the whole command is readable on a phone */
+.code--bash .code__pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
