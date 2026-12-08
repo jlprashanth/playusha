@@ -22,8 +22,8 @@ export default defineConfig({
         scope: BASE,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#FBF9F6',
-        theme_color: '#FBF9F6',
+        background_color: '#FFF8F4',
+        theme_color: '#FFF8F4',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -33,6 +33,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // The font CSS covers many scripts; the app only needs latin/latin-ext offline.
+        globIgnores: ['**/*{cyrillic,greek,vietnamese}*'],
         navigateFallback: `${BASE}index.html`,
       },
       devOptions: { enabled: false },

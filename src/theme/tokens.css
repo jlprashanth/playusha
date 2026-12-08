@@ -1,0 +1,220 @@
+/*
+ * Material 3 (Expressive) design tokens for Playusha.
+ *
+ * Colour roles were generated once with Material's HCT colour maths
+ * (@material/material-color-utilities, spec 2021, tonal-spot) from:
+ *   primary   hue 183 chroma 42  (deep teal)
+ *   secondary hue 190 chroma 14
+ *   tertiary  hue  52 chroma 46  (warm saffron)
+ *   neutral   hue  70 chroma  3  (slightly warm paper)
+ * and hard-coded here so there is no runtime dependency.
+ * Components use only the --md-sys-* and --pl-* custom properties below.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Colour: light ---------- */
+  --md-sys-color-background: #fff8f4;
+  --md-sys-color-on-background: #1e1b18;
+  --md-sys-color-surface: #fff8f4;
+  --md-sys-color-surface-bright: #fff8f4;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fbf2ec;
+  --md-sys-color-surface-container: #f5ece6;
+  --md-sys-color-surface-container-high: #efe7e1;
+  --md-sys-color-surface-container-highest: #e9e1db;
+  --md-sys-color-on-surface: #1e1b18;
+  --md-sys-color-on-surface-variant: #424841;
+  --md-sys-color-outline: #737971;
+  --md-sys-color-outline-variant: #c2c8bf;
+  --md-sys-color-inverse-surface: #34302c;
+  --md-sys-color-inverse-on-surface: #f8efe9;
+  --md-sys-color-primary: #006b5e;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #8cf5e1;
+  --md-sys-color-on-primary-container: #005046;
+  --md-sys-color-primary-fixed: #8cf5e1;
+  --md-sys-color-on-primary-fixed: #00201b;
+  --md-sys-color-on-primary-fixed-variant: #005046;
+  --md-sys-color-inverse-primary: #6fd8c6;
+  --md-sys-color-secondary: #4d6260;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d0e7e4;
+  --md-sys-color-on-secondary-container: #364b48;
+  --md-sys-color-secondary-fixed: #d0e7e4;
+  --md-sys-color-on-secondary-fixed: #0a1f1d;
+  --md-sys-color-on-secondary-fixed-variant: #364b48;
+  --md-sys-color-tertiary: #944a0d;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffdbc7;
+  --md-sys-color-on-tertiary-container: #733600;
+  --md-sys-color-tertiary-fixed: #ffdbc7;
+  --md-sys-color-on-tertiary-fixed: #311300;
+  --md-sys-color-on-tertiary-fixed-variant: #733600;
+  --md-sys-color-error: #a73830;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #87201b;
+
+  /* Extra accent containers (for module cards), tone 90 / tone 10 */
+  --pl-accent-violet-container: #e6deff;
+  --pl-accent-on-violet-container: #1d1148;
+  --pl-accent-sky-container: #cfe5ff;
+  --pl-accent-on-sky-container: #001d34;
+  --pl-accent-rose-container: #ffd9e5;
+  --pl-accent-on-rose-container: #390721;
+
+  /* Code surfaces */
+  --pl-code-surface: var(--md-sys-color-surface-container-high);
+  --pl-code-on-surface: var(--md-sys-color-on-surface);
+  --pl-code-keyword: #7a3a9a;
+  --pl-code-string: #2f6a1e;
+  --pl-code-function: #005f8f;
+  --pl-code-comment: #6e746c;
+  --pl-code-number: #944a0d;
+  --pl-code-punctuation: #555b54;
+
+  /* ---------- Typography ---------- */
+  --md-ref-typeface-brand: 'Roboto Flex Variable', 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --md-ref-typeface-plain: 'Roboto Flex Variable', 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pl-typeface-code: ui-monospace, 'SF Mono', 'Cascadia Code', 'Menlo', 'Consolas', monospace;
+
+  --md-sys-typescale-display-large: 400 57px/64px var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium: 400 45px/52px var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small: 400 36px/44px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large: 400 32px/40px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium: 400 28px/36px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small: 400 24px/32px var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large: 400 22px/28px var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-medium: 500 16px/24px var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small: 500 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large: 400 16px/24px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium: 400 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small: 400 12px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large: 500 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium: 500 12px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small: 500 11px/16px var(--md-ref-typeface-plain);
+
+  /* Expressive "emphasized" variants: heavier and a little wider */
+  --pl-emphasized-weight: 650;
+  --pl-emphasized-stretch: 112%;
+
+  /* Reading text for lessons: slightly larger than body-large for phones */
+  --pl-typescale-reading: 400 17px/26px var(--md-ref-typeface-plain);
+
+  /* ---------- Shape (expressive corner scale) ---------- */
+  --md-sys-shape-corner-none: 0;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* ---------- Motion (expressive spring approximations) ---------- */
+  --md-sys-motion-spring-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --md-sys-motion-spring-fast-spatial-duration: 350ms;
+  --md-sys-motion-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --md-sys-motion-spring-default-spatial-duration: 500ms;
+  --md-sys-motion-spring-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --md-sys-motion-spring-fast-effects-duration: 150ms;
+  --md-sys-motion-spring-default-effects: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --md-sys-motion-spring-default-effects-duration: 200ms;
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Elevation ---------- */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 3px 1px rgb(0 0 0 / 0.08);
+  --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.18), 0 2px 6px 2px rgb(0 0 0 / 0.08);
+  --md-sys-elevation-level3: 0 4px 8px 3px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.18);
+
+  /* ---------- State layers ---------- */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.1;
+  --md-sys-state-pressed-opacity: 0.1;
+  --md-sys-state-disabled-container-opacity: 0.12;
+  --md-sys-state-disabled-content-opacity: 0.38;
+
+  /* ---------- Layout ---------- */
+  --pl-content-max: 640px;
+  --pl-gutter: 16px;
+  --pl-touch-min: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-background: #161310;
+    --md-sys-color-on-background: #e9e1db;
+    --md-sys-color-surface: #161310;
+    --md-sys-color-surface-bright: #3d3834;
+    --md-sys-color-surface-container-lowest: #110e0b;
+    --md-sys-color-surface-container-low: #1e1b18;
+    --md-sys-color-surface-container: #231f1b;
+    --md-sys-color-surface-container-high: #2d2926;
+    --md-sys-color-surface-container-highest: #383430;
+    --md-sys-color-on-surface: #e9e1db;
+    --md-sys-color-on-surface-variant: #c2c8bf;
+    --md-sys-color-outline: #8c928a;
+    --md-sys-color-outline-variant: #424841;
+    --md-sys-color-inverse-surface: #e9e1db;
+    --md-sys-color-inverse-on-surface: #34302c;
+    --md-sys-color-primary: #6fd8c6;
+    --md-sys-color-on-primary: #003730;
+    --md-sys-color-primary-container: #005046;
+    --md-sys-color-on-primary-container: #8cf5e1;
+    --md-sys-color-primary-fixed: #8cf5e1;
+    --md-sys-color-on-primary-fixed: #00201b;
+    --md-sys-color-on-primary-fixed-variant: #005046;
+    --md-sys-color-inverse-primary: #006b5e;
+    --md-sys-color-secondary: #b4cbc8;
+    --md-sys-color-on-secondary: #1f3432;
+    --md-sys-color-secondary-container: #364b48;
+    --md-sys-color-on-secondary-container: #d0e7e4;
+    --md-sys-color-secondary-fixed: #d0e7e4;
+    --md-sys-color-on-secondary-fixed: #0a1f1d;
+    --md-sys-color-on-secondary-fixed-variant: #364b48;
+    --md-sys-color-tertiary: #ffb688;
+    --md-sys-color-on-tertiary: #512400;
+    --md-sys-color-tertiary-container: #733600;
+    --md-sys-color-on-tertiary-container: #ffdbc7;
+    --md-sys-color-tertiary-fixed: #ffdbc7;
+    --md-sys-color-on-tertiary-fixed: #311300;
+    --md-sys-color-on-tertiary-fixed-variant: #733600;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #660607;
+    --md-sys-color-error-container: #87201b;
+    --md-sys-color-on-error-container: #ffdad6;
+
+    --pl-accent-violet-container: #493e76;
+    --pl-accent-on-violet-container: #e6deff;
+    --pl-accent-sky-container: #1a4a70;
+    --pl-accent-on-sky-container: #cfe5ff;
+    --pl-accent-rose-container: #6e334e;
+    --pl-accent-on-rose-container: #ffd9e5;
+
+    --pl-code-surface: var(--md-sys-color-surface-container-high);
+    --pl-code-keyword: #d7a8f0;
+    --pl-code-string: #a6d98a;
+    --pl-code-function: #8ccff5;
+    --pl-code-comment: #9aa097;
+    --pl-code-number: #ffb688;
+    --pl-code-punctuation: #b9bfb6;
+
+    --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px 1px rgb(0 0 0 / 0.25);
+    --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 6px 2px rgb(0 0 0 / 0.25);
+    --md-sys-elevation-level3: 0 4px 8px 3px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-motion-spring-fast-spatial-duration: 0ms;
+    --md-sys-motion-spring-default-spatial-duration: 0ms;
+    --md-sys-motion-spring-fast-effects-duration: 0ms;
+    --md-sys-motion-spring-default-effects-duration: 0ms;
+  }
+}
