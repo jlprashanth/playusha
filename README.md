@@ -144,9 +144,65 @@ Tone is a hard requirement:
 - Encouraging but not saccharine: no confetti, no "Amazing!!!".
 - Graduated hints (nudge, then a bigger hint, then the answer with an explanation) so she is never stuck. Even after the answer is shown, she types it herself.
 
-The checker also enforces: every `Bi` has non-empty `en` and `te`; Show is at most 4 sentences in both languages; the loop runs in order; a choose task has exactly one correct option; the Do answer is not verbatim in Show; and every `DoStep` has a `decision`.
+The checker also enforces: every `Bi` has non-empty `en` and `te`; Show is at most 4 sentences in both languages; the loop runs in order; a choose task has exactly one correct option; the Do answer is not verbatim in Show; every `DoStep` has a `decision`; and the locator-gym rules below.
 
 App-chrome strings (buttons, labels) live in `src/i18n/strings.ts` and follow the same rules.
+
+---
+
+## The locator gym
+
+She types a Playwright locator, the gym runs it against a mock page inside the app, and outlines and numbers what it matched. If an action would hit several elements, she sees Playwright's strict-mode error, with every match numbered on the page. There are two ways in:
+
+- **Practice** (`#/practice`, the card on the home screen): eleven standalone challenges in `src/content/gym/practice.ts`. It is open from day one and stores nothing.
+- **A Do step in a lesson:** `task: 'locate'` (see `DoLocate` in `types.ts`). It names a `page`, the `target` anchor(s), and how the test will `use` the locator: `'act'` (`.click()`, one target, strict mode applies) or `'count'` (`toHaveCount(n)`, several targets).
+
+A line in the gym itself tells her it is a practice approximation, not real Playwright.
+
+### Judged on what it matched, never on the string
+
+Targets are **elements**: `data-gym="name"` anchors in the mock HTML. The anchor attribute is removed when the page is mounted, so no locator can see it. A locator passes when the set of elements it matches is exactly the target set, however it is written: role, text, CSS, `.nth()` or chaining. The hint-ladder answer is one example, and `alsoWorks` lists more that must also pass. On a pass she may see a "Worth knowing" note. It states a fact about the page or about Playwright (for example, `.nth()` depends on order) and never comments on her choice. It appears only for position-based picks and CSS classes or structure.
+
+### What the gym supports, and what it refuses
+
+The gym supports:
+
+- `getByRole` with `name`, `exact`, `level`, `checked` and `disabled`
+- `getByText`, `getByLabel`, `getByPlaceholder`, `getByAltText` and `getByTitle`, each with `exact`
+- `getByTestId`
+- `locator(css)`
+- `.filter({ hasText })` and `.filter({ hasNotText })`
+- `.first()`, `.last()` and `.nth(n)`
+- chaining
+
+Everything else gets a plain "not in the gym yet" message rather than a guess. That covers regexes, `has`, `.and()` and `.or()`, Playwright's own selector engines, `pressed` and `expanded`, and CSS that reaches `html` or `body`. Her input is read by a small hand-written tokenizer and recursive-descent parser (`src/gym/engine/`). Nothing is evaluated as code. Malformed input gets a caret under the spot plus an encouraging "what and where" message.
+
+The semantics are ported from Playwright 1.65.2's injected script, not guessed. That covers role and name matching, the text engine (which can match the scope element itself), labels, the `filter` text rules, CSS scoping in chains, and the strict-mode error format (`previewNode`). Roles and accessible names come from `dom-accessibility-api`. `src/gym/engine/aria.ts` holds four documented corrections where it differs from Playwright on these pages.
+
+### The parity guarantee
+
+`e2e/gym-parity.spec.ts` loads each mock page into a real browser. It runs about 1,200 locators through **both** the gym engine and real Playwright, on Chromium and WebKit, and fails if they ever match different elements. The locators come from three sources:
+
+- every role, name, text, label, attribute and test id on the page, plus variants
+- hand-written CSS, filter, nth and chain cases
+- every challenge answer and alternative
+
+For multi-match cases it also compares the gym's strict-mode text with Playwright's own error, word for word, apart from Playwright's `aka …` suggestions. The gym leaves those out and says so. A second pass checks that the page gives the same answers inside the app's shadow root as in a plain document. Because the gym only ever runs on these pages, this covers its whole input space. **If you change a mock page or the engine, run the parity test.**
+
+### Mock-page rules (enforced by `check:content`)
+
+Mock pages live in `src/content/gym/pages/` as plain HTML plus scoped CSS data. They are mounted in a shadow root with the CSS applied as a stylesheet object, and taps do nothing, so nothing she does can change what matches. The rules:
+
+- **Nothing hidden:** no `hidden`, `aria-hidden`, `inert`, inline `style`, or CSS that hides things. The gym does not model visibility, so visibility must never decide a match.
+- No `<script>`, `<style>`, `<iframe>`, `<template>` or `<slot>`, and no `<html>`, `<head>` or `<body>`.
+- Anchors are unique, and images are files under `public/` (they work offline).
+- Imperfect markup is welcome and on purpose. There is a `<span>` acting as a link, an input with only a placeholder, and a `<div>` styled as a button.
+
+For every locate step and every practice challenge, the checker:
+
+- confirms that the page and the target anchors exist
+- confirms that `act` has one target and `count` has more than one
+- runs the hint answer and every `alsoWorks` locator through the engine in jsdom, and fails unless each one matches the targets exactly
 
 ---
 
@@ -161,7 +217,7 @@ npm run check:content   # content and tone checker
 npm run build           # typecheck + production build to dist/
 npm run preview         # serve dist/ at http://localhost:4173/playusha/
 npm run test:unit       # node:test unit tests in tests/ (normalisation, gym parser/engine)
-npm run test:e2e        # Playwright smoke test of the app (iPhone + desktop)
+npm run test:e2e        # Playwright: the app, the gym, and gym-vs-Playwright parity (iPhone + desktop)
 ```
 
 The first time you run e2e: `npx playwright install chromium webkit`.

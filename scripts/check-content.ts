@@ -13,12 +13,25 @@
  *  - a Show step's `selenium.note` never refers to position (right, left,
  *    above, below, side by side; Tenglish pakkana, kinda, paina), because
  *    the layout changes and content must not assume it
+ *  - locator gym (`task: 'locate'` in lessons, and every practice
+ *    challenge): the page and target anchors exist; `act` has one target,
+ *    `count` more than one; the hint answer and every `alsoWorks` locator
+ *    parse, are in the gym, and — run by the gym engine on the page in
+ *    jsdom — match the target elements EXACTLY; a lesson answer is not
+ *    verbatim in its Show step
+ *  - mock pages: no <script>, <style>, <iframe>, <template>, <slot>, no
+ *    <html>/<head>/<body>, nothing hidden (hidden, aria-hidden, inert,
+ *    inline style), anchors unique, images exist under public/
  */
+import { JSDOM } from 'jsdom';
 import { readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildCurriculum } from '../src/content/curriculum';
-import type { Bi, Lesson, Module } from '../src/content/types';
+import { mockPages } from '../src/content/gym/pages';
+import { alsoWorks, practice } from '../src/content/gym/practice';
+import type { Bi, DoLocate, Lesson, MockPageId, Module } from '../src/content/types';
+import { evaluateLocator, judge, mountMockPage } from '../src/gym/engine';
 import { strings } from '../src/i18n/strings';
 import { checkCode, normalise } from '../src/lesson/validate';
 import { gymMessages } from '../src/gym/engine/messages';
@@ -121,7 +134,18 @@ function checkLesson(m: Module, l: Lesson) {
   if (!doStep.decision?.trim()) err(`${where}.do`, 'missing `decision` (what she has to decide)');
 
   const [, , answer] = doStep.hints;
-  if (doStep.task === 'write' || doStep.task === 'fix') {
+  if (doStep.task === 'locate') {
+    checkLocate(`${where}.do`, doStep);
+    // Decision, not recall: the locator must not be sitting in the Show step.
+    if (answer.code) {
+      const showText = normalise(
+        [show.body.en, show.body.te, show.code?.code, show.selenium?.playwright.code].filter(Boolean).join('\n'),
+      );
+      const ans = normalise(answer.code.replace(/^page\./, ''));
+      if (showText.includes(ans))
+        err(`${where}.do`, `answer appears verbatim in the Show step: recall, not a decision ("${ans}")`);
+    }
+  } else if (doStep.task === 'write' || doStep.task === 'fix') {
     if (!answer.code) err(`${where}.do.hints[2]`, 'write/fix tasks need answer.code');
     else {
       const r = checkCode(answer.code, doStep.check);
@@ -146,6 +170,101 @@ function checkLesson(m: Module, l: Lesson) {
     const correct = doStep.options.filter((o) => o.correct).length;
     if (correct !== 1) err(`${where}.do`, `choose task needs exactly one correct option (has ${correct})`);
   }
+}
+
+/* ---------- Locator gym ---------- */
+
+/** Mounts a mock page in jsdom: the same engine she runs, on the same HTML. */
+function mountInJsdom(id: MockPageId) {
+  const dom = new JSDOM(`<!doctype html><html><head><style>${mockPages[id].css}</style></head><body></body></html>`);
+  return mountMockPage(dom.window.document.body, mockPages[id].html);
+}
+
+/** Runs a locator through the gym and the judge; returns a problem, or null when it passes. */
+function locatorProblem(step: DoLocate, src: string): string | null {
+  const { root, anchors } = mountInJsdom(step.page);
+  const ev = evaluateLocator(root, src);
+  if (!ev.ok) return `the gym does not accept it (${ev.kind}): ${ev.message.en}`;
+  const targets = step.target.map((t) => anchors.get(t)!);
+  const v = judge({ root, locator: ev.locator, matches: ev.resolution.matches, targets, use: step.use });
+  return v.kind === 'pass' ? null : `it does not match the target exactly (${v.kind}: ${v.message.en})`;
+}
+
+function checkLocate(where: string, step: DoLocate, others: string[] = []) {
+  const page = mockPages[step.page];
+  if (!page) return err(where, `unknown mock page "${step.page}"`);
+  const { anchors } = mountInJsdom(step.page);
+  const missing = step.target.filter((t) => !anchors.has(t));
+  if (missing.length) return err(where, `target anchor(s) not on the ${step.page} page: ${missing.join(', ')}`);
+  if (new Set(step.target).size !== step.target.length) err(where, 'target lists an anchor twice');
+  if (step.use === 'act' && step.target.length !== 1)
+    err(where, `use: 'act' needs exactly one target (strict mode); has ${step.target.length}`);
+  if (step.use === 'count' && step.target.length < 2)
+    err(where, `use: 'count' is for several elements; has ${step.target.length}`);
+  if (!step.decision?.trim()) err(where, 'missing `decision` (what she has to decide)');
+
+  const answer = step.hints[2].code;
+  if (!answer) return err(`${where}.hints[2]`, 'locate tasks need answer.code (one working locator)');
+  for (const src of [answer, ...others]) {
+    const problem = locatorProblem(step, src);
+    if (problem) err(where, `${src === answer ? 'hint answer' : 'alsoWorks'} ${src}: ${problem}`);
+  }
+}
+
+const MOCK_FORBIDDEN_TAGS = ['script', 'style', 'iframe', 'template', 'slot', 'html', 'head', 'body', 'link', 'meta'];
+const MOCK_FORBIDDEN_ATTRS = ['hidden', 'aria-hidden', 'inert', 'style'];
+
+/**
+ * Mock-page rules. Nothing on a mock page is hidden, so visibility never
+ * decides a match (the gym does not model it). CSS lives in the page's
+ * `css`, applied as a stylesheet object, never as an element a locator could
+ * match. No document-level elements: the page is mounted inside the app.
+ */
+function checkMockPages() {
+  for (const [id, page] of Object.entries(mockPages)) {
+    const where = `gym/pages/${id}`;
+    if (page.id !== id) err(where, `id "${page.id}" does not match its key "${id}"`);
+    walk(page.title, `${where}.title`);
+    // Parse with a template so <html>/<body> tags would survive as elements
+    const dom = new JSDOM('<!doctype html><template></template>');
+    const tpl = dom.window.document.querySelector('template')!;
+    tpl.innerHTML = page.html;
+    const all = [...tpl.content.querySelectorAll('*')];
+    for (const tag of MOCK_FORBIDDEN_TAGS)
+      if (all.some((el) => el.localName === tag) || new RegExp(`<${tag}[\\s>/]`, 'i').test(page.html))
+        err(where, `no <${tag}> in a mock page`);
+    for (const attr of MOCK_FORBIDDEN_ATTRS) {
+      const bad = all.filter((el) => el.hasAttribute(attr));
+      if (bad.length) err(where, `no \`${attr}\` attribute in a mock page (on <${bad[0].localName}>)`);
+    }
+    if (/display\s*:\s*none|visibility\s*:\s*hidden|content-visibility/i.test(page.css))
+      err(where, 'mock-page CSS must not hide anything');
+    if (/@import|url\(\s*['"]?(https?:)?\/\//i.test(page.css)) err(where, 'mock-page CSS must not load anything');
+    try {
+      mountInJsdom(id as MockPageId);
+    } catch (e) {
+      err(where, (e as Error).message);
+    }
+    for (const img of all.filter((el) => el.localName === 'img')) {
+      const src = img.getAttribute('src') ?? '';
+      if (!img.hasAttribute('alt')) err(where, `<img src="${src}"> has no alt`);
+      if (/^(https?:)?\/\//.test(src) || !existsSync(join('public', src)))
+        err(where, `image "${src}" must be a file under public/ (works offline)`);
+    }
+  }
+}
+
+function checkPractice() {
+  const ids = new Set<string>();
+  practice.forEach((c, i) => {
+    const where = `gym/practice[${i}] ${c.id}`;
+    if (ids.has(c.id)) err(where, 'duplicate challenge id');
+    ids.add(c.id);
+    if (c.do.task !== 'locate') err(where, "practice challenges are task: 'locate'");
+    walk(c, `gym/practice[${i}]`);
+    checkLocate(where, c.do, alsoWorks[c.id] ?? []);
+  });
+  for (const id of Object.keys(alsoWorks)) if (!ids.has(id)) err('gym/practice alsoWorks', `no challenge "${id}"`);
 }
 
 /* ---------- Load modules from disk (no Vite here) ---------- */
@@ -174,9 +293,14 @@ async function main() {
   walk(strings, 'ui-strings');
   // Locator gym messages are feedback she sees after trying a locator
   walk(gymMessages, 'gym-feedback');
+  checkMockPages();
+  checkPractice();
 
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
-  console.log(`Checked ${modules.length} modules, ${lessons} lessons, and the app strings.`);
+  console.log(
+    `Checked ${modules.length} modules, ${lessons} lessons, ${Object.keys(mockPages).length} mock pages, ` +
+      `${practice.length} practice challenges, and the app strings.`,
+  );
   for (const w of warnings) console.log(w);
   if (errors.length) {
     for (const e of errors) console.error(e);
