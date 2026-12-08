@@ -21,6 +21,7 @@ import { buildCurriculum } from '../src/content/curriculum';
 import type { Bi, Lesson, Module } from '../src/content/types';
 import { strings } from '../src/i18n/strings';
 import { checkCode, normalise } from '../src/lesson/validate';
+import { gymMessages } from '../src/gym/engine/messages';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -171,6 +172,8 @@ async function main() {
   });
 
   walk(strings, 'ui-strings');
+  // Locator gym messages are feedback she sees after trying a locator
+  walk(gymMessages, 'gym-feedback');
 
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
   console.log(`Checked ${modules.length} modules, ${lessons} lessons, and the app strings.`);
