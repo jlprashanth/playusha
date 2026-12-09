@@ -476,6 +476,26 @@ const MODULE_5 = [
   'm05-l06-beyond-the-dom',
 ];
 
+const MODULE_6 = [
+  'm06-l01-click-and-variants',
+  'm06-l02-fill-and-press-sequentially',
+  'm06-l03-check-and-uncheck',
+  'm06-l04-native-select',
+  'm06-l05-custom-dropdowns',
+  'm06-l06-keyboard',
+  'm06-l07-hover-focus-drag',
+  'm06-l08-file-upload',
+];
+
+const MODULE_7 = [
+  'm07-l01-which-tool',
+  'm07-l02-reading-a-trace',
+  'm07-l03-ui-mode',
+  'm07-l04-codegen',
+  'm07-l05-inspector-and-pause',
+  'm07-l06-debugging-order',
+];
+
 test('Module 6 opens after Module 5, and its Do steps read real output', async ({ page }) => {
   await finishModule1(page, [...MODULE_2, ...MODULE_3, ...MODULE_4, ...MODULE_5]);
   const card = page.getByTestId('module-card').nth(5);
@@ -581,6 +601,82 @@ test('Module 6 opens after Module 5, and its Do steps read real output', async (
   await expectNoWrong(page);
 });
 
+test('Module 7 opens after Module 6, and its Do steps read real traces, output and Codegen', async ({ page }) => {
+  await finishModule1(page, [...MODULE_2, ...MODULE_3, ...MODULE_4, ...MODULE_5, ...MODULE_6]);
+  const card = page.getByTestId('module-card').nth(6);
+  await expect(card).toHaveAttribute('data-state', 'open');
+  await expect(card).toContainText('Debugging and the tools');
+  await expect(page.getByTestId('module-card').nth(7)).toHaveAttribute('data-state', 'locked');
+
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  const status = page.getByRole('status');
+
+  // 7.1 (write): retries is 0 locally, so on-first-retry never switched on
+  await toDoStep(page, 'm07-l01-which-tool');
+  await expect(page.getByRole('figure', { name: 'terminal: cart.spec.ts' })).toContainText('cart-cart-total-chromium');
+  await editor.fill('npx playwright test cart.spec.ts --project=chromium --trace=on-first-retry');
+  await check.click();
+  await expect(status).toContainText('records only on a retry');
+  await editor.fill('npx playwright test cart.spec.ts --project=chromium --retries=1');
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 7.2 (choose): the click waits on a disabled button, and the request list says why
+  await toDoStep(page, 'm07-l02-reading-a-trace');
+  await expect(page.getByRole('figure', { name: 'terminal: checkout trace' })).toContainText('address-check');
+  await page.getByRole('radio', { name: /Give the click more time/ }).click();
+  await expect(status).toContainText('element is not enabled');
+  await page.getByRole('radio', { name: /address check returned 500/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 7.3 (choose): Java has no UI Mode, and the stop is on CI
+  await toDoStep(page, 'm07-l03-ui-mode');
+  await page.getByRole('radio', { name: /run npx playwright test --ui in the Java project/ }).click();
+  await expect(status).toContainText('starts the TypeScript test runner');
+  await page.getByRole('radio', { name: /Record a trace on the CI run/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 7.4 (write): a recording with no check and a click before every fill
+  await toDoStep(page, 'm07-l04-codegen');
+  await expect(page.getByRole('figure', { name: 'what Codegen wrote' })).toContainText("test('test', async ({ page }) => {");
+  await editor.fill(
+    "test('test', async ({ page }) => {\n  await page.goto('http://localhost:4320/');\n  await page.getByRole('textbox', { name: 'Full name' }).click();\n  await page.getByRole('textbox', { name: 'Full name' }).fill('Priya Rao');\n});",
+  );
+  await check.click();
+  await expect(status).toContainText('focuses the field by itself');
+  await editor.fill(
+    "test('a visitor can join the club', async ({ page }) => {\n  await page.goto('http://localhost:4320/');\n  await page.getByLabel('Full name').fill('Priya Rao');\n  await page.getByLabel('Email').fill('priya@example.com');\n  await page.getByLabel('I agree to the terms').check();\n  await page.getByRole('button', { name: 'Join now' }).click();\n  await expect(page.getByRole('status')).toHaveText('Welcome, Priya Rao');\n});",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 7.5 (fix): a pause on the first line, unguarded
+  await toDoStep(page, 'm07-l05-inspector-and-pause');
+  await expect(page.getByRole('figure', { name: 'terminal: discount.spec.ts' })).toContainText('element is not enabled');
+  await editor.fill(
+    "await page.setContent(basketPage);\nawait page.pause();\nawait page.getByRole('button', { name: 'Apply code' }).click();\nawait expect(page.getByRole('status')).toHaveText('Total: 36');",
+  );
+  await check.click();
+  await expect(status).toContainText('runs every time, for everyone');
+  await editor.fill(
+    "await page.setContent(basketPage);\nif (process.env.DEBUG_BASKET) await page.pause();\nawait page.getByRole('button', { name: 'Apply code' }).click();\nawait expect(page.getByRole('status')).toHaveText('Total: 36');",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 7.6 (write): the test clock is not the click's clock
+  await toDoStep(page, 'm07-l06-debugging-order');
+  await expect(page.getByRole('figure', { name: 'playwright.config.ts' })).toContainText('timeout: 30_000');
+  await editor.fill('timeout: 5000,');
+  await check.click();
+  await expect(status).toContainText('clock for the whole test');
+  await editor.fill('actionTimeout: 5000,');
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('Module 8 is on the home screen, waiting behind Module 7', async ({ page }) => {
   await page.goto('./');
   const card = page.getByTestId('module-card').nth(7);
@@ -589,9 +685,9 @@ test('Module 8 is on the home screen, waiting behind Module 7', async ({ page })
   await expect(card).toContainText('Opens after Module 7');
 });
 
-// Module 7 has no lessons yet, so Module 8 cannot be opened in a production build, not even by a deep link
-// (a locked module redirects home). Switch this to `test(` once Module 7 has lessons and finishing it can be seeded.
-test.fixme('Module 8: its lessons open, and its Do steps read real output', async ({ page }) => {
+test('Module 8: its lessons open after Module 7, and its Do steps read real output', async ({ page }) => {
+  await finishModule1(page, [...MODULE_2, ...MODULE_3, ...MODULE_4, ...MODULE_5, ...MODULE_6, ...MODULE_7]);
+  await expect(page.getByTestId('module-card').nth(7)).toHaveAttribute('data-state', 'open');
   const editor = page.getByTestId('do-editor');
   const check = page.getByRole('button', { name: 'Check' });
   const status = page.getByRole('status');
