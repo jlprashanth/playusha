@@ -78,7 +78,7 @@ function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean
 
   return (
     <>
-      {step.task === 'write' && step.context && <CodeBlock {...step.context} />}
+      {(step.task === 'write' || step.task === 'fix') && step.context && <CodeBlock {...step.context} />}
       <TextArea
         code
         label={step.task === 'fix' ? ui('editTheCode') : ui('yourAnswer')}

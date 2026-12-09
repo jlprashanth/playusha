@@ -288,6 +288,88 @@ test('Module 3: the write and choose Do steps, and the real error in 3.1', async
   await expectNoWrong(page);
 });
 
+const MODULE_3 = [
+  'm03-l01-recipe-not-result',
+  'm03-l02-role-and-name',
+  'm03-l03-label-text-testid',
+  'm03-l04-strict-and-filter',
+  'm03-l05-chaining-scoping',
+  'm03-l06-css-xpath-last-resort',
+];
+
+test('Module 4 opens after Module 3, and its Do steps read real output', async ({ page }) => {
+  await finishModule1(page, [...MODULE_2, ...MODULE_3]);
+  const card = page.getByTestId('module-card').nth(3);
+  await expect(card).toHaveAttribute('data-state', 'open');
+  await expect(card).toContainText('Async and auto-waiting');
+  await expect(page.getByTestId('module-card').nth(4)).toHaveAttribute('data-state', 'locked');
+
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+
+  // 4.1: the terminal shows a Promise where a title should be; await goes on the call, not the print
+  await toDoStep(page, 'm04-l01-why-async-exists');
+  await expect(page.getByRole('figure', { name: 'terminal: title.spec.ts' })).toContainText('Promise { <pending> }');
+  await editor.fill("const title = page.title();\nawait console.log('Title is', title);");
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('goes on the thing that returns the placeholder');
+  await editor.fill("const title = await page.title();\nconsole.log('Title is', title);");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 4.2: listening has to start before the click
+  await toDoStep(page, 'm04-l02-what-await-does');
+  await expect(page.getByRole('figure', { name: 'terminal: terms.spec.ts' })).toContainText('waiting for event "popup"');
+  await editor.fill(
+    "const popup = await page.waitForEvent('popup');\nawait page.getByRole('link', { name: 'Terms' }).click();\nawait expect(popup).toHaveURL(/terms/);",
+  );
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('wait forever');
+  await editor.fill(
+    "const popupPromise = page.waitForEvent('popup');\nawait page.getByRole('link', { name: 'Terms' }).click();\nconst popup = await popupPromise;\nawait expect(popup).toHaveURL(/terms/);",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 4.3: the error blames the expect; the cause is the goto above it, and the last line is next
+  await toDoStep(page, 'm04-l03-missing-awaits');
+  await expect(page.getByRole('figure', { name: 'terminal: dashboard.spec.ts (CI)' })).toContainText('expect(locator).toBeVisible() failed');
+  const dashboard = (goto: string, click: string) =>
+    [
+      goto,
+      "const heading = page.getByRole('heading', { name: 'Dashboard' });",
+      'await expect(heading).toBeVisible();',
+      "const refresh = page.getByRole('button', { name: 'Refresh' });",
+      click,
+    ].join('\n');
+  await editor.fill(dashboard("await page.goto('http://example.test/app');", 'refresh.click();'));
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('nothing comes after it');
+  await editor.fill(dashboard("await page.goto('http://example.test/app');", 'await refresh.click();'));
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 4.4: the log names the check that never passes
+  await toDoStep(page, 'm04-l04-auto-waiting');
+  await expect(page.getByRole('figure', { name: 'terminal: moving.spec.ts' })).toContainText('element is not stable');
+  await page.getByRole('radio', { name: /The button is disabled/ }).click();
+  await expect(page.getByRole('status')).toContainText('element is not enabled');
+  await page.getByRole('radio', { name: /keeps moving/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 4.5: a one-time count is replaced by the retrying assertion, with its await
+  await toDoStep(page, 'm04-l05-snapshot-reads');
+  await expect(page.getByRole('figure', { name: 'terminal: rows.spec.ts' })).toContainText('Received: 1');
+  const head = "await page.getByRole('button', { name: 'Search' }).click();\nconst rows = page.getByRole('row');\n";
+  await editor.fill(head + 'expect(rows).toHaveCount(4);');
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('missing something from Lesson 3');
+  await editor.fill(head + 'await expect(rows).toHaveCount(4);');
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('works offline once loaded (service worker)', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
   await page.goto('./');

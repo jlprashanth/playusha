@@ -147,6 +147,8 @@ export interface DoWrite extends DoBase {
 /** She edits broken code. The editor starts with `buggy` in it. */
 export interface DoFix extends DoBase {
   task: 'fix';
+  /** Read-only material to decide from, such as the terminal output the bug produced. */
+  context?: CodeSnippet;
   buggy: CodeSnippet;
   check: CodeCheck;
 }

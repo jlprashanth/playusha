@@ -90,7 +90,7 @@ export default defineLesson({
     { kind: 'do', task: 'write',          // or 'fix' (editor starts with `buggy`) or 'choose'
       decision: 'What she must work out that Show did not hand her.',
       prompt: { en: '…', te: '…' },
-      context: { lang: 'text', code: `…` },   // read-only material to decide from
+      context: { lang: 'text', code: `…` },   // read-only material to decide from (write, fix and choose tasks)
       answerLang: 'bash',
       check: {
         accept: [/^npx playwright test --headed$/],   // against NORMALISED input (below)
