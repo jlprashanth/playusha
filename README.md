@@ -12,7 +12,7 @@ Every lesson is exactly these five steps, in this order. The type system enforce
 
 | # | Step | What she does | Rule |
 |---|---|---|---|
-| 1 | **Show** | Reads one concept | 3–4 sentences max. The checker fails anything longer. |
+| 1 | **Show** | Reads one concept | Short sentences, at most 7 per body and 30 words per sentence (aim for 25). The checker fails anything longer. |
 | 2 | **Predict** | Writes a free-text guess about some code | Asked *before* anything is explained. The reveal stays hidden until she submits. |
 | 3 | **Do** | Writes code, fixes a bug, or picks an option, and the app checks it | **Must require a decision, not recall** (see below). |
 | 4 | **Say it back** | Explains it in her own words | Free text, never auto-graded. The model answer appears only after she submits. |
@@ -149,7 +149,7 @@ Tone is a hard requirement:
 - Encouraging but not saccharine: no confetti, no "Amazing!!!".
 - Graduated hints (nudge, then a bigger hint, then the answer with an explanation) so she is never stuck. Even after the answer is shown, she types it herself.
 
-The checker also enforces: every `Bi` has non-empty `en` and `te`; Show is at most 4 sentences in both languages; the loop runs in order; a choose task has exactly one correct option; the Do answer is not verbatim in Show; every `DoStep` has a `decision`; and the locator-gym rules below.
+The checker also enforces: every `Bi` has non-empty `en` and `te`; Show is at most 7 sentences, none over 30 words, in both languages; the loop runs in order; a choose task has exactly one correct option; the Do answer is not verbatim in Show; every `DoStep` has a `decision`; and the locator-gym rules below.
 
 App-chrome strings (buttons, labels) live in `src/i18n/strings.ts` and follow the same rules.
 

@@ -6,8 +6,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Roles come first, but some elements are better found another way. `getByLabel` finds a form field by its `<label>` or its `aria-label`, `getByPlaceholder` finds one that has only a placeholder, `getByText` finds plain text that has no role, and `getByTestId` finds an element by a `data-testid` the developers added for tests. Pick the first one that matches how a user would describe the element, and keep `getByTestId` for when nothing the user sees is steady enough.',
-        te: 'Roles mundu vastayi, kaani konni elements ni vere daarilo kanukkodam manchidi. `getByLabel` form field ni daani `<label>` leka `aria-label` tho kanukkuntundi, `getByPlaceholder` placeholder maatrame unna field ni, `getByText` role lekunda unna plain text ni, `getByTestId` developers tests kosam pettina `data-testid` tho element ni. User aa element ni ela describe chesthado daaniki match ayye modati daanni pick cheyyi, user ki kanipinche edi kuda stable ga lenappudu maatrame `getByTestId` vaadu.',
+        en: 'Roles come first, but some elements are better found another way. `getByLabel` finds a form field by its `<label>` or its `aria-label`, and `getByPlaceholder` finds one that has only a placeholder. `getByText` finds plain text that has no role. `getByTestId` finds an element by a `data-testid` the developers added for tests. Pick the first one that matches how a user would describe the element. Keep `getByTestId` for when nothing the user sees is steady enough.',
+        te: 'Roles mundu vastayi, kaani konni elements ni vere daarilo kanukkodam manchidi. `getByLabel` form field ni daani `<label>` leka `aria-label` tho kanukkuntundi, `getByPlaceholder` placeholder maatrame unna field ni. `getByText` role lekunda unna plain text ni kanukkuntundi. `getByTestId` developers tests kosam pettina `data-testid` tho element ni kanukkuntundi. User aa element ni ela describe chesthado daaniki match ayye modati daanni pick cheyyi. User ki kanipinche edi kuda stable ga lenappudu maatrame `getByTestId` vaadu.',
       },
       code: {
         lang: 'ts',

@@ -4,7 +4,8 @@
  * Fails (exit 1) when content breaks the rules in README.md:
  *  - every Bi has non-empty `en` and `te`
  *  - tone: banned words ("wrong", "tappu", scores, cheerleading…)
- *  - Show bodies are at most 4 sentences
+ *  - Show bodies are at most 7 sentences
+ *  - no sentence in a Show body runs past 30 words (either language)
  *  - every lesson runs the full 5-step loop in order
  *  - Do steps: the answer in the hint ladder passes its own check; a fix
  *    task's buggy code does NOT pass; a choose task has exactly one correct
@@ -111,6 +112,19 @@ function sentenceCount(text: string): number {
     .filter((s) => s.trim().length > 0).length;
 }
 
+/** Longest sentence in a Show body, in words. A `code span` counts as one word. */
+const MAX_SHOW_SENTENCE_WORDS = 30;
+/** Short sentences take more of them: the word cap, not this, keeps Show light. */
+const MAX_SHOW_SENTENCES = 7;
+function longestSentence(text: string): { words: number; sentence: string } {
+  let best = { words: 0, sentence: '' };
+  for (const s of text.replace(/`[^`]*`/g, 'CODE').split(/[.?!](?=\s|$)|\n+/)) {
+    const words = s.trim().split(/\s+/).filter(Boolean).length;
+    if (words > best.words) best = { words, sentence: s.trim() };
+  }
+  return best;
+}
+
 /* ---------- Lessons ---------- */
 
 const ORDER = ['show', 'predict', 'do', 'sayItBack', 'realTask'] as const;
@@ -128,7 +142,10 @@ function checkLesson(m: Module, l: Lesson) {
 
   for (const lang of ['en', 'te'] as const) {
     const n = sentenceCount(show.body[lang]);
-    if (n > 4) err(`${where}.show.body.${lang}`, `${n} sentences; Show is 3–4 sentences max`);
+    if (n > MAX_SHOW_SENTENCES) err(`${where}.show.body.${lang}`, `${n} sentences; Show is ${MAX_SHOW_SENTENCES} sentences max`);
+    const { words, sentence } = longestSentence(show.body[lang]);
+    if (words > MAX_SHOW_SENTENCE_WORDS)
+      err(`${where}.show.body.${lang}`, `a sentence runs ${words} words (max ${MAX_SHOW_SENTENCE_WORDS}): "${sentence.slice(0, 70)}…"`);
   }
 
   if (!doStep.decision?.trim()) err(`${where}.do`, 'missing `decision` (what she has to decide)');

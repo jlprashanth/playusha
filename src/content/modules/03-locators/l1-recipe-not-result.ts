@@ -7,7 +7,7 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'In Selenium, `findElement` finds the element at that moment and hands you a `WebElement`, a reference to that exact piece of the page. If the page rebuilds itself, that piece is thrown away and your reference points at nothing, which is where `StaleElementReferenceException` comes from. A Playwright locator is not a reference to an element: it is a recipe, a description of how to find one. Every time you click or assert, Playwright follows the recipe again on the page as it is at that moment, so there is nothing to go stale.',
+        en: 'In Selenium, `findElement` finds the element at that moment and hands you a `WebElement`, a reference to that exact piece of the page. If the page rebuilds itself, that piece is thrown away and your reference points at nothing. That is where `StaleElementReferenceException` comes from. A Playwright locator is not a reference to an element: it is a recipe, a description of how to find one. Every time you click or assert, Playwright follows the recipe again on the page as it is at that moment. So there is nothing to go stale.',
         te: 'Selenium lo `findElement` aa moment lo element ni kanipettesi `WebElement` istundi — page lo aa exact piece ki oka reference. Page tanani tane malli build chesukunte aa piece paaresthundi, nee reference edi lenidaanini chupistundi — `StaleElementReferenceException` ikkadi nundi vastundi. Playwright locator element ki reference kaadu: adi oka recipe, oka element ni ela kanukkovalo cheppe description. Prathi sari click leka assert chesinappudu, Playwright aa recipe ni page appudu unna state meeda malli follow chesthundi — so stale avvadaniki emi ledu.',
       },
       selenium: {

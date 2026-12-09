@@ -6,7 +6,7 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Playwright actions are strict: if a locator matches more than one element, `click()` stops with a strict mode violation instead of guessing. `.first()`, `.last()` and `.nth()` silence that error by picking by position, but position is only how the page happens to be ordered today. `.filter({ hasText: … })` keeps the elements that contain some text, and `.filter({ hasNotText: … })` keeps the ones that do not, so the locator still means the same element when the order changes.',
+        en: 'Playwright actions are strict: if a locator matches more than one element, `click()` stops with a strict mode violation instead of guessing. `.first()`, `.last()` and `.nth()` silence that error by picking by position. But position is only how the page happens to be ordered today. `.filter({ hasText: … })` keeps the elements that contain some text, and `.filter({ hasNotText: … })` keeps the ones that do not. So the locator still means the same element when the order changes.',
         te: 'Playwright actions strict: locator okati kanna ekkuva elements ni match chesthe, `click()` guess cheyyakunda strict mode violation tho aagipothundi. `.first()`, `.last()`, `.nth()` aa error ni position tho pick chesi aapesthayi, kaani position ante ippudu page order ela undo anthe. `.filter({ hasText: … })` konta text unna elements ni unchutundi, `.filter({ hasNotText: … })` leni vaatini unchutundi, so order maarina locator ade element ni suchisthundi.',
       },
       code: {

@@ -6,7 +6,7 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Every element on a page has a role, which is what kind of thing it is for a user: a button, a link, a checkbox, a heading. Most also have an accessible name, which is what it is called: the text on a button, the label of a field, the `aria-label` of an icon. `getByRole(\'button\', { name: \'Sign in\' })` asks for exactly that, the way a screen reader user finds it, so it keeps working when classes, ids and layout change. Reach for it first, and use the Accessibility tab in Chrome DevTools to see the role and name of any element.',
+        en: 'Every element on a page has a role, which is what kind of thing it is for a user: a button, a link, a checkbox, a heading. Most also have an accessible name, which is what it is called: the text on a button, the label of a field, the `aria-label` of an icon. `getByRole(\'button\', { name: \'Sign in\' })` asks for exactly that, the way a screen reader user finds it. So it keeps working when classes, ids and layout change. Reach for it first, and use the Accessibility tab in Chrome DevTools to see the role and name of any element.',
         te: 'Page lo prathi element ki oka role untundi — user ki adi ye rakam: button, link, checkbox, heading. Chaala vaatiki accessible name kuda untundi — daani peru: button meeda text, field label, icon `aria-label`. `getByRole(\'button\', { name: \'Sign in\' })` exactly adi adugutundi, screen reader user kanukkune laage, anduke classes, ids, layout maarina idi pani chesthundi. Mundu idi vaadu, mariyu e element role, name aina chudataniki Chrome DevTools lo Accessibility tab vaadu.',
       },
       selenium: {
