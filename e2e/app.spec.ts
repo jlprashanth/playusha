@@ -370,8 +370,17 @@ test('Module 4 opens after Module 3, and its Do steps read real output', async (
   await expectNoWrong(page);
 });
 
-test('works offline once loaded (service worker)', async ({ page, context }, info) => {
+test('works offline once loaded (service worker), including the lazy lesson and gym chunks', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
+  // Every script the PAGE asks for while she is online. Lesson and gym chunks
+  // must not be among them: offline has to get them from the precache.
+  const fetchedOnline: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.js')) fetchedOnline.push(r.url());
+  });
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
   await page.evaluate(async () => {
@@ -381,9 +390,34 @@ test('works offline once loaded (service worker)', async ({ page, context }, inf
   await expect
     .poll(async () => page.evaluate(async () => (await caches.keys()).length), { timeout: 15_000 })
     .toBeGreaterThan(0);
+  // ...and hold until it holds the lazy chunks too, not just the shell.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(async () => {
+          const urls: string[] = [];
+          for (const name of await caches.keys()) for (const r of await (await caches.open(name)).keys()) urls.push(r.url);
+          return ['LocateTask-', 'LessonPlayer-', 'PracticeScreen-', 'l5-your-first-test-', 'l5-snapshot-reads-'].every((n) =>
+            urls.some((u) => u.includes(`/${n}`) && u.endsWith('.js')),
+          );
+        }),
+      { timeout: 15_000 },
+    )
+    .toBe(true);
+  expect(fetchedOnline.filter((u) => /LocateTask|LessonPlayer|PracticeScreen|\/l\d-/.test(u))).toEqual([]);
+
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  // A lesson: LessonPlayer plus that lesson's own chunk, neither ever fetched online
   await page.goto('./#/l/m01-l05-first-test');
   await expect(page.getByRole('heading', { name: 'Your first test, written by you' })).toBeVisible();
+  await expect(page.getByTestId('next')).toBeVisible();
+  // The locator gym: PracticeScreen plus the engine, mock pages and styles
+  await page.goto('./#/practice/add-headphones');
+  await expect(page.getByTestId('gym-input')).toBeVisible();
+  await page.getByTestId('gym-input').fill("page.getByRole('button', { name: 'Add to cart' }).first()");
+  await page.getByTestId('gym-input').press('Enter');
+  await expect(page.getByTestId('gym-verdict')).toBeVisible();
+  expect(errors).toEqual([]);
 });

@@ -55,7 +55,7 @@ src/content/
 
 **Adding a module means adding data files, and nothing else.** Every folder in `src/content/modules/` with an `index.ts` that default-exports a `Module` shows up on the home screen, sorted by `number`. No app code imports a specific module.
 
-- **To author Module 2:** add lesson files to `modules/02-reading-errors/` and list them in its `index.ts`. A module with `lessons: []` shows as "Coming soon".
+- **To author Module 2:** add lesson files to `modules/02-reading-errors/` and list them in its `index.ts` as `{ id, title, minutes, load: () => import('./l1-…') }`. A module with `lessons: []` shows as "Coming soon".
 - **To add a 13th module:** create `modules/13-something/index.ts` with `number: 13`.
 - **Unlocking:** module N opens once every lesson in module N−1 has *any* status ("got it" **or** "coming back to this"). Coming back never blocks her.
 
@@ -69,15 +69,20 @@ All learner-facing prose has type `Bi = { en: string; te: string }`. Both fields
 - Inline markup: `` `code` `` and `**bold**`. A blank line (`\n\n`) starts a new paragraph. Nothing else is rendered.
 - Code (`CodeSnippet.code`) is never translated. Keep code comments in English.
 
+### Code splitting
+
+A module's `index.ts` holds **metadata only**: for each lesson, its `id` (stable forever: progress is keyed on it), `title`, `minutes` and a `load()` that dynamically imports the lesson file. Home and the module list use just that, so they stay in the small main bundle. The lesson file itself exports only the `loop`, and becomes its own chunk, fetched when she opens the lesson. The locator gym (engine, mock pages, styles) is a separate chunk too, fetched for Practice or for a lesson's locate step. The service worker precaches every chunk, so all of it works offline.
+
 ### Annotated lesson skeleton
 
 ```ts
+// in modules/02-reading-errors/index.ts, one entry in `lessons`:
+//   { id: 'm02-l01-read-a-timeout', title: { en: '…', te: '…' }, minutes: 10,
+//     load: () => import('./l1-read-a-timeout') },
+
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm02-l01-read-a-timeout',     // stable forever: progress is keyed on it
-  title: { en: '…', te: '…' },
-  minutes: 10,
   loop: [
     { kind: 'show', body: { en: '3–4 sentences.', te: '…' }, code: { lang: 'ts', code: `…` } },
 
