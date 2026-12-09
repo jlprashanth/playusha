@@ -11,5 +11,60 @@ export default defineModule({
     en: "`describe`, hooks and fixtures: Playwright's way of sharing setup.",
     te: "`describe`, hooks, fixtures — setup ni share cheyyadaniki Playwright style.",
   },
-  lessons: [],
+  lessons: [
+    {
+      id: 'm09-l01-describe-and-hooks',
+      title: {
+        en: 'describe blocks and hooks: beforeAll runs per worker',
+        te: 'describe blocks, hooks: beforeAll prathi worker ki run avthundi',
+      },
+      minutes: 16,
+      load: () => import('./l1-describe-and-hooks'),
+    },
+    {
+      id: 'm09-l02-built-in-fixtures',
+      title: {
+        en: 'The built-in fixtures: you only pay for what you ask for',
+        te: 'Built-in fixtures: adigina daaniki matrame kharchu',
+      },
+      minutes: 16,
+      load: () => import('./l2-built-in-fixtures'),
+    },
+    {
+      id: 'm09-l03-test-extend',
+      title: {
+        en: 'Your own fixtures with test.extend, and the use() call',
+        te: 'test.extend tho nee sontham fixtures, mariyu use() call',
+      },
+      minutes: 18,
+      load: () => import('./l3-test-extend'),
+    },
+    {
+      id: 'm09-l04-fixture-scope',
+      title: {
+        en: 'Fixture scope: test or worker',
+        te: 'Fixture scope: test leka worker',
+      },
+      minutes: 16,
+      load: () => import('./l4-fixture-scope'),
+    },
+    {
+      id: 'm09-l05-parallel-projects-retries',
+      title: {
+        en: 'Parallelism, projects and retries',
+        te: 'Parallelism, projects, retries',
+      },
+      minutes: 18,
+      load: () => import('./l5-parallel-projects-retries'),
+    },
+    {
+      id: 'm09-l06-storage-state',
+      title: {
+        en: 'storageState: sign in once, start every test signed in',
+        te: 'storageState: okkasari sign in, prathi test sign in tho start',
+      },
+      minutes: 20,
+      load: () => import('./l6-storage-state'),
+    },
+  ],
 });
