@@ -467,6 +467,120 @@ test('Module 5 opens after Module 4, and its Do steps read real output', async (
   await expectNoWrong(page);
 });
 
+const MODULE_5 = [
+  'm05-l01-a-test-can-fail',
+  'm05-l02-choosing-the-right-one',
+  'm05-l03-assertions-on-lists',
+  'm05-l04-negation',
+  'm05-l05-soft-assertions',
+  'm05-l06-beyond-the-dom',
+];
+
+test('Module 6 opens after Module 5, and its Do steps read real output', async ({ page }) => {
+  await finishModule1(page, [...MODULE_2, ...MODULE_3, ...MODULE_4, ...MODULE_5]);
+  const card = page.getByTestId('module-card').nth(5);
+  await expect(card).toHaveAttribute('data-state', 'open');
+  await expect(card).toContainText('Actions and forms');
+  await expect(page.getByTestId('module-card').nth(6)).toHaveAttribute('data-state', 'locked');
+
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  const status = page.getByRole('status');
+
+  // 6.1 (write): the menu item is never found, so the click must be a different one
+  await toDoStep(page, 'm06-l01-click-and-variants');
+  await expect(page.getByRole('figure', { name: 'terminal: notes.spec.ts' })).toContainText(
+    "waiting for getByRole('menuitem', { name: 'Delete' })",
+  );
+  await editor.fill("await page.getByText('Groceries').dblclick();\nawait page.getByRole('menuitem', { name: 'Delete' }).click();");
+  await check.click();
+  await expect(status).toContainText('same button pressed twice');
+  await editor.fill(
+    "await page.getByText('Groceries').click({ button: 'right' });\nawait page.getByRole('menuitem', { name: 'Delete' }).click();",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.2 (choose): the digits come back unformatted, because fill() sends no key events
+  await toDoStep(page, 'm06-l02-fill-and-press-sequentially');
+  await expect(page.getByRole('figure', { name: 'terminal: phone.spec.ts' })).toContainText('Received: "9876543210"');
+  await page.getByRole('radio', { name: /Fill the formatted text/ }).click();
+  await expect(status).toContainText('formatter never ran');
+  await page.getByRole('radio', { name: /Press the digits as keys/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.3 (fix): Text me was saved as on, so a click turned it off
+  await toDoStep(page, 'm06-l03-check-and-uncheck');
+  await expect(page.getByRole('figure', { name: 'terminal: prefs.spec.ts' })).toContainText("getByLabel('Text me')");
+  await editor.fill("await page.getByLabel('Email me').check();\nawait page.getByLabel('Text me').click();");
+  await check.click();
+  await expect(status).toContainText('do to a box that was already on');
+  await editor.fill("await page.getByLabel('Email me').check();\nawait page.getByLabel('Text me').check();");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.4 (write): the string is the start of two labels and the whole of none
+  await toDoStep(page, 'm06-l04-native-select');
+  await expect(page.getByRole('figure', { name: 'plan.spec.ts: the page, and the run' })).toContainText('value="pro-y"');
+  await editor.fill("await page.getByLabel('Plan').selectOption('Pro');");
+  await check.click();
+  await expect(status).toContainText('start of two labels');
+  await editor.fill("await page.getByLabel('Plan').selectOption('Pro (annual)');");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.5 (fix): three matches for the same word, and the option role picks one
+  await toDoStep(page, 'm06-l05-custom-dropdowns');
+  await expect(page.getByRole('figure', { name: 'terminal: dropdown-task.spec.ts' })).toContainText(
+    "strict mode violation: getByText('Shipped') resolved to 3 elements",
+  );
+  await editor.fill(
+    "await page.getByRole('button', { name: 'Status' }).click();\nawait page.getByText('Shipped', { exact: true }).click();",
+  );
+  await check.click();
+  await expect(status).toContainText('does not narrow it here');
+  await editor.fill(
+    "await page.getByRole('button', { name: 'Status' }).click();\nawait page.getByRole('option', { name: 'Shipped' }).click();",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.6 (choose): the value never moved and no key error was raised
+  await toDoStep(page, 'm06-l06-keyboard');
+  await expect(page.getByRole('figure', { name: 'terminal: quantity.spec.ts' })).toContainText('Received: "1"');
+  await page.getByRole('radio', { name: /Wait one second/ }).click();
+  await expect(status).toContainText('Waiting does not move focus');
+  await page.getByRole('radio', { name: /Press on the field/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.7 (write): the link is never found, because the menu is closed
+  await toDoStep(page, 'm06-l07-hover-focus-drag');
+  await expect(page.getByRole('figure', { name: 'terminal: menu.spec.ts' })).toContainText(
+    "waiting for getByRole('link', { name: 'Laptops' })",
+  );
+  await editor.fill("await page.getByRole('link', { name: 'Laptops' }).click();");
+  await check.click();
+  await expect(status).toContainText('the line the output stopped on');
+  await editor.fill("await page.getByRole('link', { name: 'Products' }).hover();\nawait page.getByRole('link', { name: 'Laptops' }).click();");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 6.8 (fix): the promise is awaited before the click that settles it
+  await toDoStep(page, 'm06-l08-file-upload');
+  await expect(page.getByRole('figure', { name: 'terminal: avatar.spec.ts' })).toContainText('waiting for event "filechooser"');
+  await editor.fill(
+    "await page.getByRole('button', { name: 'Change photo' }).click();\nconst chooser = await page.waitForEvent('filechooser');\nawait chooser.setFiles({ name: 'me.png', mimeType: 'image/png', buffer: Buffer.from('not a real picture') });",
+  );
+  await check.click();
+  await expect(status).toContainText('comes too late to hear the event');
+  await editor.fill(
+    "const chooserPromise = page.waitForEvent('filechooser');\nawait page.getByRole('button', { name: 'Change photo' }).click();\nconst chooser = await chooserPromise;\nawait chooser.setFiles({ name: 'me.png', mimeType: 'image/png', buffer: Buffer.from('not a real picture') });",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('works offline once loaded (service worker), including the lazy lesson and gym chunks', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
   // Every script the PAGE asks for while she is online. Lesson and gym chunks
