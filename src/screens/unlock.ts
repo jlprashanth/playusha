@@ -1,4 +1,4 @@
-import type { Lesson, Module } from '../content/types';
+import type { LessonRef, Module } from '../content/types';
 import type { LessonProgress } from '../storage/db';
 
 export type ModuleAccess = { state: 'open' } | { state: 'locked'; after: number } | { state: 'soon' };
@@ -35,7 +35,7 @@ export function nextUp(
   modules: Module[],
   progress: Record<string, LessonProgress>,
   access: Record<string, ModuleAccess>,
-): { module: Module; lesson: Lesson; index: number } | undefined {
+): { module: Module; lesson: LessonRef; index: number } | undefined {
   for (const module of modules) {
     if (access[module.id]?.state !== 'open') continue;
     const index = module.lessons.findIndex((l) => !progress[l.id]);

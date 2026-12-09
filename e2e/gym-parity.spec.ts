@@ -302,7 +302,7 @@ for (const id of Object.keys(mockPages) as MockPageId[]) {
     const challenges = practice
       .filter((c) => c.do.page === id)
       .flatMap((c) => [c.do.hints[2].code!, ...(alsoWorks[c.id] ?? [])]);
-    const lessonAnswers = lessonLocates()
+    const lessonAnswers = (await lessonLocates())
       .filter((l) => l.step.page === id)
       .flatMap((l) => [l.step.hints[2].code!, ...(l.step.alsoWorks ?? [])]);
     const corpus = [...new Set([...generated, ...HANDWRITTEN[id], ...challenges, ...lessonAnswers])];

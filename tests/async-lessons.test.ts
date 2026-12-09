@@ -1,13 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { loadLesson } from '../src/content/curriculum';
 import mod4 from '../src/content/modules/04-async-auto-waiting';
 import { checkCode } from '../src/lesson/validate';
 import type { DoFix, Lesson } from '../src/content/types';
 
-const doStep = (n: number) => {
-  const lesson: Lesson = mod4.lessons[n - 1];
-  return lesson.loop[2] as DoFix;
-};
+const lessons: Lesson[] = await Promise.all(mod4.lessons.map(loadLesson));
+const doStep = (n: number) => lessons[n - 1].loop[2] as DoFix;
 /** Returns 'pass', or the English "almost" text she would see. */
 const verdict = (n: number, input: string) => {
   const r = checkCode(input, doStep(n).check);
@@ -77,7 +76,7 @@ test('4.5: a retrying count, and the near-misses', () => {
 });
 
 test('4.4: exactly one choice is correct, and it names the stable check', () => {
-  const step = mod4.lessons[3].loop[2];
+  const step = lessons[3].loop[2];
   assert.equal(step.task, 'choose');
   if (step.task !== 'choose') return;
   const right = step.options.filter((o) => o.correct);

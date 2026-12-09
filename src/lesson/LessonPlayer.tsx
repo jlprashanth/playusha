@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Lesson, Module } from '../content/types';
+import { loadLesson } from '../content/curriculum';
+import type { Lesson, LessonRef, Module } from '../content/types';
 import { useLang } from '../i18n/LanguageContext';
 import { LanguageToggle } from '../i18n/LanguageToggle';
 import { getAnswer, getResumeStep, setResumeStep, type LessonStatus } from '../storage/db';
@@ -16,13 +17,15 @@ import { StepIndicator } from './StepIndicator';
 
 interface Props {
   module: Module;
-  lesson: Lesson;
+  lesson: LessonRef;
   lessonIndex: number;
   onExit: () => void;
   onOpenLesson: (lessonId: string) => void;
 }
 
 interface Loaded {
+  /** The lesson's steps, fetched on demand. */
+  loop: Lesson['loop'];
   step: number;
   done: boolean[];
   secondPass: boolean;
@@ -43,22 +46,31 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
   const { progress, setStatus } = useProgress();
   const [state, setState] = useState<Loaded | null>(null);
   const [finished, setFinished] = useState<LessonStatus | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setState(null);
     setFinished(null);
+    setLoadFailed(false);
     (async () => {
-      const [resume, predictSaved, saySaved] = await Promise.all([
+      const [loaded, resume, predictSaved, saySaved] = await Promise.all([
+        loadLesson(lesson).catch(() => null),
         getResumeStep(lesson.id),
         getAnswer(lesson.id, 'predict'),
         getAnswer(lesson.id, 'sayItBack'),
       ]);
       if (cancelled) return;
+      if (!loaded) {
+        setLoadFailed(true);
+        return;
+      }
       const step = resume && resume > 0 && resume < 5 ? resume : 0;
       const split = (saved: string | undefined, idx: number) =>
         step > idx ? { current: saved } : { previous: saved };
       setState({
+        loop: loaded.loop,
         step,
         done: [true, step > PREDICT, step > 2, step > SAY, false],
         secondPass: step === 0 && progress[lesson.id] !== undefined,
@@ -70,7 +82,7 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
       cancelled = true;
     };
     // progress is read once per lesson open; later status changes shouldn't reset the lesson
-  }, [lesson.id]);
+  }, [lesson, attempt]);
 
   const goTo = useCallback(
     (i: number) => {
@@ -93,8 +105,7 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
   };
 
   const nextLesson = module.lessons[lessonIndex + 1];
-  const [show, predict, doStep, say, real] = lesson.loop;
-
+  
   return (
     <>
       <TopAppBar
@@ -105,6 +116,18 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
       />
       <main className="page lesson">
         <h1 className="t-headline lesson__title">{t(lesson.title)}</h1>
+        {loadFailed && (
+          <div className="stack">
+            <p className="t-body" role="status">
+              {ui('lessonLoadFailed')}
+            </p>
+            <div>
+              <Button variant="outlined" onClick={() => setAttempt((n) => n + 1)}>
+                {ui('tryAgain')}
+              </Button>
+            </div>
+          </div>
+        )}
         {state && (
           <>
             <StepIndicator current={state.step} done={state.done} />
@@ -114,13 +137,13 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
 
             <section className="step-card" hidden={state.step !== 0} aria-label={ui('stepShow')}>
               <StepHeader kind="show" index={0} />
-              <ShowStep step={show} />
+              <ShowStep step={state.loop[0]} />
             </section>
 
             <section className="step-card" hidden={state.step !== 1} aria-label={ui('stepPredict')}>
               <StepHeader kind="predict" index={1} />
               <PredictStep
-                step={predict}
+                step={state.loop[1]}
                 lessonId={lesson.id}
                 current={state.predict.current}
                 previous={state.predict.previous}
@@ -130,13 +153,13 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
 
             <section className="step-card" hidden={state.step !== 2} aria-label={ui('stepDo')}>
               <StepHeader kind="do" index={2} />
-              <DoStep step={doStep} done={state.done[2]} onDone={() => markDone(2)} />
+              <DoStep step={state.loop[2]} done={state.done[2]} onDone={() => markDone(2)} />
             </section>
 
             <section className="step-card" hidden={state.step !== 3} aria-label={ui('stepSayItBack')}>
               <StepHeader kind="sayItBack" index={3} />
               <SayItBackStep
-                step={say}
+                step={state.loop[3]}
                 lessonId={lesson.id}
                 current={state.say.current}
                 previous={state.say.previous}
@@ -147,7 +170,7 @@ export function LessonPlayer({ module, lesson, lessonIndex, onExit, onOpenLesson
             <section className="step-card" hidden={state.step !== 4} aria-label={ui('stepRealTask')}>
               <StepHeader kind="realTask" index={4} />
               <RealTaskStep
-                step={real}
+                step={state.loop[4]}
                 finished={finished}
                 hasNextLesson={!!nextLesson}
                 onFinish={finish}

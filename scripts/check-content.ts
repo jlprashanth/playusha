@@ -27,7 +27,7 @@ import { JSDOM } from 'jsdom';
 import { readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { buildCurriculum } from '../src/content/curriculum';
+import { buildCurriculum, loadLesson } from '../src/content/curriculum';
 import { mockPages } from '../src/content/gym/pages';
 import { alsoWorks, practice } from '../src/content/gym/practice';
 import type { Bi, DoLocate, Lesson, MockPageId, Module } from '../src/content/types';
@@ -287,8 +287,9 @@ async function main() {
   modules.forEach((m, i) => {
     walk({ title: m.title, summary: m.summary }, m.id);
     if (m.number !== i + 1) warn(m.id, `module numbers should run 1..n without gaps (found ${m.number} at position ${i + 1})`);
-    for (const l of m.lessons) checkLesson(m, l);
   });
+  // Lesson steps are lazy in the app; the checker loads them all.
+  for (const m of modules) for (const ref of m.lessons) checkLesson(m, await loadLesson(ref));
 
   walk(strings, 'ui-strings');
   // Locator gym messages are feedback she sees after trying a locator

@@ -1,5 +1,6 @@
 import locators from '../src/content/modules/03-locators';
-import type { DoLocate, Lesson, Module } from '../src/content/types';
+import { loadLesson } from '../src/content/curriculum';
+import type { DoLocate, Module } from '../src/content/types';
 
 /**
  * Every `task: 'locate'` Do step in the lessons, for the unit tests and the
@@ -12,11 +13,10 @@ export interface LessonLocate {
   step: DoLocate;
 }
 
-export function lessonLocates(): LessonLocate[] {
-  return MODULES_WITH_LOCATE.flatMap((m) =>
-    m.lessons.flatMap((l: Lesson) => {
-      const d = l.loop[2];
-      return d.task === 'locate' ? [{ lessonId: l.id, step: d }] : [];
-    }),
-  );
+export async function lessonLocates(): Promise<LessonLocate[]> {
+  const lessons = await Promise.all(MODULES_WITH_LOCATE.flatMap((m) => m.lessons.map(loadLesson)));
+  return lessons.flatMap((l) => {
+    const d = l.loop[2];
+    return d.task === 'locate' ? [{ lessonId: l.id, step: d }] : [];
+  });
 }

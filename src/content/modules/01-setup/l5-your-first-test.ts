@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm01-l05-first-test',
-  title: {
-    en: 'Your first test, written by you',
-    te: 'Nee first test — nuvve raasindi',
-  },
-  minutes: 15,
   loop: [
     /* 1. Show */
     {

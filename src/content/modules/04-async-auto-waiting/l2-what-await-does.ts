@@ -3,12 +3,6 @@ import { popupSpec } from './specs';
 import { termsTimeout } from './real-output';
 
 export default defineLesson({
-  id: 'm04-l02-what-await-does',
-  title: {
-    en: 'What `await` actually does',
-    te: '`await` asalu emi chesthundi',
-  },
-  minutes: 14,
   loop: [
     /* 1. Show */
     {

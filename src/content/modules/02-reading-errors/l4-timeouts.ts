@@ -11,12 +11,6 @@ const twoClocks = [
 ].join('\n');
 
 export default defineLesson({
-  id: 'm02-l04-timeouts',
-  title: {
-    en: 'Timeouts: two different clocks',
-    te: 'Timeouts: rendu different clocks',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

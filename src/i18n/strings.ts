@@ -30,6 +30,12 @@ export const strings = {
   continue: { en: 'Continue', te: 'Continue cheyyi' },
   aboutMinutes: { en: 'about {n} min', te: 'dhaadhapu {n} min' },
   backToModules: { en: 'All modules', te: 'Anni modules' },
+  loading: { en: 'Loading…', te: 'Load avthundi…' },
+  lessonLoadFailed: {
+    en: 'This lesson could not load. Check your connection and try again.',
+    te: 'Ee lesson load avvaledu. Connection chusi malli try cheyyi.',
+  },
+  tryAgain: { en: 'Try again', te: 'Malli try cheyyi' },
   backToLessons: { en: 'Lessons', te: 'Lessons' },
 
   /* Status */

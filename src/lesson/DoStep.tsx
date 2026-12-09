@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { Bi, DoChoose, DoFix, DoStep as DoStepData, DoWrite } from '../content/types';
 import { useLang } from '../i18n/LanguageContext';
 import { RichText } from '../i18n/RichText';
@@ -7,10 +7,13 @@ import { Card } from '../ui/Card';
 import { CodeBlock } from '../ui/CodeBlock';
 import { Icon } from '../ui/Icon';
 import { TextArea } from '../ui/TextArea';
-import { LocateTask } from '../gym/LocateTask';
+import { Loading } from '../ui/Loading';
 import { HintLadder } from './HintLadder';
 import { checkCode } from './validate';
 import { strings } from '../i18n/strings';
+
+// The locator gym (engine, mock pages, styles) is only fetched for locate steps.
+const LocateTask = lazy(() => import('../gym/LocateTask').then((m) => ({ default: m.LocateTask })));
 
 interface Props {
   step: DoStepData;
@@ -24,7 +27,9 @@ export function DoStep({ step, done, onDone }: Props) {
     <div className="stack">
       <RichText text={t(step.prompt)} className="t-title-large prompt" />
       {step.task === 'locate' ? (
-        <LocateTask step={step} done={done} onDone={onDone} />
+        <Suspense fallback={<Loading />}>
+          <LocateTask step={step} done={done} onDone={onDone} />
+        </Suspense>
       ) : step.task === 'choose' ? (
         <ChooseTask step={step} done={done} onDone={onDone} />
       ) : (

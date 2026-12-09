@@ -4,7 +4,7 @@ import { evaluateLocator, judge } from '../src/gym/engine';
 import { mountInJsdom } from './helpers';
 import { lessonLocates } from './lessonLocates';
 
-const locates = lessonLocates();
+const locates = await lessonLocates();
 
 for (const { lessonId, step } of locates) {
   test(`lesson ${lessonId}: the hint answer and every alternative pass`, () => {

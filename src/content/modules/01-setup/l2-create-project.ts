@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm01-l02-create-project',
-  title: {
-    en: 'Create a Playwright project',
-    te: 'Playwright project create cheyyadam',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

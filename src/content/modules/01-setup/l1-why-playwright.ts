@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm01-l01-why-playwright',
-  title: {
-    en: 'Why Playwright feels different',
-    te: 'Playwright enduku different ga anipisthundi',
-  },
-  minutes: 8,
   loop: [
     /* 1. Show */
     {

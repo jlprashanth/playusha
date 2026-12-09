@@ -32,19 +32,32 @@ export interface Module {
   title: Bi;
   /** One line shown on the home card. */
   summary: Bi;
-  /** Empty array = "coming soon". */
-  lessons: Lesson[];
+  /** Empty array = "coming soon". Metadata only: the steps load on demand. */
+  lessons: LessonRef[];
 }
 
-export interface Lesson {
+/** What the home and module screens need about a lesson. Always in the main bundle. */
+export interface LessonMeta {
   /** Stable id, e.g. 'm01-l03-anatomy'. Never rename once published. */
   id: string;
   title: Bi;
   /** Rough time, shown as "about N min". */
   minutes: number;
+}
+
+/** What a lesson file exports: the steps. Loaded only when she opens the lesson. */
+export interface LessonBody {
   /** The fixed 5-step loop. A tuple, so the order is enforced by the type system. */
   loop: [ShowStep, PredictStep, DoStep, SayItBackStep, RealTaskStep];
 }
+
+/** A lesson as listed in its module's index.ts: metadata plus a lazy loader for the body. */
+export interface LessonRef extends LessonMeta {
+  load: () => Promise<{ default: LessonBody }>;
+}
+
+/** A lesson with its steps loaded (see `loadLesson`). */
+export interface Lesson extends LessonMeta, LessonBody {}
 
 export type LoopStep = Lesson['loop'][number];
 export type StepKind = LoopStep['kind'];

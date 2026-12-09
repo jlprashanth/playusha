@@ -3,12 +3,6 @@ import { placeholderSpec } from './specs';
 import { titlePromise } from './real-output';
 
 export default defineLesson({
-  id: 'm04-l01-why-async-exists',
-  title: {
-    en: 'Why async exists: a Promise is a placeholder',
-    te: 'Async enduku undi: Promise oka placeholder',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

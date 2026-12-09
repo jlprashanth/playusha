@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm01-l03-anatomy',
-  title: {
-    en: 'The anatomy of a test',
-    te: 'Oka test lo emi untundi',
-  },
-  minutes: 10,
   loop: [
     /* 1. Show */
     {

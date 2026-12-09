@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm03-l06-css-xpath-last-resort',
-  title: {
-    en: 'Why CSS and XPath are the last resort',
-    te: 'CSS, XPath enduku chivari ashrayam',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

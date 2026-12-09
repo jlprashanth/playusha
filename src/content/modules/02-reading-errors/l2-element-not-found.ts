@@ -2,12 +2,6 @@ import { defineLesson } from '../../curriculum';
 import { buttonNotLink, getStartdNotFound } from './real-output';
 
 export default defineLesson({
-  id: 'm02-l02-not-found',
-  title: {
-    en: 'Element not found',
-    te: 'Element dorakaledu',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

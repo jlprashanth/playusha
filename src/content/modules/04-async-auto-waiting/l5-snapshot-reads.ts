@@ -3,12 +3,6 @@ import { snapshotSpec } from './specs';
 import { rowsSnapshot } from './real-output';
 
 export default defineLesson({
-  id: 'm04-l05-snapshot-reads',
-  title: {
-    en: 'What does not auto-wait: snapshot reads',
-    te: 'Auto-wait cheyyanivi: snapshot reads',
-  },
-  minutes: 15,
   loop: [
     /* 1. Show */
     {

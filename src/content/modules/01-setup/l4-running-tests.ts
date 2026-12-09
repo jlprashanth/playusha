@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm01-l04-running-tests',
-  title: {
-    en: 'Running tests, and choosing how',
-    te: 'Tests run cheyyadam — ela run cheyyalo choose cheyyadam',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

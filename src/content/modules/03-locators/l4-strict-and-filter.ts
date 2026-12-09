@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm03-l04-strict-and-filter',
-  title: {
-    en: 'Strict mode, and narrowing with filter()',
-    te: 'Strict mode, mariyu filter() tho narrow cheyyadam',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

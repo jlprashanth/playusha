@@ -2,12 +2,6 @@ import { defineLesson } from '../../curriculum';
 import { handleNotAttached, profileSpec } from './real-output';
 
 export default defineLesson({
-  id: 'm03-l01-recipe-not-result',
-  title: {
-    en: 'A locator is a recipe, not a result',
-    te: 'Locator oka recipe, result kaadu',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

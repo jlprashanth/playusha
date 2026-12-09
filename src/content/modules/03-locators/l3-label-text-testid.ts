@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm03-l03-label-text-testid',
-  title: {
-    en: 'getByLabel, getByPlaceholder, getByText, getByTestId',
-    te: 'getByLabel, getByPlaceholder, getByText, getByTestId',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

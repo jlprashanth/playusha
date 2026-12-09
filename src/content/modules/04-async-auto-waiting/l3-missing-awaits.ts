@@ -3,12 +3,6 @@ import { racingSpec, teardownSpec } from './specs';
 import { dashboardRacing } from './real-output';
 
 export default defineLesson({
-  id: 'm04-l03-missing-awaits',
-  title: {
-    en: 'The missing-await bugs: teardown and racing',
-    te: 'Missing await bugs: teardown mariyu racing',
-  },
-  minutes: 22,
   loop: [
     /* 1. Show */
     {

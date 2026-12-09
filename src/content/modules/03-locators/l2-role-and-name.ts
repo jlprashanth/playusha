@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm03-l02-role-and-name',
-  title: {
-    en: 'getByRole and the accessible name',
-    te: 'getByRole mariyu accessible name',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

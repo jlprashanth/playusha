@@ -1,14 +1,18 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { curriculum, findLesson } from './content';
 import { useLang } from './i18n/LanguageContext';
 import { strings } from './i18n/strings';
-import { LessonPlayer } from './lesson/LessonPlayer';
 import { navigate, useRoute } from './router';
 import { HomeScreen } from './screens/HomeScreen';
 import { ModuleScreen } from './screens/ModuleScreen';
-import { PracticeScreen } from './screens/PracticeScreen';
 import { moduleAccess } from './screens/unlock';
 import { useProgress } from './storage/ProgressContext';
+import { Loading } from './ui/Loading';
+
+// Home and the module list stay in the main bundle. Lesson steps and the
+// locator gym are fetched when she opens them (and precached by the service worker).
+const LessonPlayer = lazy(() => import('./lesson/LessonPlayer').then((m) => ({ default: m.LessonPlayer })));
+const PracticeScreen = lazy(() => import('./screens/PracticeScreen').then((m) => ({ default: m.PracticeScreen })));
 
 export function App() {
   const route = useRoute();
@@ -59,5 +63,9 @@ export function App() {
 
   // Wait for progress before deciding what's locked, to avoid a flash of locked content.
   if (!ready && route.name !== 'home' && route.name !== 'practice') return null;
-  return <div className="app">{page}</div>;
+  return (
+    <div className="app">
+      <Suspense fallback={<Loading />}>{page}</Suspense>
+    </div>
+  );
 }

@@ -3,12 +3,6 @@ import { actionabilitySpec } from './specs';
 import { movingNotStable } from './real-output';
 
 export default defineLesson({
-  id: 'm04-l04-auto-waiting',
-  title: {
-    en: 'Auto-waiting and actionability',
-    te: 'Auto-waiting mariyu actionability',
-  },
-  minutes: 15,
   loop: [
     /* 1. Show */
     {

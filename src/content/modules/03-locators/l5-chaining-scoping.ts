@@ -1,12 +1,6 @@
 import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
-  id: 'm03-l05-chaining-scoping',
-  title: {
-    en: 'Chaining and scoping: the container, then the thing inside it',
-    te: 'Chaining, scoping: mundu container, tarvatha daani lopala unnadi',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {

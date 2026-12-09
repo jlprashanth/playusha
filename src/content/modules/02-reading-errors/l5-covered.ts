@@ -18,12 +18,6 @@ test('sign in', async ({ page }) => {
 });`;
 
 export default defineLesson({
-  id: 'm02-l05-covered',
-  title: {
-    en: 'Not visible, or covered by something',
-    te: 'Kanipinchatledu, leka edo addham undi',
-  },
-  minutes: 15,
   loop: [
     /* 1. Show */
     {

@@ -2,12 +2,6 @@ import { defineLesson } from '../../curriculum';
 import { logoStrict, shopwiseStrict } from './real-output';
 
 export default defineLesson({
-  id: 'm02-l03-strict-mode',
-  title: {
-    en: 'Strict mode violation',
-    te: 'Strict mode violation',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show: connect the gym to the terminal */
     {

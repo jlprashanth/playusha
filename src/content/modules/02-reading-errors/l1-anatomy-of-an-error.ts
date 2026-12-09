@@ -2,12 +2,6 @@ import { defineLesson } from '../../curriculum';
 import { installationHeading, titleSelenium } from './real-output';
 
 export default defineLesson({
-  id: 'm02-l01-anatomy',
-  title: {
-    en: 'The anatomy of an error',
-    te: 'Oka error lo emi untundi',
-  },
-  minutes: 12,
   loop: [
     /* 1. Show */
     {
