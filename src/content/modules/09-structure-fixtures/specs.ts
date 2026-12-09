@@ -135,7 +135,62 @@ test('browser: asks for browser and page', async ({ browser, page }) => {
   expect(browser.contexts().length).toBe(1);
 });`;
 
-/* ---------- Lesson 3: writing your own with test.extend ---------- */
+/* ---------- Lesson 3: your first fixture, and the use() call ---------- */
+
+/** Predict and real task: a fixture that logs on each side of use(), and two tests that both ask for it. */
+export const wrapSpec = `import { test as base } from '@playwright/test';
+
+const test = base.extend<{ greeting: string }>({
+  greeting: async ({}, use) => {
+    console.log('fixture: start');
+    await use('hello');
+    console.log('fixture: finished');
+  },
+});
+
+test('A: says the greeting', async ({ greeting }) => {
+  console.log(\`test A says \${greeting}\`);
+});
+
+test('B: says it too', async ({ greeting }) => {
+  console.log(\`test B says \${greeting}\`);
+});`;
+
+/** Real task, step 3: the same file with the first log moved to just after use(). */
+export const wrapMovedSpec = `import { test as base } from '@playwright/test';
+
+const test = base.extend<{ greeting: string }>({
+  greeting: async ({}, use) => {
+    await use('hello');
+    console.log('fixture: start');
+    console.log('fixture: finished');
+  },
+});
+
+test('A: says the greeting', async ({ greeting }) => {
+  console.log(\`test A says \${greeting}\`);
+});
+
+test('B: says it too', async ({ greeting }) => {
+  console.log(\`test B says \${greeting}\`);
+});`;
+
+/** Do: the fill happens after use(), so the test sees an empty cart. The failure it makes is in real-output.ts. */
+export const cartSpec = `import { test as base, expect } from '@playwright/test';
+
+const test = base.extend<{ cart: string[] }>({
+  cart: async ({}, use) => {
+    const items: string[] = [];
+    await use(items);
+    items.push('pen');
+  },
+});
+
+test('the cart has the pen', async ({ cart }) => {
+  expect(cart).toEqual(['pen']);
+});`;
+
+/* ---------- Lesson 4: teardown, and a fixture that creates an account ---------- */
 
 /** Predict: one fixture with a log on each side of use(). A asks, B does not, C asks and then stops. */
 export const extendSpec = `import { test as base, expect } from '@playwright/test';

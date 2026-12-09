@@ -18,7 +18,7 @@ const verdict = (n: number, input: string) => {
   return r.result === 'almost' ? (r.say ?? step.check.otherwise).en : r.result;
 };
 
-test('Module 9 has six lessons, in order', () => {
+test('Module 9 has seven lessons, in order', () => {
   assert.equal(mod9.number, 9);
   assert.equal(mod9.title.en, 'Test structure and fixtures');
   assert.deepEqual(
@@ -26,6 +26,7 @@ test('Module 9 has six lessons, in order', () => {
     [
       'm09-l01-describe-and-hooks',
       'm09-l02-built-in-fixtures',
+      'm09-l07-first-fixture',
       'm09-l03-test-extend',
       'm09-l04-fixture-scope',
       'm09-l05-parallel-projects-retries',
@@ -36,7 +37,7 @@ test('Module 9 has six lessons, in order', () => {
 
 test('Module 9 varies its Do steps: fix, choose and write all appear, and no two neighbours match', () => {
   const kinds = lessons.map((l) => (l.loop[2] as { task: string }).task);
-  assert.deepEqual(kinds, ['fix', 'choose', 'write', 'choose', 'write', 'fix']);
+  assert.deepEqual(kinds, ['fix', 'choose', 'fix', 'write', 'choose', 'write', 'fix']);
 });
 
 /* ---------- 9.1: a beforeAll that makes the same user in every worker ---------- */
@@ -61,7 +62,7 @@ test('9.1: the starting code, and the near-misses', () => {
   assert.match(String(verdict(1, hook('async ()', 'createUser(email);'))), /look at this part again/);
 });
 
-/* ---------- 9.2 and 9.4: one right answer each ---------- */
+/* ---------- 9.2 and 9.5: one right answer each ---------- */
 
 test('9.2: exactly one choice is correct, and it asks for browser', () => {
   const step = chooseStep(2);
@@ -71,75 +72,104 @@ test('9.2: exactly one choice is correct, and it asks for browser', () => {
   assert.match(right[0].label.en, /\{ browser \}/);
 });
 
-test('9.4: exactly one choice is correct, and it is the one that is read-only', () => {
-  const step = chooseStep(4);
+test('9.5: exactly one choice is correct, and it is the one that is read-only', () => {
+  const step = chooseStep(5);
   const right = step.options.filter((o) => o.correct);
   assert.equal(right.length, 1);
   assert.match(right[0].label.en, /priceList/);
 });
 
-/* ---------- 9.3: a scratch fixture, with the removal after use ---------- */
+/* ---------- 9.3: a cart that is filled before use(), not after ---------- */
+
+const cart = (inner: string) => `cart: async ({}, use) => {\n${inner}\n},`;
+const made = "  const items: string[] = [];";
+const fill = "  items.push('pen');";
+const hand = '  await use(items);';
+
+test('9.3: made, filled, then handed over: written any of the ways that work', () => {
+  assert.equal(verdict(3, cart(`${made}\n${fill}\n${hand}`)), 'pass');
+  assert.equal(verdict(3, cart(`  let list: string[] = [];\n  list.push('pen');\n  await use(list);`)), 'pass');
+  assert.equal(verdict(3, cart(`  const items = ['pen'];\n${hand}`)), 'pass');
+  assert.equal(verdict(3, cart(`  await use(['pen']);`)), 'pass');
+});
+
+test('9.3: the starting code, and the near-misses', () => {
+  assert.match(String(verdict(3, (doStep(3) as DoFix).buggy.code)), /where the `push` sits/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}`))), /hand the cart to the test/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}\n  return items;`))), /a `return` is how a method gives something back/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}\n  use(items);`))), /`use` needs `await`/);
+  assert.match(String(verdict(3, cart(`${made}\n${hand}`))), /put it there/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}\n  await use([]);`))), /look at this part again/);
+});
+
+test('9.3: the buggy code really leaves the cart empty, and the captured output says so', () => {
+  assert.ok(specs.cartSpec.includes("await use(items);\n    items.push('pen');"));
+  assert.match(out.cartResult, /\+ Array \[\]/);
+  assert.match(out.cartResult, /expect\(cart\)\.toEqual\(\['pen'\]\)/);
+});
+
+/* ---------- 9.4: a scratch fixture, with the removal after use ---------- */
 
 const scratch = (inner: string) => `scratch: async ({}, use) => {\n${inner}\n},`;
 const make = "  const dir = await mkdtemp(join(tmpdir(), 'pw-'));";
 const give = '  await use(dir);';
 const remove = '  await rm(dir, { recursive: true, force: true });';
 
-test('9.3: make, hand over, remove: written any of the ways that work', () => {
-  assert.equal(verdict(3, scratch(`${make}\n${give}\n${remove}`)), 'pass');
-  assert.equal(verdict(3, scratch(`${make}\n  try {\n  await use(dir);\n  } finally {\n${remove}\n  }`)), 'pass');
-  assert.equal(verdict(3, scratch(`  const folder = await mkdtemp(join(tmpdir(), 'x-'));\n  await use(folder);\n  await rm(folder, { recursive: true });`)), 'pass');
-  assert.equal(verdict(3, scratch(`  const dir = mkdtempSync(join(tmpdir(), 'pw-'));\n  await use(dir);\n  rmSync(dir, { recursive: true, force: true });`)), 'pass');
+test('9.4: make, hand over, remove: written any of the ways that work', () => {
+  assert.equal(verdict(4, scratch(`${make}\n${give}\n${remove}`)), 'pass');
+  assert.equal(verdict(4, scratch(`${make}\n  try {\n  await use(dir);\n  } finally {\n${remove}\n  }`)), 'pass');
+  assert.equal(verdict(4, scratch(`  const folder = await mkdtemp(join(tmpdir(), 'x-'));\n  await use(folder);\n  await rm(folder, { recursive: true });`)), 'pass');
+  assert.equal(verdict(4, scratch(`  const dir = mkdtempSync(join(tmpdir(), 'pw-'));\n  await use(dir);\n  rmSync(dir, { recursive: true, force: true });`)), 'pass');
 });
 
-test('9.3: the near-misses each get a specific pointer', () => {
-  assert.match(String(verdict(3, scratch(`${make}\n${remove}\n${give}`))), /where the removal sits/);
-  assert.match(String(verdict(3, scratch(`${make}\n  use(dir);\n${remove}`))), /needs `await`/);
-  assert.match(String(verdict(3, scratch(`${make}\n${give}`))), /nothing removes the folder/i);
-  assert.match(String(verdict(3, scratch(`${make}\n${remove}`))), /hand the folder to the test/);
-  assert.match(String(verdict(3, scratch(`  const dir = 'pw-1';\n${give}\n${remove}`))), /made first/);
-  assert.match(String(verdict(3, scratch(`${make}\n  await use('other');\n${remove}`))), /look at this part again/);
+test('9.4: the near-misses each get a specific pointer', () => {
+  assert.match(String(verdict(4, scratch(`${make}\n${remove}\n${give}`))), /where the removal sits/);
+  assert.match(String(verdict(4, scratch(`${make}\n  use(dir);\n${remove}`))), /needs `await`/);
+  assert.match(String(verdict(4, scratch(`${make}\n${give}`))), /nothing removes the folder/i);
+  assert.match(String(verdict(4, scratch(`${make}\n${remove}`))), /hand the folder to the test/);
+  assert.match(String(verdict(4, scratch(`  const dir = 'pw-1';\n${give}\n${remove}`))), /made first/);
+  assert.match(String(verdict(4, scratch(`${make}\n  await use('other');\n${remove}`))), /look at this part again/);
 });
 
-/* ---------- 9.5: two config lines for CI ---------- */
+/* ---------- 9.6: two config lines for CI ---------- */
 
-test('9.5: one retry and four workers on CI, nothing special locally', () => {
+test('9.6: one retry and four workers on CI, nothing special locally', () => {
   const ok = 'retries: process.env.CI ? 1 : 0,\nworkers: process.env.CI ? 4 : undefined,';
-  assert.equal(verdict(5, ok), 'pass');
-  assert.equal(verdict(5, 'workers: process.env.CI ? 4 : undefined,\nretries: process.env.CI ? 1 : 0,'), 'pass');
-  assert.equal(verdict(5, 'retries: !!process.env.CI ? 1 : 0\nworkers: !!process.env.CI ? 4 : undefined'), 'pass');
+  assert.equal(verdict(6, ok), 'pass');
+  assert.equal(verdict(6, 'workers: process.env.CI ? 4 : undefined,\nretries: process.env.CI ? 1 : 0,'), 'pass');
+  assert.equal(verdict(6, 'retries: !!process.env.CI ? 1 : 0\nworkers: !!process.env.CI ? 4 : undefined'), 'pass');
 });
 
-test('9.5: the starting lines, and the near-misses', () => {
-  assert.match(String(verdict(5, 'retries: process.env.CI ? 2 : 0,\nworkers: process.env.CI ? 1 : undefined,')), /number of retries on CI/);
-  assert.match(String(verdict(5, 'retries: process.env.CI ? 1 : 0,\nworkers: process.env.CI ? 1 : undefined,')), /number of workers on CI/);
-  assert.match(String(verdict(5, 'retries: process.env.CI ? 1 : 1,\nworkers: process.env.CI ? 4 : undefined,')), /retries on your own machine/);
-  assert.match(String(verdict(5, 'retries: process.env.CI ? 1 : 0,\nworkers: process.env.CI ? 4 : 2,')), /workers on your own machine/);
-  assert.match(String(verdict(5, 'retries: 1,\nworkers: 4,')), /process\.env\.CI/);
-  assert.match(String(verdict(5, 'retries: process.env.CI ? 1 : 0,')), /`workers`/);
-  assert.match(String(verdict(5, 'workers: process.env.CI ? 4 : undefined,')), /`retries`/);
+test('9.6: the starting lines, and the near-misses', () => {
+  assert.match(String(verdict(6, 'retries: process.env.CI ? 2 : 0,\nworkers: process.env.CI ? 1 : undefined,')), /number of retries on CI/);
+  assert.match(String(verdict(6, 'retries: process.env.CI ? 1 : 0,\nworkers: process.env.CI ? 1 : undefined,')), /number of workers on CI/);
+  assert.match(String(verdict(6, 'retries: process.env.CI ? 1 : 1,\nworkers: process.env.CI ? 4 : undefined,')), /retries on your own machine/);
+  assert.match(String(verdict(6, 'retries: process.env.CI ? 1 : 0,\nworkers: process.env.CI ? 4 : 2,')), /workers on your own machine/);
+  assert.match(String(verdict(6, 'retries: 1,\nworkers: 4,')), /process\.env\.CI/);
+  assert.match(String(verdict(6, 'retries: process.env.CI ? 1 : 0,')), /`workers`/);
+  assert.match(String(verdict(6, 'workers: process.env.CI ? 4 : undefined,')), /`retries`/);
 });
 
-/* ---------- 9.6: wait for the sign-in, then save ---------- */
+/* ---------- 9.7: wait for the sign-in, then save ---------- */
 
 const setupFile = (middle: string) =>
   `setup('sign in', async ({ page }) => {\n  await page.getByRole('button', { name: 'Sign in' }).click();\n${middle}\n});`;
 const welcome = "  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();";
 const save = "  await page.context().storageState({ path: authFile });";
 
-test('9.6: a wait for the heading, above the save, written any of the ways that work', () => {
-  assert.equal(verdict(6, setupFile(`${welcome}\n${save}`)), 'pass');
-  assert.equal(verdict(6, setupFile(`  await expect(page.getByText('Welcome back')).toBeVisible();\n${save}`)), 'pass');
-  assert.equal(verdict(6, setupFile(`  await expect(page.getByRole('heading')).toHaveText('Welcome back');\n${save}`)), 'pass');
-  assert.equal(verdict(6, setupFile(`  await page.getByRole('heading', { name: 'Welcome back' }).waitFor();\n${save}`)), 'pass');
+test('9.7: a wait for the heading, above the save, written any of the ways that work', () => {
+  assert.equal(verdict(7, setupFile(`${welcome}\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await expect(page.getByText('Welcome back')).toBeVisible();\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await expect(page.getByRole('heading')).toHaveText('Welcome back');\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await page.getByRole('heading', { name: 'Welcome back' }).waitFor();\n${save}`)), 'pass');
 });
 
-test('9.6: the starting code, and the near-misses', () => {
-  assert.match(String(verdict(6, (doStep(6) as DoFix).buggy.code)), /look at this part again/);
-  assert.match(String(verdict(6, setupFile(`${save}\n${welcome}`))), /look at the order/);
-  assert.match(String(verdict(6, setupFile(`  await page.waitForTimeout(1000);\n${save}`))), /fixed wait guesses/);
-  assert.match(String(verdict(6, setupFile(`  await page.waitForURL('**/dashboard');\n${save}`))), /address to change/);
-  assert.match(String(verdict(6, setupFile(`  await page.waitForLoadState();\n${save}`))), /page loading/);
+test('9.7: the starting code, and the near-misses', () => {
+  assert.match(String(verdict(7, (doStep(7) as DoFix).buggy.code)), /look at this part again/);
+  assert.match(String(verdict(7, setupFile(`${save}\n${welcome}`))), /look at the order/);
+  assert.match(String(verdict(7, setupFile(`  await page.waitForTimeout(1000);\n${save}`))), /fixed wait guesses/);
+  assert.match(String(verdict(7, setupFile(`  await page.waitForURL('**/dashboard');\n${save}`))), /address to change/);
+  assert.match(String(verdict(7, setupFile(`  await page.waitForLoadState();\n${save}`))), /page loading/);
 });
 
 /* ---------- The captured output is what the lessons say it is ---------- */
@@ -149,6 +179,9 @@ test('every message a Predict reveal quotes is in the captured output', () => {
   assert.equal(out.hooksFourWorkers.match(/beforeAll ran in worker/g)?.length, 4);
   assert.match(out.askingResult, /ReferenceError: page is not defined/);
   assert.match(out.askingResult, /Expected: 0\nReceived: 1/);
+  assert.match(out.wrapResult, /fixture: start\ntest A says hello\nfixture: finished\n.*✓  1[\s\S]*fixture: start\ntest B says hello\nfixture: finished\n.*✓  2/);
+  assert.equal(out.wrapResult.match(/fixture: start/g)?.length, 2);
+  assert.match(out.wrapMovedResult, /test A says hello\nfixture: start\nfixture: finished\n.*✓  1/);
   assert.match(out.extendOrder, /setup: account created\ntest A is using qa@example\.com\nteardown: account deleted/);
   assert.match(out.extendOrder, /test B is running\n/);
   assert.match(out.extendOrder, /setup: account created\ntest C is running\nteardown: account deleted\n.*✘/);
@@ -196,6 +229,7 @@ test('every lesson ends in a real task whose first step pastes a spec that is in
   assert.deepEqual(pasted, [
     specs.hooksSpec,
     specs.askingSpec,
+    specs.wrapSpec,
     specs.composeSpec,
     specs.scopeSpec,
     specs.serialSpec,
@@ -203,9 +237,27 @@ test('every lesson ends in a real task whose first step pastes a spec that is in
   ]);
 });
 
-test('the module says per worker in lesson 1 and worker scope in lesson 4, and keeps them apart', () => {
+test('the module says per worker in lesson 1 and worker scope in lesson 5, and keeps them apart', () => {
   const show = (n: number) => (lessons[n - 1].loop[0] as { body: { en: string } }).body.en;
   assert.match(show(1), /once per \*\*worker\*\*, not once per run/);
-  assert.match(show(4), /scope: 'worker'/);
-  assert.match(show(6), /\.gitignore/);
+  assert.match(show(5), /scope: 'worker'/);
+  assert.match(show(7), /\.gitignore/);
+});
+
+test('lesson 3 shows the Selenium version before the Playwright one, and keeps the first fixture small', () => {
+  const show = lessons[2].loop[0] as { body: { en: string }; code?: unknown; selenium?: { playwright: { code: string }; java: { code: string } } };
+  assert.ok(show.selenium, 'the bridge carries the comparison');
+  assert.equal(show.code, undefined, 'no code block ahead of the Selenium one');
+  assert.match(show.body.en, /@BeforeMethod/);
+  const fixture = show.selenium.playwright.code;
+  assert.match(fixture, /base\.extend<\{ greeting: string \}>/);
+  assert.doesNotMatch(fixture, /request|api\/|\.delete\(/, 'no API call and no teardown in the first fixture');
+});
+
+test('lesson 4 keeps teardown and the account fixture, and says what the generic is', () => {
+  const show = lessons[3].loop[0] as { body: { en: string }; selenium: { playwright: { code: string } } };
+  assert.match(show.selenium.playwright.code, /type Account = \{ id: string \};/);
+  assert.match(show.selenium.playwright.code, /await use\(account\);/);
+  assert.match(show.selenium.playwright.code, /tells TypeScript/);
+  assert.match(show.body.en, /teardown/);
 });

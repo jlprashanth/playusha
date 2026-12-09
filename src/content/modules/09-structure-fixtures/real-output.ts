@@ -112,6 +112,63 @@ Received: 1
     [chromium] › tests\\asking.spec.ts:16:1 › D: asks for browser and page ──────────────────────────
   2 passed (937ms)`;
 
+/** wrap.spec.ts, --workers=1: the fixture's two log lines wrap each test that asks for it. */
+export const wrapResult = `Running 2 tests using 1 worker
+
+fixture: start
+test A says hello
+fixture: finished
+  ✓  1 [chromium] › tests\\wrap.spec.ts:11:1 › A: says the greeting (1ms)
+fixture: start
+test B says hello
+fixture: finished
+  ✓  2 [chromium] › tests\\wrap.spec.ts:15:1 › B: says it too (0ms)
+
+  2 passed (398ms)`;
+
+/** wrap.spec.ts after the first log is moved to just below use(): the test now runs before both lines. */
+export const wrapMovedResult = `Running 2 tests using 1 worker
+
+test A says hello
+fixture: start
+fixture: finished
+  ✓  1 [chromium] › tests\\wrap.spec.ts:11:1 › A: says the greeting (1ms)
+test B says hello
+fixture: start
+fixture: finished
+  ✓  2 [chromium] › tests\\wrap.spec.ts:15:1 › B: says it too (0ms)
+
+  2 passed (383ms)`;
+
+/** cart.spec.ts: the fill is written after use(), so the test looks at an empty cart. */
+export const cartResult = `Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests\\cart.spec.ts:11:1 › the cart has the pen (6ms)
+
+
+1) [chromium] › tests\\cart.spec.ts:11:1 › the cart has the pen ───────────────────────────────────
+
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 3
++ Received  + 1
+
+- Array [
+-   "pen",
+- ]
++ Array []
+
+  10 |
+  11 | test('the cart has the pen', async ({ cart }) => {
+> 12 |   expect(cart).toEqual(['pen']);
+     |                ^
+  13 | });
+  14 |
+    at C:\\Users\\you\\playwright-practice\\tests\\cart.spec.ts:12:16
+
+  1 failed
+    [chromium] › tests\\cart.spec.ts:11:1 › the cart has the pen ────────────────────────────────────`;
+
 /** extend.spec.ts: the log lines show when the fixture sets up and tears down. */
 export const extendOrder = `Running 3 tests using 1 worker
 

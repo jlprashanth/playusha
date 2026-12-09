@@ -31,13 +31,22 @@ export default defineModule({
       load: () => import('./l2-built-in-fixtures'),
     },
     {
+      id: 'm09-l07-first-fixture',
+      title: {
+        en: 'Your first fixture: the test runs inside it',
+        te: 'Nee modati fixture: test daani lopale run avthundi',
+      },
+      minutes: 14,
+      load: () => import('./l3-first-fixture'),
+    },
+    {
       id: 'm09-l03-test-extend',
       title: {
-        en: 'Your own fixtures with test.extend, and the use() call',
-        te: 'test.extend tho nee sontham fixtures, mariyu use() call',
+        en: 'Cleaning up after use(): a fixture that makes and deletes an account',
+        te: 'use() tarvatha cleanup: account create chesi delete chese fixture',
       },
-      minutes: 18,
-      load: () => import('./l3-test-extend'),
+      minutes: 16,
+      load: () => import('./l4-teardown-and-account'),
     },
     {
       id: 'm09-l04-fixture-scope',
@@ -46,7 +55,7 @@ export default defineModule({
         te: 'Fixture scope: test leka worker',
       },
       minutes: 16,
-      load: () => import('./l4-fixture-scope'),
+      load: () => import('./l5-fixture-scope'),
     },
     {
       id: 'm09-l05-parallel-projects-retries',
@@ -55,7 +64,7 @@ export default defineModule({
         te: 'Parallelism, projects, retries',
       },
       minutes: 18,
-      load: () => import('./l5-parallel-projects-retries'),
+      load: () => import('./l6-parallel-projects-retries'),
     },
     {
       id: 'm09-l06-storage-state',
@@ -64,7 +73,7 @@ export default defineModule({
         te: 'storageState: okkasari sign in, prathi test sign in tho start',
       },
       minutes: 20,
-      load: () => import('./l6-storage-state'),
+      load: () => import('./l7-storage-state'),
     },
   ],
 });
