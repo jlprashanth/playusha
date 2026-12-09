@@ -18,8 +18,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'A trace is a recording you open after the run. `npx playwright show-trace` opens it in a window. The Actions list has every step with its time, and a red mark on the one that stopped. Click a step to see the page before and after it. The Call tab holds the call log from Module 2, and the Network and Console tabs hold what the page did. Two patterns solve most traces: a long flat gap before the stop, and a request that came back with an error.',
-        te: 'Trace anedi run aipoyaka open chese recording. `npx playwright show-trace` daanini oka window lo open chesthundi. Actions list lo prathi step daani time tho untundi, aagipoyina step ki red mark untundi. Step meeda click chesthe daani mundu mariyu tarvatha page kanipisthundi. Call tab lo Module 2 lo chusina call log untundi, Network, Console tabs lo page emi chesindo untundi. Chaala traces lo rendu patterns pani chesthayi: aagipovadaniki mundu oka podavaina flat gap, leka error tho vachhina request.',
+        en: 'A trace is a recording you open after the run. `npx playwright show-trace` opens it in a window. The Actions list has every step with its time, and the one that stopped is shown in red. Click a step to see the page before and after it. The Call tab holds the call log from Module 2, and the Network and Console tabs hold what the page did. Two patterns solve most traces: a long flat gap before the stop, and a request that came back with an error.',
+        te: 'Trace anedi run aipoyaka open chese recording. `npx playwright show-trace` daanini oka window lo open chesthundi. Actions list lo prathi step daani time tho untundi, aagipoyina step red lo untundi. Step meeda click chesthe daani mundu mariyu tarvatha page kanipisthundi. Call tab lo Module 2 lo chusina call log untundi, Network, Console tabs lo page emi chesindo untundi. Chaala traces lo rendu patterns pani chesthayi: aagipovadaniki mundu oka podavaina flat gap, leka error tho vachhina request.',
       },
       code: {
         lang: 'bash',
@@ -46,8 +46,8 @@ npx playwright trace requests`,
         te: 'Message symptom ni cheppindi, status line maaralede. Cause ekkada undochu: page lo, leka page adigina daanilo?',
       },
       reveal: {
-        en: '**The action list shows where the time went.** `Navigate` took 20ms and `Click` took 48ms. Then `Expect "toHaveText"` took 5.0s, with a red ✗. That is the long flat gap: the click was quick, and then the test waited for text that never came.\n\n**The Network tab shows what the page asked for.** There are two requests, and the second is `POST orders` with status `500`.\n\n**The Console tab shows what the page said.** It printed `POST /api/orders failed with 500`.\n\nSo the test is fine. The page sent the order, the server answered with an error, and the status line stayed on `Placing order`. The message only showed the end of that.',
-        te: '**Action list time ekkada poyindo chupistundi.** `Navigate` 20ms, `Click` 48ms. Tarvatha `Expect "toHaveText"` 5.0s tisukundi, red ✗ tho. Adi podavaina flat gap: click vegam ayyindi, tarvatha test raani text kosam wait chesindi.\n\n**Network tab page emi adigindo chupistundi.** Rendu requests unnayi, rendodi `POST orders`, status `500`.\n\n**Console tab page emi cheppindo chupistundi.** Adi `POST /api/orders failed with 500` ani print chesindi.\n\nSo test baagane undi. Page order pampindi, server error tho answer ichindi, status line `Placing order` daggare aagipoyindi. Message ee ending ni matrame chupinchindi.',
+        en: '**The action list shows where the time went.** `Navigate` took 20ms and `Click` took 48ms. Then `Expect "toHaveText"` took 5.0s, and the step is shown in red. That is the long flat gap: the click was quick, and then the test waited for text that never came.\n\n**The Network tab shows what the page asked for.** There are two requests, and the second is `POST orders` with status `500`.\n\n**The Console tab shows what the page said.** It printed `POST /api/orders failed with 500`.\n\nSo the test is fine. The page sent the order, the server answered with an error, and the status line stayed on `Placing order`. The message only showed the end of that.',
+        te: '**Action list time ekkada poyindo chupistundi.** `Navigate` 20ms, `Click` 48ms. Tarvatha `Expect "toHaveText"` 5.0s tisukundi, aa step red lo kanipisthundi. Adi podavaina flat gap: click vegam ayyindi, tarvatha test raani text kosam wait chesindi.\n\n**Network tab page emi adigindo chupistundi.** Rendu requests unnayi, rendodi `POST orders`, status `500`.\n\n**Console tab page emi cheppindo chupistundi.** Adi `POST /api/orders failed with 500` ani print chesindi.\n\nSo test baagane undi. Page order pampindi, server error tho answer ichindi, status line `Placing order` daggare aagipoyindi. Message ee ending ni matrame chupinchindi.',
       },
     },
 
@@ -157,8 +157,8 @@ ${checkoutRequests}`,
         te: 'Modata action list lo… Tarvatha network lo…',
       },
       modelAnswer: {
-        en: 'First the action list, for a long flat gap. Most steps take milliseconds, so one that takes 5 seconds, with a red mark, is where the test waited. The gap tells me where, and not why. For why I click that step and read the Call tab, which is the same call log as in Module 2: `element is not enabled`, or `intercepts pointer events`. Second, the Network tab, for a request that came back with an error such as 500. If one did, the test may be fine and the app or its setup is the problem, and the Console tab often shows the page\'s own message about it. The before and after snapshots then show what the page looked like at that step.',
-        te: 'Modata action list, podavaina flat gap kosam. Chaala steps milliseconds lo avthayi, so 5 seconds teesukuni red mark unna step ye test wait chesina chota. Gap ekkada ani cheputhundi, enduku ani kaadu. Enduku kosam aa step meeda click chesi Call tab chaduvuthanu, adi Module 2 lo chusina call log ye: `element is not enabled`, leka `intercepts pointer events`. Rendodi Network tab, 500 laanti error tho vachhina request kosam. Unte test baagane undochu, app leka daani setup lo problem, Console tab lo page ee gurinchi cheppina message kuda kanipinchochu. Before, after snapshots aa step lo page ela undo chupistayi.',
+        en: 'First the action list, for a long flat gap. Most steps take milliseconds, so one that takes 5 seconds, shown in red, is where the test waited. The gap tells me where, and not why. For why I click that step and read the Call tab, which is the same call log as in Module 2: `element is not enabled`, or `intercepts pointer events`. Second, the Network tab, for a request that came back with an error such as 500. If one did, the test may be fine and the app or its setup is the problem, and the Console tab often shows the page\'s own message about it. The before and after snapshots then show what the page looked like at that step.',
+        te: 'Modata action list, podavaina flat gap kosam. Chaala steps milliseconds lo avthayi, so 5 seconds teesukuni red lo unna step ye test wait chesina chota. Gap ekkada ani cheputhundi, enduku ani kaadu. Enduku kosam aa step meeda click chesi Call tab chaduvuthanu, adi Module 2 lo chusina call log ye: `element is not enabled`, leka `intercepts pointer events`. Rendodi Network tab, 500 laanti error tho vachhina request kosam. Unte test baagane undochu, app leka daani setup lo problem, Console tab lo page ee gurinchi cheppina message kuda kanipinchochu. Before, after snapshots aa step lo page ela undo chupistayi.',
       },
       keyIdeas: [
         {
@@ -193,8 +193,8 @@ ${checkoutRequests}`,
         },
         {
           text: {
-            en: 'The Actions list is on the left. At the bottom, find `Expect "toHaveText"`. It has a red mark and takes about 5.0s. Everything above it takes milliseconds. That is the gap.',
-            te: 'Actions list left side lo untundi. Chivarna `Expect "toHaveText"` kanuko. Daaniki red mark undi, daadapu 5.0s teesukuntundi. Daani paina anni milliseconds lo avthayi. Adi gap.',
+            en: 'The Actions list is on the left. At the bottom, find `Expect "toHaveText"`. It is shown in red and takes about 5.0s. Everything above it takes milliseconds. That is the gap.',
+            te: 'Actions list left side lo untundi. Chivarna `Expect "toHaveText"` kanuko. Adi red lo untundi, daadapu 5.0s teesukuntundi. Daani paina anni milliseconds lo avthayi. Adi gap.',
           },
         },
         {
