@@ -4,26 +4,12 @@ import { composeOrder } from './real-output';
 
 export default defineLesson({
   loop: [
-    /* 1. Show */
+    /* 1. Show: the fixture from lesson 3 grows a cleanup, then a real account */
     {
       kind: 'show',
       body: {
-        en: '`test.extend` returns a new `test` with your own fixtures added. A fixture is an async function that receives other fixtures and a `use` function. Everything before `await use(value)` is setup, and everything after it is teardown. The test itself runs at the `use` call. Teardown runs even when the test stops. A fixture can ask for other fixtures by name, the same way a test does.',
-        te: '`test.extend` nee sontham fixtures add chesina kotha `test` ni istundi. Fixture ante vere fixtures, oka `use` function andukune async function. `await use(value)` mundu unna antha setup, daani tarvatha unnadi antha teardown. Test `use` call daggara run avthundi. Test aagipoyina kuda teardown run avthundi. Test laage, fixture kuda peru tho vere fixtures ni adagochu.',
-      },
-      code: {
-        lang: 'ts',
-        filename: 'tests/fixtures.ts',
-        code: `import { test as base } from '@playwright/test';
-
-export const test = base.extend<{ account: { id: string } }>({
-  account: async ({ request }, use) => {
-    const response = await request.post('/api/accounts');
-    const account = await response.json();   // setup
-    await use(account);                       // the test runs here
-    await request.delete(\`/api/accounts/\${account.id}\`);   // teardown
-  },
-});`,
+        en: 'Last lesson\'s fixture had nothing to clean up. A real one often does: a test creates an account, so the account has to be deleted afterwards. Everything after `await use(account)` runs once the test is over, even when the test stops. That part is called teardown, and it is where the delete goes. The part before `use` is setup.',
+        te: 'Ee mundu lesson fixture lo cleanup cheyyalsindi emi ledu. Nijamaina fixture ki chaala sarlu untundi: test oka account create chesthundi, so tarvatha aa account ni delete cheyyali. `await use(account)` tarvatha unna antha test aipoyaka run avthundi, test aagipoyina kuda. Aa bhagam peru teardown, delete akkade pettali. `use` mundu unna bhagam setup.',
       },
       selenium: {
         java: {
@@ -39,7 +25,25 @@ public class OrdersTest extends BaseTest { /* … */ }`,
         },
         playwright: {
           lang: 'ts',
-          code: `import { test } from './fixtures';
+          code: `// tests/fixtures.ts
+import { test as base } from '@playwright/test';
+
+type Account = { id: string };
+
+// <{ account: Account }> tells TypeScript what this fixture hands over.
+// It only feeds autocomplete: you can leave it unexplained for now.
+export const test = base.extend<{ account: Account }>({
+  // { request }: this fixture asks for Playwright's own \`request\` fixture
+  account: async ({ request }, use) => {
+    const response = await request.post('/api/accounts');
+    const account = await response.json();   // setup
+    await use(account);                       // the test runs here
+    await request.delete(\`/api/accounts/\${account.id}\`);   // teardown
+  },
+});
+
+// tests/orders.spec.ts
+import { test } from './fixtures';
 
 test('lists the orders', async ({ page, account }) => {
   // account was created before this line, and is deleted after the test
@@ -175,8 +179,8 @@ test('writes the report', async ({ scratch }) => {
     {
       kind: 'sayItBack',
       prompt: {
-        en: 'In your own words: what is the `use` call in a fixture, and what runs before it, at it and after it? How is that different from a `BaseTest` with `@BeforeMethod` and `@AfterMethod`?',
-        te: 'Nee maatallo cheppu: fixture lo `use` call ante enti, daani mundu, daani daggara, daani tarvatha emi run avthundi? Idi `@BeforeMethod`, `@AfterMethod` unna `BaseTest` nunchi ela veru?',
+        en: 'In your own words: what runs before `use`, at `use` and after it? Why does the cleanup go after `use` and not at the end of the test, and how is that different from a `BaseTest` with `@BeforeMethod` and `@AfterMethod`?',
+        te: 'Nee maatallo cheppu: `use` mundu, `use` daggara, `use` tarvatha emi run avthundi? Cleanup test chivara kaakunda `use` tarvatha enduku pettali, idi `@BeforeMethod`, `@AfterMethod` unna `BaseTest` nunchi ela veru?',
       },
       starter: {
         en: 'use is the point where… before it… after it…',

@@ -98,11 +98,11 @@ test('says it', async ({ greeting }) => {
       check: {
         accept: [
           // the list is made, filled, and only then handed over (the same variable all the way)
-          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{(?![\s\S]*\breturn\b)[\s\S]*?(?:const|let)\s+(\w+)\s*(?::\s*string\[\])?\s*=\s*\[\s*\][\s\S]*?\b\1\.push\(\s*'pen'\s*\)[\s\S]*?await\s+use\(\s*\1\s*\)(?![\s\S]*\b\1\.push\()[\s\S]*$/,
+          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{[\s\S]*?(?:const|let)\s+(\w+)\s*(?::\s*string\[\])?\s*=\s*\[\s*\][\s\S]*?\b\1\.push\(\s*'pen'\s*\)[\s\S]*?await\s+use\(\s*\1\s*\)(?![\s\S]*\b\1\.push\()[\s\S]*$/,
           // or made with the pen already in it
-          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{(?![\s\S]*\breturn\b)[\s\S]*?(?:const|let)\s+(\w+)\s*(?::\s*string\[\])?\s*=\s*\[\s*'pen'\s*\][\s\S]*?await\s+use\(\s*\1\s*\)[\s\S]*$/,
+          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{[\s\S]*?(?:const|let)\s+(\w+)\s*(?::\s*string\[\])?\s*=\s*\[\s*'pen'\s*\][\s\S]*?await\s+use\(\s*\1\s*\)[\s\S]*$/,
           // or handed over as a list written on the spot
-          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{(?![\s\S]*\breturn\b)[\s\S]*?await\s+use\(\s*\[\s*'pen'\s*\]\s*\)[\s\S]*$/,
+          /^cart:\s*async\s*\(\s*\{\s*\}\s*,\s*use\s*\)\s*=>\s*\{[\s\S]*?await\s+use\(\s*\[\s*'pen'\s*\]\s*\)[\s\S]*$/,
         ],
         almost: [
           {
@@ -115,15 +115,8 @@ test('says it', async ({ greeting }) => {
           {
             when: /^(?![\s\S]*\buse\()/,
             say: {
-              en: 'Almost — the fixture has to hand the cart to the test with `use(…)`. Without that call the test cannot start.',
-              te: 'Daggaraki vachav — fixture cart ni test ki `use(…)` tho ivvali. Aa call lekapothe test start avvadu.',
-            },
-          },
-          {
-            when: /\breturn\b/,
-            say: {
-              en: 'Almost — a `return` is how a method gives something back, but a fixture hands its value over with `use(…)`. The test starts when `use` is called.',
-              te: 'Daggaraki vachav — `return` oka method edi tirigi ivvadaniki, kani fixture tana value ni `use(…)` tho istundi. `use` call ayyaake test start avthundi.',
+              en: 'Almost — a fixture hands its value to the test by calling `use(…)`, and a `return` does not do that. Without the call the test cannot start.',
+              te: 'Daggaraki vachav — fixture tana value ni test ki `use(…)` call chesi istundi, `return` aa pani cheyyadu. Aa call lekapothe test start avvadu.',
             },
           },
           {

@@ -95,8 +95,8 @@ test('9.3: made, filled, then handed over: written any of the ways that work', (
 
 test('9.3: the starting code, and the near-misses', () => {
   assert.match(String(verdict(3, (doStep(3) as DoFix).buggy.code)), /where the `push` sits/);
-  assert.match(String(verdict(3, cart(`${made}\n${fill}`))), /hand the cart to the test/);
-  assert.match(String(verdict(3, cart(`${made}\n${fill}\n  return items;`))), /a `return` is how a method gives something back/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}`))), /calling `use\(…\)`/);
+  assert.match(String(verdict(3, cart(`${made}\n${fill}\n  return items;`))), /a `return` does not do that/);
   assert.match(String(verdict(3, cart(`${made}\n${fill}\n  use(items);`))), /`use` needs `await`/);
   assert.match(String(verdict(3, cart(`${made}\n${hand}`))), /put it there/);
   assert.match(String(verdict(3, cart(`${made}\n${fill}\n  await use([]);`))), /look at this part again/);
