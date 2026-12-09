@@ -130,6 +130,71 @@ test('lesson 1.4 Do: composing flags gets specific near-miss pointers', async ({
   await expectNoWrong(page);
 });
 
+/** Marks every Module 1 lesson as done in IndexedDB, the way finishing them would. */
+async function finishModule1(page: Page) {
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  await page.evaluate(
+    (ids) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('playusha', 1);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('progress', 'readwrite');
+          for (const lessonId of ids)
+            tx.objectStore('progress').put({ lessonId, status: 'got-it', updatedAt: Date.now(), passes: 1 });
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    ['m01-l01-why-playwright', 'm01-l02-create-project', 'm01-l03-anatomy', 'm01-l04-running-tests', 'm01-l05-first-test'],
+  );
+  await page.reload();
+}
+
+test('Module 2 opens after Module 1, and its Do steps diagnose real errors', async ({ page }) => {
+  await finishModule1(page);
+  const cards = page.getByTestId('module-card');
+  await expect(cards.nth(1)).toHaveAttribute('data-state', 'open');
+  await expect(cards.nth(1)).toContainText('Reading errors');
+  await expect(cards.nth(2)).toHaveAttribute('data-state', 'locked');
+
+  // 2.2: the Show step carries the real call log; the Do step is a role diagnosis
+  await page.goto('./#/l/m02-l02-not-found');
+  await expect(page.getByText("- waiting for getByRole('link', { name: 'Get startd' })")).toBeVisible();
+  await next(page).click();
+  await page.getByLabel('Your prediction').fill('Line 6, because the locator only searches when it is used.');
+  await page.getByRole('button', { name: 'Lock in my guess' }).click();
+  await next(page).click();
+
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  await editor.fill("await page.getByRole('button', { name: 'Get started' }).click();");
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('that still asks for a button');
+  await editor.fill("await page.getByRole('link', { name: 'Get started' }).click();");
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('the difference was the role');
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+
+  // 2.5: force: true is a near-miss that explains itself; closing the dialog is the fix
+  await page.goto('./#/l/m02-l05-covered');
+  await next(page).click();
+  await page.getByLabel('Your prediction').fill('The click passes but the heading check goes red.');
+  await page.getByRole('button', { name: 'Lock in my guess' }).click();
+  await next(page).click();
+  await expect(page.getByText('<div role="dialog" class="newsletter">…</div> intercepts pointer events').first()).toBeVisible();
+  await page.getByRole('radio', { name: /force: true/ }).click();
+  await expect(page.getByRole('status')).toContainText('Almost — look at what is in the way');
+  await page.getByRole('radio', { name: /No thanks/ }).click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('works offline once loaded (service worker)', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
   await page.goto('./');
