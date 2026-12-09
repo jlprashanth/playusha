@@ -581,6 +581,90 @@ test('Module 6 opens after Module 5, and its Do steps read real output', async (
   await expectNoWrong(page);
 });
 
+test('Module 8 is on the home screen, waiting behind Module 7', async ({ page }) => {
+  await page.goto('./');
+  const card = page.getByTestId('module-card').nth(7);
+  await expect(card).toContainText('Real-world situations');
+  await expect(card).toHaveAttribute('data-state', 'locked');
+  await expect(card).toContainText('Opens after Module 7');
+});
+
+// Module 7 has no lessons yet, so Module 8 cannot be opened in a production build, not even by a deep link
+// (a locked module redirects home). Switch this to `test(` once Module 7 has lessons and finishing it can be seeded.
+test.fixme('Module 8: its lessons open, and its Do steps read real output', async ({ page }) => {
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  const status = page.getByRole('status');
+
+  // 8.1 (write): the call log stops after one frame, so the click needs a second frame step
+  await toDoStep(page, 'm08-l01-iframes-frame-locator');
+  await expect(page.getByRole('figure', { name: 'terminal: card.spec.ts' })).toContainText(
+    "locator('iframe[title=\"Card payment\"]').contentFrame().getByRole('button', { name: 'Approve' })",
+  );
+  await editor.fill("await page.frameLocator('iframe[title=\"Card payment\"]').getByRole('button', { name: 'Approve' }).click();");
+  await check.click();
+  await expect(status).toContainText('One frame step reaches the first iframe');
+  await editor.fill(
+    "await page.frameLocator('iframe[title=\"Card payment\"]').frameLocator('iframe[title=\"Bank check\"]').getByRole('button', { name: 'Approve' }).click();",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 8.2 (choose): the tab opens and the listening is right; the check asks the first tab
+  await toDoStep(page, 'm08-l02-new-tabs-listen-act-await');
+  await expect(page.getByRole('figure', { name: 'terminal: policy.spec.ts' })).toContainText('Error: element(s) not found');
+  await page.getByRole('radio', { name: /bringToFront/ }).click();
+  await expect(status).toContainText('changes which tab is on screen');
+  await page.getByRole('radio', { name: /Ask the new tab/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 8.3 (fix): the click waits at "performing click action" because the dialog is never answered
+  await toDoStep(page, 'm08-l03-native-dialogs');
+  await expect(page.getByRole('figure', { name: 'terminal: save.spec.ts' })).toContainText('- performing click action');
+  await editor.fill(
+    "page.once('dialog', async (dialog) => {\n  expect(dialog.message()).toBe('Saved');\n});\nawait page.getByRole('button', { name: 'Save' }).click();",
+  );
+  await check.click();
+  await expect(status).toContainText('only reads the message leaves the box open');
+  await editor.fill(
+    "page.once('dialog', async (dialog) => {\n  await dialog.accept();\n});\nawait page.getByRole('button', { name: 'Save' }).click();",
+  );
+  await check.click();
+  await expect(status).toContainText('nothing checks what the box said');
+  await editor.fill(
+    "let message = '';\npage.once('dialog', async (dialog) => {\n  message = dialog.message();\n  await dialog.accept();\n});\nawait page.getByRole('button', { name: 'Save' }).click();\nexpect(message).toBe('Saved');",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 8.4 (write): the name passes, so the file has to be read, with path() awaited
+  await toDoStep(page, 'm08-l04-downloads');
+  await expect(page.getByRole('figure', { name: 'tests/export.spec.ts' })).toContainText('// your lines go here');
+  await editor.fill("const text = readFileSync(download.path(), 'utf8');\nexpect(text).toContain('Ravi,3100');");
+  await check.click();
+  await expect(status).toContainText('asynchronous');
+  await editor.fill("const text = readFileSync(await download.path(), 'utf8');\nexpect(text).toContain('Ravi,3100');");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 8.5 (fix): the handler ran, and the banner is still there
+  await toDoStep(page, 'm08-l05-locator-handlers');
+  await expect(page.getByRole('figure', { name: 'terminal: consent.spec.ts' })).toContainText(
+    "locator handler has finished, waiting for getByRole('dialog', { name: 'Cookies' }) to be hidden",
+  );
+  await editor.fill(
+    "await page.addLocatorHandler(page.getByRole('dialog', { name: 'Cookies' }), async () => {\n  await page.getByRole('button', { name: 'Save and close' }).click();\n});",
+  );
+  await check.click();
+  await expect(status).toContainText('not on screen until');
+  await editor.fill(
+    "await page.addLocatorHandler(page.getByRole('dialog', { name: 'Cookies' }), async () => {\n  await page.getByRole('button', { name: 'Manage choices' }).click();\n  await page.getByRole('button', { name: 'Save and close' }).click();\n});",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('works offline once loaded (service worker), including the lazy lesson and gym chunks', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
   // Every script the PAGE asks for while she is online. Lesson and gym chunks
