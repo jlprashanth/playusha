@@ -155,13 +155,13 @@ App-chrome strings (buttons, labels) live in `src/i18n/strings.ts` and follow th
 She types a Playwright locator, the gym runs it against a mock page inside the app, and outlines and numbers what it matched. If an action would hit several elements, she sees Playwright's strict-mode error, with every match numbered on the page. There are two ways in:
 
 - **Practice** (`#/practice`, the card on the home screen): eleven standalone challenges in `src/content/gym/practice.ts`. It is open from day one and stores nothing.
-- **A Do step in a lesson:** `task: 'locate'` (see `DoLocate` in `types.ts`). It names a `page`, the `target` anchor(s), and how the test will `use` the locator: `'act'` (`.click()`, one target, strict mode applies) or `'count'` (`toHaveCount(n)`, several targets).
+- **A Do step in a lesson:** `task: 'locate'` (see `DoLocate` in `types.ts`). It names a `page`, the `target` anchor(s), and how the test will `use` the locator: `'act'` (`.click()`, one target, strict mode applies) or `'count'` (`toHaveCount(n)`, several targets). It can also list `alsoWorks`, more locators that must pass; Module 3 lessons 2–5 each use one.
 
 A line in the gym itself tells her it is a practice approximation, not real Playwright.
 
 ### Judged on what it matched, never on the string
 
-Targets are **elements**: `data-gym="name"` anchors in the mock HTML. The anchor attribute is removed when the page is mounted, so no locator can see it. A locator passes when the set of elements it matches is exactly the target set, however it is written: role, text, CSS, `.nth()` or chaining. The hint-ladder answer is one example, and `alsoWorks` lists more that must also pass. On a pass she may see a "Worth knowing" note. It states a fact about the page or about Playwright (for example, `.nth()` depends on order) and never comments on her choice. It appears only for position-based picks and CSS classes or structure.
+Targets are **elements**: `data-gym="name"` anchors in the mock HTML. The anchor attribute is removed when the page is mounted, so no locator can see it. A locator passes when the set of elements it matches is exactly the target set, however it is written: role, text, CSS, `.nth()` or chaining. The hint-ladder answer is one example, and `alsoWorks` (in `practice.ts` for practice, on the step for lessons) lists more that must also pass. On a pass she may see a "Worth knowing" note. It states a fact about the page or about Playwright (for example, `.nth()` depends on order) and never comments on her choice. It appears only for position-based picks and CSS classes or structure.
 
 ### What the gym supports, and what it refuses
 
@@ -185,7 +185,7 @@ The semantics are ported from Playwright 1.65.2's injected script, not guessed. 
 
 - every role, name, text, label, attribute and test id on the page, plus variants
 - hand-written CSS, filter, nth and chain cases
-- every challenge answer and alternative
+- every challenge answer and alternative, in practice and in lessons (`tests/lessonLocates.ts` lists the modules whose `locate` steps are included)
 
 For multi-match cases it also compares the gym's strict-mode text with Playwright's own error, word for word, apart from Playwright's `aka …` suggestions. The gym leaves those out and says so. A second pass checks that the page gives the same answers inside the app's shadow root as in a plain document. Because the gym only ever runs on these pages, this covers its whole input space. **If you change a mock page or the engine, run the parity test.**
 

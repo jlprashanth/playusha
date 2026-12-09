@@ -131,7 +131,7 @@ test('lesson 1.4 Do: composing flags gets specific near-miss pointers', async ({
 });
 
 /** Marks every Module 1 lesson as done in IndexedDB, the way finishing them would. */
-async function finishModule1(page: Page) {
+async function finishModule1(page: Page, extraIds: string[] = []) {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
   await page.evaluate(
@@ -150,7 +150,14 @@ async function finishModule1(page: Page) {
           tx.onerror = () => reject(tx.error);
         };
       }),
-    ['m01-l01-why-playwright', 'm01-l02-create-project', 'm01-l03-anatomy', 'm01-l04-running-tests', 'm01-l05-first-test'],
+    [
+      'm01-l01-why-playwright',
+      'm01-l02-create-project',
+      'm01-l03-anatomy',
+      'm01-l04-running-tests',
+      'm01-l05-first-test',
+      ...extraIds,
+    ],
   );
   await page.reload();
 }
@@ -191,6 +198,92 @@ test('Module 2 opens after Module 1, and its Do steps diagnose real errors', asy
   await page.getByRole('radio', { name: /force: true/ }).click();
   await expect(page.getByRole('status')).toContainText('Almost — look at what is in the way');
   await page.getByRole('radio', { name: /No thanks/ }).click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
+/** Walks a lesson from Show to its Do step, writing a prediction on the way. */
+async function toDoStep(page: Page, lessonId: string) {
+  await page.goto(`./#/l/${lessonId}`);
+  await next(page).click();
+  await page.getByLabel('Your prediction').fill('My guess, before I read the answer.');
+  await page.getByRole('button', { name: 'Lock in my guess' }).click();
+  await next(page).click();
+  await expect(page.getByText('Step 3 of 5')).toBeVisible();
+}
+
+async function tryLocator(page: Page, src: string) {
+  const input = page.getByTestId('gym-input');
+  await input.fill(src);
+  await input.press('Enter');
+}
+
+const MODULE_2 = ['m02-l01-anatomy', 'm02-l02-not-found', 'm02-l03-strict-mode', 'm02-l04-timeouts', 'm02-l05-covered'];
+
+test('Module 3 opens after Module 2, and its locate steps run the locator gym inside a lesson', async ({ page }) => {
+  await finishModule1(page, MODULE_2);
+  const card = page.getByTestId('module-card').nth(2);
+  await expect(card).toHaveAttribute('data-state', 'open');
+  await expect(card).toContainText('Locators');
+  await expect(page.getByTestId('module-card').nth(3)).toHaveAttribute('data-state', 'locked');
+
+  // 3.2: the same word on a chip and in two plain-text statuses
+  await toDoStep(page, 'm03-l02-role-and-name');
+  await tryLocator(page, "page.getByText('Pending')");
+  await expect(page.getByTestId('gym-strict')).toContainText('resolved to 3 elements');
+  await expect(next(page)).toBeDisabled();
+  await tryLocator(page, "page.getByRole('button', { name: 'Pending' })");
+  await expect(page.getByTestId('gym-verdict')).toContainText('That is the filter chip and nothing else');
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+
+  // 3.3: #1044 is the text of a table cell; the checkbox is reached by its aria-label
+  await toDoStep(page, 'm03-l03-label-text-testid');
+  await tryLocator(page, "page.getByText('#1044')");
+  await expect(page.getByTestId('gym-verdict')).toContainText('not the one');
+  await tryLocator(page, "page.getByLabel('Select order #1044')");
+  await expect(page.getByTestId('gym-verdict')).toContainText('That is the tick box for #1044');
+  await expect(next(page)).toBeEnabled();
+
+  // 3.4: pick by what the card contains
+  await toDoStep(page, 'm03-l04-strict-and-filter');
+  await tryLocator(page, "page.getByTestId('product-card').filter({ hasText: '1,799' }).getByRole('button', { name: 'Add to cart' })");
+  await expect(page.getByTestId('gym-verdict')).toContainText('Exactly one button, on the card with that price');
+  await expect(next(page)).toBeEnabled();
+
+  // 3.5: the row, then the checkbox inside it
+  await toDoStep(page, 'm03-l05-chaining-scoping');
+  await tryLocator(page, "page.getByRole('checkbox')");
+  await expect(page.getByTestId('gym-strict')).toBeVisible();
+  await tryLocator(page, "page.getByRole('row', { name: 'Sana Shaikh' }).getByRole('checkbox')");
+  await expect(page.getByTestId('gym-verdict')).toContainText('That is the one checkbox');
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
+test('Module 3: the write and choose Do steps, and the real error in 3.1', async ({ page }) => {
+  await finishModule1(page, MODULE_2);
+  // 3.1: the real terminal output is the context; a handle gets a pointer, a locator passes
+  await toDoStep(page, 'm03-l01-recipe-not-result');
+  await expect(page.getByRole('figure', { name: 'terminal: profile.spec.ts' })).toContainText(
+    'elementHandle.click: Element is not attached to the DOM',
+  );
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  await editor.fill("const saveBtn = await page.$('.btn-save');");
+  await check.click();
+  await expect(page.getByRole('status')).toContainText('`page.$` is the part to look at again'.replace(/`/g, ''));
+  await editor.fill("const saveBtn = page.getByRole('button', { name: 'Save changes' });");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 3.6: a class-and-layout locator gets an "Almost"; role and name is the one that survives
+  await toDoStep(page, 'm03-l06-css-xpath-last-resort');
+  await page.getByRole('radio', { name: /div\.col-md-4/ }).click();
+  await expect(page.getByRole('status')).toContainText('Almost');
+  await page.getByRole('radio', { name: /getByTestId/ }).click();
+  await expect(page.getByRole('status')).toContainText('no `data-testid` on the link today'.replace(/`/g, ''));
+  await page.getByRole('radio', { name: /getByRole\('link'/ }).click();
   await expect(next(page)).toBeEnabled();
   await expectNoWrong(page);
 });

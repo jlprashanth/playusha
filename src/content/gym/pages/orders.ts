@@ -33,7 +33,7 @@ const rows: Row[] = [
 
 const row = (r: Row) => `
       <tr>
-        <td><input type="checkbox" aria-label="Select order #${r.id}"${r.ticked ? ` checked data-gym="tick-${r.id}"` : ''}></td>
+        <td><input type="checkbox" aria-label="Select order #${r.id}"${r.ticked ? ' checked' : ''}${['1043', '1044', '1045'].includes(r.id) ? ` data-gym="tick-${r.id}"` : ''}></td>
         <td class="mono">#${r.id}</td>
         <td>${r.customer}</td>
         <td><span class="status ${r.status.toLowerCase()}">${r.status}</span></td>
@@ -58,7 +58,7 @@ export const orders: MockPage = {
   <div class="toolbar">
     <div class="chips">
       <button type="button" class="chip on">All</button>
-      <button type="button" class="chip">Pending</button>
+      <button type="button" class="chip" data-gym="chip-pending">Pending</button>
       <button type="button" class="chip">Shipped</button>
       <button type="button" class="chip">Delivered</button>
       <button type="button" class="chip">Cancelled</button>

@@ -176,6 +176,11 @@ export interface DoLocate extends DoBase {
   page: MockPageId;
   target: string[];
   use: 'act' | 'count';
+  /**
+   * More locators that must also pass. Optional; the content checker, the unit
+   * tests and the parity test run each one, exactly as they do for practice.
+   */
+  alsoWorks?: string[];
 }
 
 export type DoStep = DoWrite | DoFix | DoChoose | DoLocate;

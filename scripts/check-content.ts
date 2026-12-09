@@ -135,7 +135,7 @@ function checkLesson(m: Module, l: Lesson) {
 
   const [, , answer] = doStep.hints;
   if (doStep.task === 'locate') {
-    checkLocate(`${where}.do`, doStep);
+    checkLocate(`${where}.do`, doStep, doStep.alsoWorks ?? []);
     // Decision, not recall: the locator must not be sitting in the Show step.
     if (answer.code) {
       const showText = normalise(

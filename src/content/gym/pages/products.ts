@@ -36,7 +36,7 @@ export const products: MockPage = {
   <ul class="grid">${[
     card(1, 'Wireless Headphones', 'headphones', '₹2,499', '', '<button type="button" class="btn" data-gym="add-headphones">Add to cart</button>'),
     card(2, 'Studio Headphones', 'studio', '₹4,999'),
-    card(3, 'Bluetooth Speaker', 'speaker', '₹1,799'),
+    card(3, 'Bluetooth Speaker', 'speaker', '₹1,799', '', '<button type="button" class="btn" data-gym="add-speaker">Add to cart</button>'),
     card(4, 'Wireless Earbuds', 'earbuds', '₹1,999'),
     card(5, 'Soundbar', 'soundbar', '₹8,999', '\n      <span class="tag">Sold out</span>', '<button type="button" class="btn" disabled>Add to cart</button>'),
     card(6, 'USB-C Cable', 'cable', '₹299', '', '<div class="btn" data-gym="add-cable">Add to cart</div>'),

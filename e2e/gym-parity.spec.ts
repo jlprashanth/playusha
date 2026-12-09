@@ -5,6 +5,7 @@ import { mockPages } from '../src/content/gym/pages';
 import { alsoWorks, practice } from '../src/content/gym/practice';
 import type { MockPageId } from '../src/content/types';
 import { buildLocator, type Step } from '../src/gym/engine/build';
+import { lessonLocates } from '../tests/lessonLocates';
 
 /**
  * PARITY: the locator gym against real Playwright.
@@ -18,7 +19,8 @@ import { buildLocator, type Step } from '../src/gym/engine/build';
  *
  * The corpus is generated from each page's DOM (every role, name, text,
  * label, attribute, tag, class, id) plus hand-written chains below, plus
- * every practice challenge's answer. If this test passes, the gym agrees
+ * every practice challenge's answer, and every locate step in the lessons
+ * (the answer plus its `alsoWorks`). If this test passes, the gym agrees
  * with Playwright on everything she can do on these pages that the corpus
  * covers.
  */
@@ -87,6 +89,16 @@ const HANDWRITTEN: Record<MockPageId, string[]> = {
     "page.locator('* button')",
     "page.locator('*')",
     "page.locator(':not(.primary)')",
+    // Module 3, lesson 3: what getByText('Sign in') finds, and what exact changes
+    "page.getByText('Sign in')",
+    "page.getByText('Sign in', { exact: true })",
+    "page.getByText('sign in')",
+    "page.getByText('sign-on')",
+    "page.getByRole('textbox')",
+    "page.getByLabel('Password', { exact: true })",
+    "page.getByLabel('Email', { exact: true })",
+    "page.locator('.field').filter({ hasText: 'Password' }).locator('input')",
+    "page.getByTestId('login-submit')",
   ],
   products: [
     "page.getByTestId('product-card').filter({ hasText: 'Wireless Headphones' }).getByRole('button')",
@@ -126,6 +138,20 @@ const HANDWRITTEN: Record<MockPageId, string[]> = {
     "page.locator('ul').getByRole('listitem')",
     "page.getByRole('list').getByRole('listitem').nth(1)",
     "page.locator('.grid').locator('.catalogue h2')",
+    // Module 3, lesson 4: filter on text the card contains, and position picks
+    "page.getByTestId('product-card').filter({ hasText: '1,799' })",
+    "page.getByTestId('product-card').filter({ hasText: '₹1,799' })",
+    "page.getByTestId('product-card').filter({ hasText: '1,799' }).getByRole('button')",
+    "page.getByTestId('product-card').filter({ hasText: '1,799' }).getByText('Add to cart')",
+    "page.getByTestId('product-card').filter({ hasText: '99' })",
+    "page.getByTestId('product-card').filter({ hasText: '99' }).getByRole('button', { name: 'Add to cart' })",
+    "page.getByTestId('product-card').filter({ hasText: 'Headphones' }).getByRole('button')",
+    "page.getByRole('listitem').filter({ hasText: 'Headphones' })",
+    "page.getByRole('button', { name: 'Add to cart' }).last()",
+    "page.getByRole('button', { name: 'Add to cart' }).nth(2)",
+    "page.getByTestId('product-card').nth(2).getByRole('button', { name: 'Add to cart' })",
+    "page.getByTestId('product-card').first().getByRole('button')",
+    "page.getByTestId('product-card').filter({ hasNotText: 'Sold out' }).getByRole('button', { name: 'Add to cart' })",
   ],
   orders: [
     "page.getByRole('row', { name: '#1042' }).getByRole('button', { name: 'Cancel' })",
@@ -177,6 +203,26 @@ const HANDWRITTEN: Record<MockPageId, string[]> = {
     "page.locator('.actions').locator('.actions button')",
     "page.locator('td').locator('div > button:last-child')",
     "page.locator('table').locator('thead th:nth-child(2)')",
+    // Module 3, lessons 2, 3 and 5: role vs text, aria-label, and scoping to a row
+    "page.getByRole('button', { name: 'Pending' })",
+    "page.getByRole('button', { name: 'Pending', exact: true })",
+    "page.locator('.chips').getByText('Pending')",
+    "page.getByText('Pending').first()",
+    "page.locator('.chips button').filter({ hasText: 'Pending' })",
+    "page.getByText('#1044')",
+    "page.getByLabel('1044')",
+    "page.getByLabel('Select order #1044')",
+    "page.getByRole('checkbox', { name: 'Select order #1044' })",
+    "page.getByRole('row', { name: 'Ravi Teja' }).getByRole('checkbox')",
+    "page.locator('tr').filter({ hasText: '#1044' }).locator('input')",
+    "page.getByRole('row').getByRole('button', { name: 'Cancel' })",
+    "page.getByRole('row').getByRole('checkbox')",
+    "page.getByRole('row', { name: 'Sana Shaikh' }).getByRole('checkbox')",
+    "page.getByRole('row').filter({ hasText: 'Sana Shaikh' }).getByRole('checkbox')",
+    "page.getByRole('row').filter({ hasText: 'Sana' }).getByLabel('Select order')",
+    "page.locator('tr').filter({ hasText: 'Sana' }).locator('input')",
+    "page.getByLabel('Select order #1045')",
+    "page.getByLabel('Sana')",
   ],
 };
 
@@ -256,7 +302,10 @@ for (const id of Object.keys(mockPages) as MockPageId[]) {
     const challenges = practice
       .filter((c) => c.do.page === id)
       .flatMap((c) => [c.do.hints[2].code!, ...(alsoWorks[c.id] ?? [])]);
-    const corpus = [...new Set([...generated, ...HANDWRITTEN[id], ...challenges])];
+    const lessonAnswers = lessonLocates()
+      .filter((l) => l.step.page === id)
+      .flatMap((l) => [l.step.hints[2].code!, ...(l.step.alsoWorks ?? [])]);
+    const corpus = [...new Set([...generated, ...HANDWRITTEN[id], ...challenges, ...lessonAnswers])];
 
     const mismatches: string[] = [];
     let compared = 0;
