@@ -12,7 +12,7 @@ import { moduleAccess, nextUp } from './unlock';
 
 export function HomeScreen() {
   const { t, ui } = useLang();
-  const { progress, ready } = useProgress();
+  const { progress, ready, resetAll } = useProgress();
   const access = moduleAccess(curriculum, progress);
   const up = ready ? nextUp(curriculum, progress, access) : undefined;
   const started = Object.keys(progress).length > 0;
@@ -56,6 +56,19 @@ export function HomeScreen() {
           </span>
           <Icon name="chevronRight" />
         </a>
+
+        {import.meta.env.DEV && (
+          <button
+            type="button"
+            data-testid="dev-reset"
+            style={{ alignSelf: 'start', margin: '8px 0', padding: '6px 12px', border: '1px dashed currentColor', borderRadius: 8, background: 'none', color: 'inherit', font: 'inherit' }}
+            onClick={() => {
+              if (window.confirm('DEV: clear all progress, answers and resume points?')) void resetAll();
+            }}
+          >
+            DEV: reset progress (all modules are open in dev)
+          </button>
+        )}
 
         <ol className="modules" aria-label="Modules">
           {curriculum.map((m) => {

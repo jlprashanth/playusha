@@ -8,9 +8,18 @@ export type ModuleAccess = { state: 'open' } | { state: 'locked'; after: number 
  * or "coming back to this". Coming back never blocks her.
  * Modules with no lessons yet are "coming soon".
  */
-export function moduleAccess(modules: Module[], progress: Record<string, LessonProgress>): Record<string, ModuleAccess> {
+export function moduleAccess(
+  modules: Module[],
+  progress: Record<string, LessonProgress>,
+  /** Dev-only review bypass. `import.meta.env.DEV` is a literal `false` in production builds, so this is dead code there. */
+  bypass: boolean = import.meta.env?.DEV === true,
+): Record<string, ModuleAccess> {
   const out: Record<string, ModuleAccess> = {};
   modules.forEach((m, i) => {
+    if (bypass) {
+      out[m.id] = m.lessons.length > 0 ? { state: 'open' } : { state: 'soon' };
+      return;
+    }
     const prev = modules[i - 1];
     const prevOpen = !prev || out[prev.id]?.state === 'open';
     const prevFinished = !prev || (prev.lessons.length > 0 && prev.lessons.every((l) => progress[l.id]));

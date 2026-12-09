@@ -114,6 +114,19 @@ export async function setLessonStatus(lessonId: string, status: LessonStatus): P
   return next;
 }
 
+/** Dev tool: wipe progress, saved answers and resume points (settings like language are kept). */
+export async function clearAllProgress(): Promise<void> {
+  const d = await db();
+  if (!d) {
+    memory.progress.clear();
+    memory.answers.clear();
+    memory.resume.clear();
+    return;
+  }
+  const tx = d.transaction(['progress', 'answers', 'resume'], 'readwrite');
+  await Promise.all([tx.objectStore('progress').clear(), tx.objectStore('answers').clear(), tx.objectStore('resume').clear(), tx.done]);
+}
+
 /* ---------- answers ---------- */
 
 const answerKey = (lessonId: string, step: StepKind) => `${lessonId}:${step}`;

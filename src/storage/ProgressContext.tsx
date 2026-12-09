@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { getAllProgress, setLessonStatus, type LessonProgress, type LessonStatus } from './db';
+import { clearAllProgress, getAllProgress, setLessonStatus, type LessonProgress, type LessonStatus } from './db';
 
 interface ProgressValue {
   progress: Record<string, LessonProgress>;
   ready: boolean;
   setStatus: (lessonId: string, status: LessonStatus) => Promise<void>;
+  /** Dev tool only. */
+  resetAll: () => Promise<void>;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -25,7 +27,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => ({ ...p, [lessonId]: saved }));
   }, []);
 
-  return <ProgressContext.Provider value={{ progress, ready, setStatus }}>{children}</ProgressContext.Provider>;
+  const resetAll = useCallback(async () => {
+    await clearAllProgress();
+    setProgress({});
+  }, []);
+
+  return <ProgressContext.Provider value={{ progress, ready, setStatus, resetAll }}>{children}</ProgressContext.Provider>;
 }
 
 export function useProgress(): ProgressValue {
