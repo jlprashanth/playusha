@@ -208,6 +208,14 @@ test('buy a ticket', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('Ticket booked');
 });`;
 
+/** Lesson 6 note: selectOption on an option that is not there, with no actionTimeout. */
+export const selectHangSpec = `import { test, expect } from '@playwright/test';
+const page_ = \`<label>Plan <select><option value="pro-m">Pro (monthly)</option><option value="pro-y">Pro (annual)</option></select></label>\`;
+test('select', async ({ page }) => {
+  await page.setContent(page_);
+  await page.getByLabel('Plan').selectOption('Pro');
+});`;
+
 /** Real task (6): the same page with actionTimeout: 5000. */
 export const promoTimeoutSpec = `import { test, expect } from '@playwright/test';
 

@@ -13,7 +13,7 @@
  *  - the path in the last `at …` line is shown as C:\Users\you\playwright-practice
  *  - the `Error Context: …` line, which is a path on the machine that ran it, is dropped
  *  - where a run's error text is left out, a line holds `…`
- *  - promoHang: the very long `<launching> …` command line is cut to `<launching> …`
+ *  - promoHang: one run, and a lucky one: it printed a call log after the browser logs. Most 30-second hangs print only the first line (selectHang). The very long `<launching> …` command line is cut to `<launching> …`
  *  - checkoutClick: only the title and the Error part of `trace action 12` are shown
  *  - colour codes are removed
  *
@@ -239,6 +239,9 @@ Call log:
   18 | });
   19 |
     at C:\\Users\\you\\playwright-practice\\tests\\promo.spec.ts:16:58`;
+
+/** sel.spec.ts, no actionTimeout: selectOption cannot find the option, and the test timeout stops it. Nothing but the one line was printed, in every run of five. */
+export const selectHang = `Test timeout of 30000ms exceeded.`;
 
 /** promo.spec.ts after the Close click is added. */
 export const promoPassed = `Running 1 test using 1 worker

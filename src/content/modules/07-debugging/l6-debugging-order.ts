@@ -36,8 +36,8 @@ export default defineLesson({
         te: 'Browser logs ni dhatesi mundu ki vellu. Ye lines repeat avthunnayi?',
       },
       reveal: {
-        en: '**The first line only says the test ran out of time.** It does not say which step, or why.\n\nThen come the browser logs: a launch line, a process id, and a message that has nothing to do with your test. The call log starts below them.\n\n**The cause is in the call log.** The same group repeats, and the last line of each group says `<div class="newsletter-overlay">…</div> intercepts pointer events`. The button was found and was visible, and something was on top of it. The `57 ×` shows how many times it tried in 30 seconds.\n\nThe code frame at the bottom names the click that was waiting.',
-        te: '**Modati line test ki time aipoyindani matrame cheputhundi.** Ye step, enduku ani cheppadu.\n\nTarvatha browser logs vasthayi: launch line, process id, nee test tho sambandham lenidi oka message. Call log vaati kinda start avthundi.\n\n**Cause call log lo undi.** Ade group repeat avthundi, prathi group chivari line `<div class="newsletter-overlay">…</div> intercepts pointer events` antundi. Button dorikindi, kanipinchindi, kani daani meeda edo undi. `57 ×` 30 seconds lo enni sarlu try chesindo chupistundi.\n\nKinda unna code frame wait chesina click ni cheputhundi.',
+        en: '**The first line only says the test ran out of time.** It does not say which step, or why. Many 30-second hangs print nothing else. This run was luckier, and printed more.\n\nThen come the browser logs: a launch line, a process id, and a message that has nothing to do with your test. The call log starts below them.\n\n**The cause is in the call log.** The same group repeats, and the last line of each group says `<div class="newsletter-overlay">…</div> intercepts pointer events`. The button was found and was visible, and something was on top of it. The `57 ×` shows how many times it tried in 30 seconds.\n\nThe code frame at the bottom names the click that was waiting.',
+        te: '**Modati line test ki time aipoyindani matrame cheputhundi.** Ye step, enduku ani cheppadu. Chaala 30-second hangs inkaa emi print cheyyavu. Ee run konchem adrushtam, ekkuva print chesindi.\n\nTarvatha browser logs vasthayi: launch line, process id, nee test tho sambandham lenidi oka message. Call log vaati kinda start avthundi.\n\n**Cause call log lo undi.** Ade group repeat avthundi, prathi group chivari line `<div class="newsletter-overlay">…</div> intercepts pointer events` antundi. Button dorikindi, kanipinchindi, kani daani meeda edo undi. `57 ×` 30 seconds lo enni sarlu try chesindo chupistundi.\n\nKinda unna code frame wait chesina click ni cheputhundi.',
       },
     },
 
@@ -48,8 +48,8 @@ export default defineLesson({
       decision:
         'There are three clocks in a run: the test, each expect, and each action. The output says "Test timeout", which pulls toward changing timeout, but that would only make the whole test shorter or longer. She has to work out that the click is an action, so its own clock is the one to shorten, and that the value must sit well under 30 seconds or the test clock still wins and the call log stays buried.',
       prompt: {
-        en: 'The run above took 30 seconds, and the call log was buried under browser output. Write **one line** to add inside `use` in the config, so that a click, fill or any other action gives up well before the test does, and the call log comes first.',
-        te: 'Paina run 30 seconds teesukundi, call log browser output kinda daagipoyindi. Config lo `use` lopala add cheyyadaniki **okka line** rayi, click, fill, leka e action ayina test kante chaala mundu ne aagipoyi call log modata ravali.',
+        en: 'The run above took 30 seconds, and the call log was buried under browser output. On most runs it is missing altogether. Write **one line** to add inside `use` in the config, so that a click, fill or any other action gives up well before the test does, and the call log comes first.',
+        te: 'Paina run 30 seconds teesukundi, call log browser output kinda daagipoyindi. Chaala runs lo asalu undadu. Config lo `use` lopala add cheyyadaniki **okka line** rayi, click, fill, leka e action ayina test kante chaala mundu ne aagipoyi call log modata ravali.',
       },
       context: {
         lang: 'ts',
@@ -165,8 +165,8 @@ export default defineLesson({
         },
         {
           text: {
-            en: 'Run it, and wait. It takes about 30 seconds. Read the first line, then scroll past the browser logs to the call log. The `57 ×` on your machine will be a different number.',
-            te: 'Run chesi wait chey. Daadapu 30 seconds paduthundi. Modati line chadivi, tarvatha browser logs dhaati call log daggaraki scroll chey. Nee machine lo `57 ×` vere number untundi.',
+            en: 'Run it, and wait. It takes about 30 seconds. Read the first line, then scroll past the browser logs to the call log, if there is one. Many runs print only the first line, and that is the problem this lesson fixes. The `57 ×` on your machine will be a different number.',
+            te: 'Run chesi wait chey. Daadapu 30 seconds paduthundi. Modati line chadivi, tarvatha browser logs dhaati call log undo chudu. Chaala runs lo modati line matrame vasthundi, ee lesson sarichese samasya adi. Nee machine lo `57 ×` vere number untundi.',
           },
           command: 'npx playwright test promo.spec.ts --project=chromium --reporter=list',
           code: { lang: 'text', code: promoHang },
@@ -203,8 +203,8 @@ export default defineLesson({
         },
       ],
       expect: {
-        en: 'First run: about 30 seconds, `Test timeout of 30000ms exceeded.` and a call log far down. Second run: about 5 seconds, `TimeoutError: locator.click: Timeout 5000ms exceeded.` and the call log straight under it, naming the overlay. Third run: `1 passed`.',
-        te: 'First run: daadapu 30 seconds, `Test timeout of 30000ms exceeded.`, call log chaala kinda. Second run: daadapu 5 seconds, `TimeoutError: locator.click: Timeout 5000ms exceeded.`, daani kindane overlay peru cheppe call log. Third run: `1 passed`.',
+        en: 'First run: about 30 seconds and `Test timeout of 30000ms exceeded.`, with a call log far down or none at all. Second run: about 5 seconds, `TimeoutError: locator.click: Timeout 5000ms exceeded.` and the call log straight under it, naming the overlay. Third run: `1 passed`.',
+        te: 'First run: daadapu 30 seconds, `Test timeout of 30000ms exceeded.`, call log chaala kinda leka asalu undadu. Second run: daadapu 5 seconds, `TimeoutError: locator.click: Timeout 5000ms exceeded.`, daani kindane overlay peru cheppe call log. Third run: `1 passed`.',
       },
       ifStuck: [
         {
