@@ -208,19 +208,3 @@
   padding: 0;
   list-style: none;
 }
-.practice-home {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: var(--md-sys-shape-corner-extra-large);
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
-  text-decoration: none;
-}
-.practice-home__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}

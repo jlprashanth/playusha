@@ -159,3 +159,29 @@ test('things not in the gym yet are refused plainly, not approximated', async ({
   await expect(highlights(page)).toHaveCount(0);
   await expectNoWrong(page);
 });
+
+test('home Practice card is styled on a cold load, before any lazy chunk is fetched', async ({ browser }) => {
+  // Fresh context, no service worker, so nothing is precached or warmed.
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const lazyJs: string[] = [];
+  const lazyCss: string[] = [];
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    if (/\/assets\/(LocateTask|PracticeScreen|LessonPlayer|DoStep)-.*\.js$/.test(u.pathname)) lazyJs.push(u.pathname);
+    if (/\/assets\/.*\.css$/.test(u.pathname) && !/\/assets\/index-/.test(u.pathname)) lazyCss.push(u.pathname);
+  });
+  await page.goto('./', { waitUntil: 'networkidle' });
+  const card = page.getByTestId('practice-card');
+  await expect(card).toBeVisible();
+  const style = await card.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { display: cs.display, deco: cs.textDecorationLine, bg: cs.backgroundColor };
+  });
+  expect(style.display).toBe('flex');
+  expect(style.deco).toBe('none');
+  expect(style.bg).not.toBe('rgba(0, 0, 0, 0)');
+  expect(lazyJs, 'a lazy chunk loaded before the assertion').toEqual([]);
+  expect(lazyCss, 'a non-main stylesheet loaded before the assertion').toEqual([]);
+  await context.close();
+});
