@@ -13,8 +13,9 @@
  * The `N ×` counts in a call log depend on machine speed, so she may see
  * different numbers. Specs that wait on an action set `actionTimeout: 5000`:
  * without it, an action that keeps retrying is stopped by the 30-second test
- * timeout, and Playwright 1.65.2 then prints only `Test timeout of 30000ms
- * exceeded.` with no call log. If Playwright's output format changes, re-run
+ * timeout, and Playwright 1.65.2 then prints `Test timeout of 30000ms
+ * exceeded.`, usually with no call log (whether it prints is a race; see
+ * tests/timeout-output.test.ts). If Playwright's output format changes, re-run
  * the spec and replace the block.
  *
  * Blocks that no lesson imports are the ones whose messages a Predict reveal
