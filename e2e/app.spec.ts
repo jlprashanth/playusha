@@ -370,6 +370,103 @@ test('Module 4 opens after Module 3, and its Do steps read real output', async (
   await expectNoWrong(page);
 });
 
+const MODULE_4 = [
+  'm04-l01-why-async-exists',
+  'm04-l02-what-await-does',
+  'm04-l03-missing-awaits',
+  'm04-l04-auto-waiting',
+  'm04-l05-snapshot-reads',
+];
+
+test('Module 5 opens after Module 4, and its Do steps read real output', async ({ page }) => {
+  await finishModule1(page, [...MODULE_2, ...MODULE_3, ...MODULE_4]);
+  const card = page.getByTestId('module-card').nth(4);
+  await expect(card).toHaveAttribute('data-state', 'open');
+  await expect(card).toContainText('Assertions');
+  await expect(page.getByTestId('module-card').nth(5)).toHaveAttribute('data-state', 'locked');
+
+  const editor = page.getByTestId('do-editor');
+  const check = page.getByRole('button', { name: 'Check' });
+  const status = page.getByRole('status');
+
+  // 5.1: the output shows the app ignoring the code while the test is green
+  await toDoStep(page, 'm05-l01-a-test-can-fail');
+  await expect(page.getByRole('figure', { name: 'terminal: checkout.spec.ts' })).toContainText('Total: $50.00');
+  const checkout = (last: string) =>
+    "await page.getByLabel('Discount code').fill('SAVE5');\nawait page.getByRole('button', { name: 'Apply' }).click();\n" + last;
+  await editor.fill(checkout("await expect(page.getByTestId('total')).toBeVisible();"));
+  await check.click();
+  await expect(status).toContainText('would still pass if the discount code did nothing');
+  await editor.fill(checkout("await expect(page.getByTestId('total')).toHaveText('Total: $45.00');"));
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 5.2: the Received line shows two classes, and one of them is the one asked for
+  await toDoStep(page, 'm05-l02-choosing-the-right-one');
+  await expect(page.getByRole('figure', { name: 'terminal: classes.spec.ts' })).toContainText('Received: "completed editing"');
+  await page.getByRole('radio', { name: /Loosen it to a pattern/ }).click();
+  await expect(status).toContainText('a pattern matches pieces of the whole attribute');
+  await page.getByRole('radio', { name: /toContainClass/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 5.3: the loop checked nothing, and the array has to follow the page's order
+  await toDoStep(page, 'm05-l03-assertions-on-lists');
+  await expect(page.getByRole('figure', { name: 'terminal: team.spec.ts' })).toContainText('checking 0 members');
+  await editor.fill("await expect(page.getByRole('listitem')).toHaveText(['Anu', 'Ravi', 'Meena']);");
+  await check.click();
+  await expect(status).toContainText('look at the order in the array');
+  await editor.fill("await expect(page.getByRole('listitem')).toHaveText(['Anu', 'Meena', 'Ravi']);");
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 5.4: nothing on the page is called spinner, so the absence check could only pass
+  await toDoStep(page, 'm05-l04-negation');
+  await expect(page.getByRole('figure', { name: 'terminal: save.spec.ts' })).toContainText('Saving...');
+  await editor.fill(
+    "await page.getByRole('button', { name: 'Save' }).click();\nawait expect(page.getByTestId('spinner')).toHaveCount(0);",
+  );
+  await check.click();
+  await expect(status).toContainText('Is anything on it called spinner');
+  await editor.fill(
+    "await page.getByRole('button', { name: 'Save' }).click();\nawait expect(page.getByRole('status')).toHaveText('Saved');",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 5.5: three messages, and only the first explains anything
+  await toDoStep(page, 'm05-l05-soft-assertions');
+  await expect(page.getByRole('figure', { name: 'terminal: login.spec.ts' })).toContainText('"soft toBeVisible"');
+  await editor.fill(
+    "await page.getByLabel('Password').fill('guess');\nawait page.getByRole('button', { name: 'Sign in' }).click();\n" +
+      "await expect(page.getByRole('heading', { name: 'Welcome, Anu' })).toBeVisible();\n" +
+      "await expect(page.getByTestId('balance')).toHaveText('$120.00');\nawait expect(page.getByTestId('plan')).toHaveText('Pro');",
+  );
+  await check.click();
+  await expect(status).toContainText('those two stay soft');
+  await editor.fill(
+    "await page.getByLabel('Password').fill('guess');\nawait page.getByRole('button', { name: 'Sign in' }).click();\n" +
+      "await expect(page.getByRole('heading', { name: 'Welcome, Anu' })).toBeVisible();\n" +
+      "await expect.soft(page.getByTestId('balance')).toHaveText('$120.00');\nawait expect.soft(page.getByTestId('plan')).toHaveText('Pro');",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+
+  // 5.6: the retried block holds the click; each look is short and the whole thing has a limit
+  await toDoStep(page, 'm05-l06-beyond-the-dom');
+  await expect(page.getByRole('figure', { name: 'terminal: refresh.spec.ts' })).toContainText('Received: "Pending"');
+  await editor.fill(
+    "await expect(async () => {\nawait page.getByRole('button', { name: 'Refresh' }).click();\nawait expect(page.getByTestId('status')).toHaveText('Done');\n}).toPass({ timeout: 10_000 });",
+  );
+  await check.click();
+  await expect(status).toContainText('waits its own 5 seconds on every try');
+  await editor.fill(
+    "await expect(async () => {\nawait page.getByRole('button', { name: 'Refresh' }).click();\nawait expect(page.getByTestId('status')).toHaveText('Done', { timeout: 500 });\n}).toPass({ timeout: 10_000 });",
+  );
+  await check.click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+});
+
 test('works offline once loaded (service worker), including the lazy lesson and gym chunks', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'service worker check runs once, in Chromium');
   // Every script the PAGE asks for while she is online. Lesson and gym chunks
