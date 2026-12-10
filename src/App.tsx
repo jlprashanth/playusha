@@ -36,7 +36,7 @@ export function App({ welcomed: seen }: { welcomed: boolean }) {
   };
   if (route.name === 'welcome' || (route.name === 'home' && !welcomed)) {
     page = <WelcomeScreen onStart={finishWelcome} />;
-    title = `${t(strings.howTitle)} · Playusha`;
+    title = `${t(strings.howTitle)} Â· Playusha`;
   } else if (route.name === 'home') {
     page = <HomeScreen />;
   } else if (route.name === 'practice') {

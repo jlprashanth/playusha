@@ -235,6 +235,10 @@ The first time you run e2e: `npx playwright install chromium webkit`.
 
 Icons are generated from `public/icon.svg` with `npm run icons`.
 
+### Welcome screen
+
+`src/screens/WelcomeScreen.tsx`: one scrolling page (greeting, the five steps with the lesson player's icons, language choice with a sample of each, what she needs, Start). It shows in place of home until `welcomed` is set, and is reopened any time from the "How this works" card on home (`#/welcome`). Deep links to a lesson or Practice are never interrupted. Its styles (`welcome.css`) and the home card's (`screens.css`) live in the main bundle. The e2e config starts every test already welcomed, from `e2e/state/welcomed.json`; `e2e/welcome.spec.ts` overrides that to test the first run.
+
 ### Design
 
 Material 3 Expressive, implemented as design tokens in `src/theme/tokens.css` (colour roles for light and dark, type scale, expressive shape and motion). Components in `src/ui/` are written against the tokens; `@material/web` is not used. The colour roles were generated once from HCT seeds (teal primary, saffron tertiary, warm neutrals) and hard-coded.
@@ -249,6 +253,7 @@ IndexedDB (`idb`), database `playusha`:
 | `answers` | `lessonId:step` | her predictions and say-it-back text, shown as "last time you wrote" |
 | `resume` | lessonId | which step she was on |
 | `settings` | `lang` | `en` / `te` |
+| `settings` | `welcomed` | `true` once she has pressed Start on the welcome screen |
 
 ---
 

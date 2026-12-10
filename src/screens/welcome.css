@@ -20,7 +20,7 @@
   /* Above display-large (57px). The name must stay on one line, so the
      minimum is small enough for a 320px screen. */
   font-family: var(--md-ref-typeface-brand);
-  font-size: clamp(2.25rem, 13vw, 9rem);
+  font-size: clamp(2.25rem, 16.5vw, 10rem);
   line-height: 1;
   font-weight: var(--pl-emphasized-weight);
   font-stretch: var(--pl-emphasized-stretch);
