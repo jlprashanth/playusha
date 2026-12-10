@@ -6,12 +6,14 @@
 
 <table>
   <tr>
-    <td width="33%" align="center"><img src="docs/img/home.png" alt="Home screen with the lesson to continue, Practice, and the list of modules" width="260"></td>
-    <td width="33%" align="center"><img src="docs/img/lesson.png" alt="A lesson's Show step comparing Selenium (Java) and Playwright side by side" width="260"></td>
-    <td width="33%" align="center"><img src="docs/img/gym.png" alt="The locator gym showing a strict mode violation with six matching elements outlined and numbered" width="260"></td>
+    <td width="25%" align="center"><img src="docs/img/welcome.png" alt="How the app works: the five steps of every lesson, each with its icon" width="190"></td>
+    <td width="25%" align="center"><img src="docs/img/home.png" alt="The home screen's list of modules, with Module 1 open and the rest locked" width="190"></td>
+    <td width="25%" align="center"><img src="docs/img/lesson.png" alt="A lesson's Show step comparing Selenium (Java) and Playwright side by side" width="190"></td>
+    <td width="25%" align="center"><img src="docs/img/gym.png" alt="The locator gym showing a strict mode violation with six matching elements outlined and numbered" width="190"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Home: pick up where you left off</sub></td>
+    <td align="center"><sub>Five steps in every lesson</sub></td>
+    <td align="center"><sub>Modules, one opens after the last</sub></td>
     <td align="center"><sub>Show: Selenium and Playwright side by side</sub></td>
     <td align="center"><sub>Locator gym: a strict-mode violation, every match numbered</sub></td>
   </tr>
