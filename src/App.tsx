@@ -1,12 +1,14 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { curriculum, findLesson } from './content';
 import { useLang } from './i18n/LanguageContext';
 import { strings } from './i18n/strings';
 import { navigate, useRoute } from './router';
 import { HomeScreen } from './screens/HomeScreen';
 import { ModuleScreen } from './screens/ModuleScreen';
+import { WelcomeScreen } from './screens/WelcomeScreen';
 import { moduleAccess } from './screens/unlock';
 import { useProgress } from './storage/ProgressContext';
+import { setSetting } from './storage/db';
 import { Loading } from './ui/Loading';
 
 // Home and the module list stay in the main bundle. Lesson steps and the
@@ -14,8 +16,9 @@ import { Loading } from './ui/Loading';
 const LessonPlayer = lazy(() => import('./lesson/LessonPlayer').then((m) => ({ default: m.LessonPlayer })));
 const PracticeScreen = lazy(() => import('./screens/PracticeScreen').then((m) => ({ default: m.PracticeScreen })));
 
-export function App() {
+export function App({ welcomed: seen }: { welcomed: boolean }) {
   const route = useRoute();
+  const [welcomed, setWelcomed] = useState(seen);
   const { t } = useLang();
   const { progress, ready } = useProgress();
 
@@ -24,7 +27,17 @@ export function App() {
   let title = 'Playusha';
   let redirectHome = false;
 
-  if (route.name === 'home') {
+  // The welcome shows once, in place of home. Deep links to a lesson or Practice are never interrupted.
+  const finishWelcome = () => {
+    setWelcomed(true);
+    void setSetting('welcomed', true);
+    navigate({ name: 'home' });
+    window.scrollTo(0, 0);
+  };
+  if (route.name === 'welcome' || (route.name === 'home' && !welcomed)) {
+    page = <WelcomeScreen onStart={finishWelcome} />;
+    title = `${t(strings.howTitle)} · Playusha`;
+  } else if (route.name === 'home') {
     page = <HomeScreen />;
   } else if (route.name === 'practice') {
     // Practice is open from day one and keeps no progress.
@@ -62,7 +75,7 @@ export function App() {
   }, [redirectHome]);
 
   // Wait for progress before deciding what's locked, to avoid a flash of locked content.
-  if (!ready && route.name !== 'home' && route.name !== 'practice') return null;
+  if (!ready && route.name !== 'home' && route.name !== 'practice' && route.name !== 'welcome') return null;
   return (
     <div className="app">
       <Suspense fallback={<Loading />}>{page}</Suspense>

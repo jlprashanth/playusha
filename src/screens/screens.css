@@ -189,3 +189,21 @@
   gap: 2px;
   flex: 1;
 }
+
+/* "How this works" card on Home: next to Practice, so also in the main bundle. */
+.how-home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  text-decoration: none;
+}
+.how-home__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}

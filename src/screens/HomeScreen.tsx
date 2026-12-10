@@ -57,6 +57,15 @@ export function HomeScreen() {
           <Icon name="chevronRight" />
         </a>
 
+        <a className="how-home" href={href({ name: 'welcome' })} data-testid="how-card">
+          <Icon name="lightbulb" />
+          <span className="how-home__text">
+            <span className="t-title">{ui('howHomeTitle')}</span>
+            <span className="t-body-medium">{ui('howHomeBody')}</span>
+          </span>
+          <Icon name="chevronRight" />
+        </a>
+
         {import.meta.env.DEV && (
           <button
             type="button"

@@ -14,6 +14,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}/playusha/`,
     trace: 'retain-on-failure',
+    // Every test starts as someone who has already pressed Start on the welcome screen.
+    // e2e/welcome.spec.ts overrides this to test the first run.
+    storageState: 'e2e/state/welcomed.json',
   },
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,

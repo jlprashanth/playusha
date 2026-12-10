@@ -162,7 +162,7 @@ test('things not in the gym yet are refused plainly, not approximated', async ({
 
 test('home Practice card is styled on a cold load, before any lazy chunk is fetched', async ({ browser }) => {
   // Fresh context, no service worker, so nothing is precached or warmed.
-  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const context = await browser.newContext({ serviceWorkers: 'block', storageState: 'e2e/state/welcomed.json' });
   const page = await context.newPage();
   const lazyJs: string[] = [];
   const lazyCss: string[] = [];

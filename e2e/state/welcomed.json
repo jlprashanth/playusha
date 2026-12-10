@@ -1,0 +1,27 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:4173",
+      "localStorage": [],
+      "indexedDB": [
+        {
+          "name": "playusha",
+          "version": 1,
+          "stores": [
+            { "name": "progress", "keyPath": "lessonId", "autoIncrement": false, "indexes": [], "records": [] },
+            { "name": "answers", "keyPath": "key", "autoIncrement": false, "indexes": [], "records": [] },
+            { "name": "resume", "keyPath": "lessonId", "autoIncrement": false, "indexes": [], "records": [] },
+            {
+              "name": "settings",
+              "keyPath": "key",
+              "autoIncrement": false,
+              "indexes": [],
+              "records": [{ "value": { "key": "welcomed", "value": true } }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

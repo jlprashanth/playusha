@@ -1,0 +1,140 @@
+/* Welcome screen. Imported from main.tsx so it is always in the main bundle. */
+
+.welcome {
+  width: 100%;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+
+/* Full-bleed greeting. Deliberately shorter than the viewport, so the top of
+   the next section shows below it and she can tell there is more. */
+.welcome__greeting {
+  min-height: calc(100svh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: calc(24px + env(safe-area-inset-top)) calc(var(--pl-gutter) + env(safe-area-inset-right)) 24px
+    calc(var(--pl-gutter) + env(safe-area-inset-left));
+}
+.welcome__hello {
+  /* Above display-large (57px). The name must stay on one line, so the
+     minimum is small enough for a 320px screen. */
+  font-family: var(--md-ref-typeface-brand);
+  font-size: clamp(2.25rem, 13vw, 9rem);
+  line-height: 1;
+  font-weight: var(--pl-emphasized-weight);
+  font-stretch: var(--pl-emphasized-stretch);
+  letter-spacing: -0.03em;
+  color: var(--md-sys-color-primary);
+}
+.welcome__hello > span {
+  display: block;
+}
+.welcome__name {
+  white-space: nowrap;
+}
+
+.welcome__cue {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--pl-touch-min);
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration: none;
+}
+.welcome__cue-arrow {
+  transform: rotate(90deg);
+  animation: welcome-nudge 1.8s var(--md-sys-motion-easing-emphasized) infinite;
+}
+@keyframes welcome-nudge {
+  0%,
+  100% {
+    translate: 0 -2px;
+  }
+  50% {
+    translate: 0 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome__cue-arrow {
+    animation: none;
+  }
+}
+
+.welcome__body {
+  width: 100%;
+  max-width: var(--pl-content-max);
+  margin: 0 auto;
+  padding: 0 calc(var(--pl-gutter) + env(safe-area-inset-right)) 0 calc(var(--pl-gutter) + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.welcome__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  scroll-margin-top: 16px;
+}
+.welcome__section > .code {
+  align-self: stretch;
+}
+
+.welcome__steps {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.welcome__step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.welcome__step > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.welcome__step-shape {
+  flex-shrink: 0;
+}
+.welcome__step--predict {
+  padding: 14px 16px;
+  margin: 0 -16px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.welcome__note {
+  padding-top: 4px;
+}
+
+.welcome__samples {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.welcome__sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+  border: 2px solid transparent;
+}
+.welcome__sample.is-picked {
+  border-color: var(--md-sys-color-primary);
+}
+
+.welcome__start {
+  display: flex;
+  justify-content: flex-start;
+}

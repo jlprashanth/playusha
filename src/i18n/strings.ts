@@ -189,6 +189,48 @@ export const strings = {
     te: 'Idi last di. Ye challenge aina vere locator tho malli try cheyyadam viluvaine.',
   },
 
+  /* Welcome screen */
+  welcomeScroll: { en: 'Scroll down', te: 'Kindaki scroll cheyyi' },
+  howTitle: { en: 'How this works', te: 'Idi ela work avthundi' },
+  howIntro: {
+    en: 'Every lesson is the same five steps, in the same order.',
+    te: 'Prathi lesson lo ide five steps, ide order lo.',
+  },
+  howShow: { en: 'A small idea, a few sentences.', te: 'Oka chinna idea, konni sentences.' },
+  howPredict: {
+    en: 'Guess what the code does before you are told. A guess that misses is useful, not a mistake. That is the whole point of this step.',
+    te: 'Answer cheppakamundhe, code emi chesthundo guess cheyyi. Guess match avvakapoyina parledhu, adi upayogame. Ee step asalu point ade.',
+  },
+  howDo: {
+    en: 'Write or fix something small. Hints are there if you get stuck, and using them is normal.',
+    te: 'Chinna danni raayi leda fix cheyyi. Stuck ayithe hints unnayi, vaadadam normale.',
+  },
+  howSayItBack: { en: 'Explain it in your own words. Nothing is graded.', te: 'Nee maatallo explain cheyyi. Edi grade avvadu.' },
+  howRealTask: { en: 'Run something in VS Code, on your own machine.', te: 'VS Code lo, nee machine meeda edaina run cheyyi.' },
+  howNotScored: {
+    en: 'Nothing is marked or counted. Coming back to a lesson is expected.',
+    te: 'Edi mark avvadu, count avvadu. Oka lesson ki malli raavadam anukunnade.',
+  },
+  welcomeLangTitle: { en: 'Language', te: 'Language' },
+  welcomeLangIntro: {
+    en: 'Pick how the lessons read. You can switch any time from the top bar.',
+    te: 'Lessons ela undalo select cheyyi. Eppudaina paina top bar nundi marchochu.',
+  },
+  needTitle: { en: "What you'll need", te: 'Neeku emi kavali' },
+  needBody: {
+    en: 'Real tasks run on your laptop and need VS Code and Node. You can start without them and set them up when a Real task asks.',
+    te: 'Real tasks laptop meeda run avthayi, VS Code, Node kavali. Ivi lekapoyina start cheyyochu, Real task adiginappudu set up chesko.',
+  },
+  needCheck: {
+    en: 'To check Node is installed, run this in a terminal:',
+    te: 'Node undo ledo chudaniki, terminal lo ide run cheyyi:',
+  },
+  howHomeTitle: { en: 'How this works', te: 'Idi ela work avthundi' },
+  howHomeBody: {
+    en: 'The five steps, the language switch and what you need. Open any time.',
+    te: 'Aa five steps, language switch, neeku kavalsinavi. Eppudaina open cheyyochu.',
+  },
+
   notFound: { en: "That page doesn't exist. Let's go home.", te: 'Aa page ledu. Home ki veldham.' },
 } satisfies Record<string, Bi>;
 
