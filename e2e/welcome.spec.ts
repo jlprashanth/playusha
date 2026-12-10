@@ -23,7 +23,7 @@ test('first load shows the welcome, Start dismisses it for good, and the home ca
   // The card reopens it, any time; Start goes back home.
   await page.getByTestId('how-card').click();
   await expect(welcome(page)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'How this works' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'How the app works' })).toBeAttached();
   await page.getByTestId('welcome-start').click();
   await expect(page.getByTestId('module-card')).toHaveCount(12);
 });
@@ -54,9 +54,9 @@ test('picking Tenglish on the welcome re-renders at once, persists, and home is 
   await page.getByTestId('welcome-start').click();
   await expect(page.getByRole('radio', { name: 'Tenglish' })).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByTestId('module-card').first()).toContainText('Module 1');
-  await expect(page.getByTestId('how-card')).toContainText('Idi ela work avthundi');
+  await expect(page.getByTestId('how-card')).toContainText('App ela work avthundi');
   await page.reload();
-  await expect(page.getByTestId('how-card')).toContainText('Idi ela work avthundi');
+  await expect(page.getByTestId('how-card')).toContainText('App ela work avthundi');
 });
 
 test('a deep link to a lesson is not interrupted; the welcome waits for the next home visit', async ({ page }) => {
@@ -72,8 +72,8 @@ test('the greeting leaves the next section peeking, and "Prathyusha" stays on on
   await expect(welcome(page)).toBeVisible();
   const viewport = page.viewportSize()!;
 
-  // The greeting does not fill the viewport: the top of "How this works" is on screen, with the scroll cue.
-  const heading = await page.getByRole('heading', { name: 'How this works' }).boundingBox();
+  // The greeting does not fill the viewport: the top of "How the app works" is on screen, with the scroll cue.
+  const heading = await page.getByRole('heading', { name: 'How the app works' }).boundingBox();
   expect(heading!.y).toBeLessThan(viewport.height - 20);
   await expect(page.getByTestId('welcome-cue')).toBeInViewport();
   await page.screenshot({ path: info.outputPath(`greeting-${info.project.name}.png`) });
@@ -91,7 +91,7 @@ test('the greeting leaves the next section peeking, and "Prathyusha" stays on on
   await page.screenshot({ path: info.outputPath('greeting-320.png') });
 });
 
-test('home "How this works" card is styled on a cold load, before any lazy chunk is fetched', async ({ browser }) => {
+test('home "How the app works" card is styled on a cold load, before any lazy chunk is fetched', async ({ browser }) => {
   const context = await browser.newContext({ serviceWorkers: 'block', storageState: 'e2e/state/welcomed.json' });
   const page = await context.newPage();
   const lazyJs: string[] = [];
@@ -115,4 +115,20 @@ test('home "How this works" card is styled on a cold load, before any lazy chunk
   expect(lazyJs, 'a lazy chunk loaded before the assertion').toEqual([]);
   expect(lazyCss, 'a non-main stylesheet loaded before the assertion').toEqual([]);
   await context.close();
+});
+
+test('home tiles sit side by side, and stack at 320px without truncating', async ({ page }) => {
+  await page.goto('./');
+  await page.getByTestId('welcome-start').click();
+  const a = (await page.getByTestId('practice-card').boundingBox())!;
+  const b = (await page.getByTestId('how-card').boundingBox())!;
+  const wide = page.viewportSize()!.width > 380;
+  if (wide) expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+  await page.setViewportSize({ width: 320, height: 568 });
+  const a2 = (await page.getByTestId('practice-card').boundingBox())!;
+  const b2 = (await page.getByTestId('how-card').boundingBox())!;
+  expect(b2.y).toBeGreaterThan(a2.y + a2.height - 1);
+  for (const id of ['practice-card', 'how-card']) {
+    expect(await page.getByTestId(id).evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
 });

@@ -104,13 +104,6 @@
 .welcome__step-shape {
   flex-shrink: 0;
 }
-.welcome__step--predict {
-  padding: 14px 16px;
-  margin: 0 -16px;
-  border-radius: var(--md-sys-shape-corner-extra-large);
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
-}
 .welcome__note {
   padding-top: 4px;
 }

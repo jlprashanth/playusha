@@ -172,11 +172,8 @@ export const strings = {
     te: 'Inka explore cheyyali ante type chesthu undu. Nee locator match chesina prathi danini page highlight chesthundi.',
   },
   practiceTitle: { en: 'Locator gym', te: 'Locator gym' },
-  practiceHomeTitle: { en: 'Practice: locator gym', te: 'Practice: locator gym' },
-  practiceHomeBody: {
-    en: 'Type a locator, see what it grabs on a real-looking page. Open any time.',
-    te: 'Oka locator type cheyyi, real laaga unna page lo adi emi pattukuntundo chudu. Eppudaina open cheyyochu.',
-  },
+  practiceHomeTitle: { en: 'Practice', te: 'Practice' },
+  practiceHomeBody: { en: 'Try locators live', te: 'Locators ni live try cheyyi' },
   practiceIntro: {
     en: 'Each challenge shows a page and asks for one thing on it. Any locator that matches the right element counts, however you write it.',
     te: 'Prathi challenge lo oka page untundi, andulo okati adugutundi. Correct element ni match chesina ye locator aina saripothundi, nuvvu ela raasina sare.',
@@ -191,15 +188,15 @@ export const strings = {
 
   /* Welcome screen */
   welcomeScroll: { en: 'Scroll down', te: 'Kindaki scroll cheyyi' },
-  howTitle: { en: 'How this works', te: 'Idi ela work avthundi' },
+  howTitle: { en: 'How the app works', te: 'App ela work avthundi' },
   howIntro: {
     en: 'Every lesson is the same five steps, in the same order.',
     te: 'Prathi lesson lo ide five steps, ide order lo.',
   },
   howShow: { en: 'A small idea, a few sentences.', te: 'Oka chinna idea, konni sentences.' },
   howPredict: {
-    en: 'Guess what the code does before you are told. A guess that misses is useful, not a mistake. That is the whole point of this step.',
-    te: 'Answer cheppakamundhe, code emi chesthundo guess cheyyi. Guess match avvakapoyina parledhu, adi upayogame. Ee step asalu point ade.',
+    en: 'Guess what the code does before you are told. A guess that misses is useful, **not a mistake**. That is the whole point of this step.',
+    te: 'Answer cheppakamundhe, code emi chesthundo guess cheyyi. Guess match avvakapoyina parledhu, adi upayogame, **mistake kaadu**. Ee step asalu point ade.',
   },
   howDo: {
     en: 'Write or fix something small. Hints are there if you get stuck, and using them is normal.',
@@ -225,7 +222,7 @@ export const strings = {
     en: 'To check Node is installed, run this in a terminal:',
     te: 'Node undo ledo chudaniki, terminal lo ide run cheyyi:',
   },
-  howHomeTitle: { en: 'How this works', te: 'Idi ela work avthundi' },
+  howHomeTitle: { en: 'How the app works', te: 'App ela work avthundi' },
   howHomeBody: {
     en: 'The five steps, the language switch and what you need. Open any time.',
     te: 'Aa five steps, language switch, neeku kavalsinavi. Eppudaina open cheyyochu.',

@@ -48,23 +48,18 @@ export function HomeScreen() {
           </a>
         )}
 
-        <a className="practice-home" href={href({ name: 'practice' })} data-testid="practice-card">
-          <Icon name="code" />
-          <span className="practice-home__text">
+        <div className="home-tiles">
+          <a className="home-tile home-tile--practice" href={href({ name: 'practice' })} data-testid="practice-card">
+            <Icon name="code" />
             <span className="t-title">{ui('practiceHomeTitle')}</span>
             <span className="t-body-medium">{ui('practiceHomeBody')}</span>
-          </span>
-          <Icon name="chevronRight" />
-        </a>
-
-        <a className="how-home" href={href({ name: 'welcome' })} data-testid="how-card">
-          <Icon name="lightbulb" />
-          <span className="how-home__text">
+          </a>
+          <a className="home-tile home-tile--how" href={href({ name: 'welcome' })} data-testid="how-card">
+            <Icon name="lightbulb" />
             <span className="t-title">{ui('howHomeTitle')}</span>
             <span className="t-body-medium">{ui('howHomeBody')}</span>
-          </span>
-          <Icon name="chevronRight" />
-        </a>
+          </a>
+        </div>
 
         {import.meta.env.DEV && (
           <button

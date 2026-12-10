@@ -1,5 +1,6 @@
 import type { Lang, StepKind } from '../content/types';
 import { STEP_META, STEP_ORDER } from '../lesson/stepMeta';
+import { RichText } from '../i18n/RichText';
 import { useLang } from '../i18n/LanguageContext';
 import type { StringKey } from '../i18n/strings';
 import { Button } from '../ui/Button';
@@ -21,7 +22,7 @@ const SAMPLE_EN = 'A locator tells Playwright which element on the page to use.'
 const SAMPLE_TE = 'Locator ante Playwright ki page lo ye element vaadalo cheppe daari.';
 
 /**
- * First-run welcome, and the page the home "How this works" card reopens.
+ * First-run welcome, and the page the home "How the app works" card reopens.
  * One scrolling page: a full-bleed greeting, then the loop, the language
  * choice and what she needs. It is information only; nothing here gates her.
  */
@@ -59,7 +60,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
                       <span className="t-muted">{i + 1}. </span>
                       {ui(meta.label)}
                     </h3>
-                    <p className="t-body">{ui(STEP_LINE[kind])}</p>
+                    <RichText className="t-body" text={ui(STEP_LINE[kind])} />
                   </div>
                 </li>
               );

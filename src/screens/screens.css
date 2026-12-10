@@ -172,38 +172,34 @@
   }
 }
 
-/* Practice card on Home: lives in the main bundle (gym.css is lazy). */
-.practice-home {
+/* Practice and "How the app works" tiles on Home. Main bundle (gym.css is lazy). */
+.home-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.home-tile {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
   border-radius: var(--md-sys-shape-corner-extra-large);
+  text-decoration: none;
+}
+.home-tile > svg {
+  margin-bottom: 6px;
+}
+.home-tile--practice {
   background: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
-  text-decoration: none;
 }
-.practice-home__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}
-
-/* "How this works" card on Home: next to Practice, so also in the main bundle. */
-.how-home {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: var(--md-sys-shape-corner-extra-large);
+.home-tile--how {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
-  text-decoration: none;
 }
-.how-home__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
+@media (max-width: 380px) {
+  .home-tiles {
+    grid-template-columns: 1fr;
+  }
 }
