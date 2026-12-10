@@ -36,7 +36,7 @@
 3. Locators: the big habit change from Selenium (6)
 4. Async and auto-waiting (5)
 5. Assertions (6)
-6. Actions and forms 6)
+6. Actions and forms (8)
 7. Debugging and the tools (6)
 8. Real-world situations (5)
 9. Test structure and fixtures (7)
