@@ -16,8 +16,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Two different clocks are running. Each `expect` has its own: it keeps checking for up to 5 seconds, then stops with `Timeout: 5000ms` in the error. An action like `click()` has no clock of its own, so it waits until the whole test\'s budget runs out, and the error opens with **Test timeout of 30000ms exceeded**. So the number near the top tells you which clock ran out, and what kind of step was waiting.',
-        te: 'Rendu different clocks run avthuntayi. Prathi `expect` ki sontha clock undi: 5 seconds varaku check chesthune untundi, tarvatha error lo `Timeout: 5000ms` tho aagipothundi. `click()` laanti action ki sontha clock ledu, so motham test budget aipoye varaku wait chesthundi — error **Test timeout of 30000ms exceeded** tho start avthundi. So paina unna number chusthe e clock aipoyindo, e type step wait chesthondo telusthundi.',
+        en: 'Two different clocks are running. Each `expect` has its own: it keeps checking for up to 5 seconds, then stops with `Timeout: 5000ms` in the error. An action like `click()` has no clock of its own, so it waits until the whole test\'s budget runs out, and the error opens with **Test timeout of 30000ms exceeded**. So the number near the top tells you which clock ran out, and what kind of step was waiting. An `expect` that runs out always prints its call log, but a click stopped by the test clock may print none.',
+        te: 'Rendu different clocks run avthuntayi. Prathi `expect` ki sontha clock undi: 5 seconds varaku check chesthune untundi, tarvatha error lo `Timeout: 5000ms` tho aagipothundi. `click()` laanti action ki sontha clock ledu, so motham test budget aipoye varaku wait chesthundi — error **Test timeout of 30000ms exceeded** tho start avthundi. So paina unna number chusthe e clock aipoyindo, e type step wait chesthondo telusthundi. Time aipoyina `expect` eppudu call log print chesthundi, kaani test clock aapina click call log print cheyyakapovachu.',
       },
       code: {
         lang: 'text',

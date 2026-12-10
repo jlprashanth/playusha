@@ -7,8 +7,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'When a locator matches nothing, Playwright does not stop at once: it keeps waiting for a matching element to appear. In the call log you see `waiting for getByRole(…)` and then nothing more, which means it never found a match. A `click()` has no time limit of its own, so it waits until the whole test runs out of time, 30 seconds by default. When you see this, compare the locator in the call log with the real page, letter by letter.',
-        te: 'Locator edi match cheyyakapothe, Playwright ventane aagadu — match ayye element vasthundemo ani wait chesthune untundi. Call log lo `waiting for getByRole(…)` vasthundi, tarvatha inkemi raadu — ante adi okka match kuda kanipettaledu. `click()` ki sontha time limit ledu, so motham test time aipoye varaku, default ga 30 seconds, wait chesthundi. Idi kanipisthe, call log lo unna locator ni real page tho letter by letter compare cheyyi.',
+        en: 'When a locator matches nothing, Playwright does not stop at once: it keeps waiting for a matching element to appear. In the call log you see `waiting for getByRole(…)` and then nothing more, which means it never found a match. A `click()` has no time limit of its own, so it waits until the whole test runs out of time, 30 seconds by default. That call log is usually printed here, but when the test clock stops a click, Playwright can leave it out. When it is there, compare the locator in it with the real page, letter by letter.',
+        te: 'Locator edi match cheyyakapothe, Playwright ventane aagadu — match ayye element vasthundemo ani wait chesthune untundi. Call log lo `waiting for getByRole(…)` vasthundi, tarvatha inkemi raadu — ante adi okka match kuda kanipettaledu. `click()` ki sontha time limit ledu, so motham test time aipoye varaku, default ga 30 seconds, wait chesthundi. Ee call log ikkada saadharanam ga print avthundi, kaani test clock oka click ni aapinappudu Playwright daanini vadileyochu. Adi unte, daanilo unna locator ni real page tho letter by letter compare cheyyi.',
       },
       code: {
         lang: 'text',
@@ -204,10 +204,20 @@ test('get started link', async ({ page }) => {
         },
       ],
       expect: {
-        en: 'After about 30 seconds: `1 failed` and `1 passed` (the **has title** test is fine). The error starts with `Test timeout of 30000ms exceeded.`, the call log has only `waiting for getByRole(\'link\', { name: \'Get startd\' })`, and the caret is under `click`. After the fix: `2 passed`.',
-        te: 'Daadhapu 30 seconds tarvatha: `1 failed`, `1 passed` (**has title** test baagane undi). Error `Test timeout of 30000ms exceeded.` tho start avthundi, call log lo `waiting for getByRole(\'link\', { name: \'Get startd\' })` okkate untundi, caret `click` kinda untundi. Fix tarvatha: `2 passed`.',
+        en: 'After about 30 seconds: `1 failed` and `1 passed` (the **has title** test is fine). The error starts with `Test timeout of 30000ms exceeded.`, the call log, when it is printed, has only `waiting for getByRole(\'link\', { name: \'Get startd\' })`, and the caret is under `click`. After the fix: `2 passed`.',
+        te: 'Daadhapu 30 seconds tarvatha: `1 failed`, `1 passed` (**has title** test baagane undi). Error `Test timeout of 30000ms exceeded.` tho start avthundi, call log print ayithe daanilo `waiting for getByRole(\'link\', { name: \'Get startd\' })` okkate untundi, caret `click` kinda untundi. Fix tarvatha: `2 passed`.',
       },
       ifStuck: [
+        {
+          symptom: {
+            en: 'I see `Test timeout of 30000ms exceeded.` and no call log',
+            te: '`Test timeout of 30000ms exceeded.` kanipisthundi, call log ledu',
+          },
+          fix: {
+            en: 'That is how Playwright behaves, not something you did: when the whole test runs out of time while a click is still retrying, whether the call log is printed is a race. The caret under `click` and the locator on that line still tell you what it was waiting for.',
+            te: 'Adi Playwright behaviour, nuvvu chesindi emi kaadu: click inka retry chesthundaga motham test time aipothe, call log print avthundo ledo oka race. `click` kinda unna caret, aa line lo locator ye daani kosam wait chesindo cheptayi.',
+          },
+        },
         {
           symptom: {
             en: 'It stopped straight away, not after 30 seconds',

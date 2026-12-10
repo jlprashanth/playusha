@@ -38,3 +38,17 @@ test('Module 7 lesson 6 says many hangs print nothing but the first line, and th
   assert.match(t, /call log far down or none at all/);
   assert.match(out7.promoHang, /Call log:/);
 });
+
+test('Module 2 lessons 2, 4 and 5 treat the call log under the test timeout as a race, not as always there', async () => {
+  const mod2 = (await import('../src/content/modules/02-reading-errors')).default;
+  const get = async (id: string) => text((await loadLesson(mod2.lessons.find((x) => x.id === id)!)).loop);
+  const l2 = await get('m02-l02-not-found');
+  assert.match(l2, /usually printed here/);
+  assert.match(l2, /Playwright can leave it out/);
+  assert.match(l2, /whether the call log is printed is a race/);
+  assert.doesNotMatch(l2, /the call log has only/); // the unhedged wording
+  const l4 = await get('m02-l04-timeouts');
+  assert.match(l4, /a click stopped by the test clock may print none/);
+  const l5 = await get('m02-l05-covered');
+  assert.match(l5, /whether the call log is printed is a race/);
+});

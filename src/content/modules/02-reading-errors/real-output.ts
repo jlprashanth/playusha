@@ -10,6 +10,9 @@
  *  - the reporter's 4-space block indent is removed (the caret still lines up)
  *  - the path in the last `at …` line is shown as C:\Users\you\playwright-practice
  *
+ * getStartdNotFound and buttonNotLink are 30-second test timeouts that did print a call log. A missing
+ * locator usually does (5 of 5 runs on 1.65.2), but whether it prints is a race: see tests/timeout-output.test.ts.
+ *
  * The `N ×` counts in call logs depend on machine speed, so she may see 12
  * or 15. If Playwright's output format changes, re-run the break and replace
  * the block.

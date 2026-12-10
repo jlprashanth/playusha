@@ -220,8 +220,8 @@ export default defineLesson({
             te: '`{ timeout: 10000 }` lekunda run chesthe `Test timeout of 30000ms exceeded.` okkate vasthondi, call log raavatledu',
           },
           fix: {
-            en: 'That is how Playwright behaves, not something you did: when the whole test runs out of time while a click is still retrying, Playwright 1.65 can leave the call log out. A click with its own timeout reports its own error, call log included. Put `{ timeout: 10000 }` back.',
-            te: 'Adi Playwright behaviour, nuvvu chesindi emi kaadu: click inka retry chesthundaga motham test time aipothe, Playwright 1.65 call log ni vadileyochu. Sontha timeout unna click tana error ni tane report chesthundi, call log tho saha. `{ timeout: 10000 }` malli pettu.',
+            en: 'That is how Playwright behaves, not something you did: when the whole test runs out of time while a click is still retrying, whether the call log is printed is a race, and Playwright 1.65 can leave it out. A click with its own timeout reports its own error, call log included. Put `{ timeout: 10000 }` back.',
+            te: 'Adi Playwright behaviour, nuvvu chesindi emi kaadu: click inka retry chesthundaga motham test time aipothe, call log print avthundo ledo oka race, Playwright 1.65 daanini vadileyochu. Sontha timeout unna click tana error ni tane report chesthundi, call log tho saha. `{ timeout: 10000 }` malli pettu.',
           },
         },
         {
