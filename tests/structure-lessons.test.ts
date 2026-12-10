@@ -261,3 +261,14 @@ test('lesson 4 keeps teardown and the account fixture, and says what the generic
   assert.match(show.selenium.playwright.code, /tells TypeScript/);
   assert.match(show.body.en, /teardown/);
 });
+
+test('lesson 5 opens with the situation, names the shape change, and explains the two generic slots', () => {
+  const show = lessons[4].loop[0] as { body: { en: string; te: string }; code: { code: string }; selenium: { playwright: { code: string } } };
+  assert.match(show.body.en, /^Say logging in takes/);
+  assert.match(show.body.en, /changes shape/);
+  assert.match(show.code.code, /account: async \(\{ request \}, use\)/, 'the lesson 4 shape sits beside the array shape');
+  assert.match(show.code.code, /apiToken: \[/);
+  const fixture = show.selenium.playwright.code;
+  assert.match(fixture, /base\.extend<\{\}, \{ apiToken: string \}>/);
+  assert.match(fixture, /first slot lists test-scoped[\s\S]*second lists worker-scoped[\s\S]*\{\} means none/);
+});

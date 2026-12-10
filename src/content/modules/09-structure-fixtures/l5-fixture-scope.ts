@@ -8,20 +8,23 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'A fixture is set up for each test by default. `scope: \'worker\'` sets it up once per worker, and shares it with every test that worker runs. That saves time on something slow, like a login. The cost is shared state: each test sees what the last one left. A worker fixture cannot ask for `page` or `context`, because those are per test. A worker is also replaced after a test stops, and its worker fixtures are built again.',
-        te: 'Fixture default ga prathi test ki set up avthundi. `scope: \'worker\'` daanini prathi worker ki okkasari set up chesi, aa worker run chese prathi test tho share chesthundi. Login laanti slow vishayam lo idi time bachayisthundi. Kharchu shared state: prathi test, mundu test vadilindi chusthundi. Worker fixture `page`, `context` adagaledu, endukante avi prathi test ki. Test aagipoyaka worker kuda replace avthundi, daani worker fixtures malli build avthayi.',
+        en: 'Say logging in takes four seconds. Every test builds its own fixture by default, so ten tests that log in wait forty seconds. `scope: \'worker\'` builds the fixture once per worker instead, and every test that worker runs shares it. That buys speed and costs isolation: each test now sees what the last one left. To attach `scope`, the fixture changes shape, from a bare function to an array holding the function and an options object. A worker fixture cannot ask for `page` or `context`, because those are built per test. A worker is also replaced after a test stops, and its worker fixtures are built again.',
+        te: 'Login ki naalugu seconds padthundi anukundam. Fixture default ga prathi test ki daani sontham ga build avthundi, so login chese padi tests ki nalabhai seconds aagali. `scope: \'worker\'` daanini prathi worker ki okkasari build chesi, aa worker run chese prathi test tho share chesthundi. Idi speed istundi, isolation teesesthundi: prathi test, mundu test vadilindi chusthundi. `scope` pettadaniki fixture shape maruthundi: bare function nunchi, function, options object rendu unna array ki. Worker fixture `page`, `context` adagaledu, endukante avi prathi test ki build avthayi. Test aagipoyaka worker kuda replace avthundi, daani worker fixtures malli build avthayi.',
       },
       code: {
         lang: 'ts',
-        code: `export const test = base.extend<{}, { apiToken: string }>({
-  apiToken: [
-    async ({}, use) => {
-      const token = await logIn();   // slow: runs once per worker
-      await use(token);
-    },
-    { scope: 'worker' },
-  ],
-});`,
+        code: `// Lesson 4, a test fixture: name, then a function
+account: async ({ request }, use) => {
+  /* … */
+},
+
+// This lesson, a worker fixture: name, then an array of [function, options]
+apiToken: [
+  async ({}, use) => {   // the same kind of function as above
+    /* … */
+  },
+  { scope: 'worker' },   // the options go here, and they are why it is an array
+],`,
       },
       selenium: {
         java: {
@@ -34,10 +37,18 @@ export default defineLesson({
         },
         playwright: {
           lang: 'ts',
-          code: `apiToken: [
-  async ({}, use) => { await use(await logIn()); },
-  { scope: 'worker' },
-],`,
+          code: `// <{}, { apiToken: string }>: the first slot lists test-scoped fixtures,
+// the second lists worker-scoped ones. {} means none of the first kind.
+// Copy it as it is.
+export const test = base.extend<{}, { apiToken: string }>({
+  apiToken: [
+    async ({}, use) => {   // {}: no other fixtures needed, as in lesson 3
+      const token = await logIn();   // slow: runs once per worker
+      await use(token);
+    },
+    { scope: 'worker' },
+  ],
+});`,
         },
         note: {
           en: 'A `static` driver in `@BeforeClass` is shared by every test in the class, with its cookies and open pages. A worker fixture shares in the same way, for each worker, and carries the same risk.',
@@ -171,6 +182,10 @@ export default defineLesson({
           te: 'Kharchu shared mutable state: oka test next test dorike daanini maarchagaladu',
         },
         {
+          en: 'Options attach to a fixture by turning it into an array: `[function, { scope: \'worker\' }]`',
+          te: 'Fixture ki options attach cheyyalante daanini array ga marchali: `[function, { scope: \'worker\' }]`',
+        },
+        {
           en: 'A pass after a stopped test can come from a replaced worker, not from safe sharing',
           te: 'Aagipoyina test tarvatha pass, replace ayina worker valla raavachu, safe sharing valla kaadu',
         },
@@ -202,8 +217,8 @@ export default defineLesson({
         },
         {
           text: {
-            en: 'Replace the whole `base.extend` block with this one. The fixture is the same, with the type and the `{ scope: \'worker\' }` removed. Run again.',
-            te: 'Motham `base.extend` block ni idi tho replace chey. Fixture ade, type, `{ scope: \'worker\' }` teesesam. Malli run cheyyi.',
+            en: 'Replace the whole `base.extend` block with this one. The fixture is the same, back in the plain function shape: no array, no `{ scope: \'worker\' }`, and the second type slot gone. Run again.',
+            te: 'Motham `base.extend` block ni idi tho replace chey. Fixture ade, malli plain function shape lo: array ledu, `{ scope: \'worker\' }` ledu, rendo type slot ledu. Malli run cheyyi.',
           },
           code: {
             lang: 'ts',

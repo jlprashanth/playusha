@@ -8,12 +8,16 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Every test receives one argument: an object of fixtures. `async ({ page })` is destructuring, so you are picking `page` out of that object. Playwright builds only the fixtures a test names, and builds them as the test starts. `page` and `context` are new for every test, and `browser` is one per worker. `request` is an API client, and `browserName` is a string. So a test that asks only for `request` never opens a page.',
-        te: 'Prathi test ki oka argument vasthundi: fixtures object. `async ({ page })` destructuring, ante aa object lo nunchi `page` ni teesukuntunnav. Test peru pettina fixtures ni matrame Playwright build chesthundi, test start ayye time lo. `page`, `context` prathi test ki kotha, `browser` prathi worker ki okati. `request` API client, `browserName` oka string. So `request` matrame adigina test eppudu page ni teruvadu.',
+        en: 'Every test you have written so far starts with `async ({ page }) =>`. Playwright hands each test one object, full of ready-made things called fixtures, and the braces pick out the ones you want. Picking names out of an object like this is called destructuring. Playwright builds only the fixtures a test names, and builds them as the test starts. So a test that names only `request` never opens a page. `page` and `context` are new for every test, and `browser` is one per worker. `request` is an API client, and `browserName` is a string.',
+        te: 'Nuvvu ippati varaku rasina prathi test `async ({ page }) =>` tho start avthundi. Playwright prathi test ki oka object istundi, andulo fixtures ane ready-made vishayalu untayi, braces nuvvu kavalsinavi teesukuntayi. Object lo nunchi peru lu ila teesukodaanni destructuring antaru. Test peru pettina fixtures ni matrame Playwright build chesthundi, test start ayye time lo. So `request` matrame peru pettina test eppudu page ni teruvadu. `page`, `context` prathi test ki kotha, `browser` prathi worker ki okati. `request` API client, `browserName` oka string.',
       },
       code: {
         lang: 'ts',
-        code: `test('API only', async ({ request }) => {
+        code: `// Playwright hands every test an object like this:
+//   { page, context, browser, request, browserName, … }
+// The braces in the test's first line pick out only the names you write.
+
+test('API only', async ({ request }) => {
   // no page, no context
 });
 
