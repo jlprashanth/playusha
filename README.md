@@ -1,5 +1,51 @@
 # Playusha
 
+**Learn Playwright by doing, not reading. A phone-first course for QA engineers coming from Selenium with Java.**
+
+**Try it: https://jlprashanth.github.io/playusha/** (installs on iPhone via Share → Add to Home Screen)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/home.png" alt="Home screen with the lesson to continue, Practice, and the list of modules" width="260"></td>
+    <td width="33%" align="center"><img src="docs/img/lesson.png" alt="A lesson's Show step comparing Selenium (Java) and Playwright side by side" width="260"></td>
+    <td width="33%" align="center"><img src="docs/img/gym.png" alt="The locator gym showing a strict mode violation with six matching elements outlined and numbered" width="260"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Home: pick up where you left off</sub></td>
+    <td align="center"><sub>Show: Selenium and Playwright side by side</sub></td>
+    <td align="center"><sub>Locator gym: a strict-mode violation, every match numbered</sub></td>
+  </tr>
+</table>
+
+## What makes it different
+
+- **You produce something at every step.** Each lesson is five steps (Show, Predict, Do, Say it back, Real task), and three of them ask you to write, not read.
+- **Predict comes before any explanation.** You guess what some code does first, and the answer stays hidden until you submit your guess.
+- **The locator gym runs your locator against a real DOM.** Type `page.getByRole(...)`, and it shows what matched, outlined and numbered on a mock page. If a click would hit several elements, you get Playwright's strict-mode error with every match marked. Its results are checked against real Playwright on about 1,200 locators.
+- **English and Tenglish.** Every lesson is written in both, and you can switch any time. Tenglish is Telugu in Roman script, with technical terms kept in English.
+- **Works offline on a phone.** It is a PWA with no backend, no accounts and no analytics. Progress stays in the browser.
+
+## The curriculum
+
+73 lessons in 12 modules. Each one opens once you have been through the one before.
+
+1. Setup and your first green test (5 lessons)
+2. Reading errors: break things on purpose (5)
+3. Locators: the big habit change from Selenium (6)
+4. Async and auto-waiting (5)
+5. Assertions (6)
+6. Actions and forms (10)
+7. Debugging and the tools (6)
+8. Real-world situations (5)
+9. Test structure and fixtures (7)
+10. Page Object Model (5)
+11. Running tests in CI (7)
+12. Interview preparation (6)
+
+---
+
+## Working on the content
+
 A small Progressive Web App that teaches Playwright to a QA engineer who knows Selenium with Java. Every micro-lesson makes her **produce** something rather than just read. Lessons are in English and Tenglish.
 
 Live at **https://jlprashanth.github.io/playusha/**. It installs on iPhone through Share → Add to Home Screen and works offline. There is no backend, no accounts and no analytics. Progress lives in the browser's IndexedDB.
@@ -264,3 +310,9 @@ IndexedDB (`idb`), database `playusha`:
 One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 The app uses hash routes (`#/l/<lessonId>`), so deep links work on GitHub Pages without a 404 fallback. Vite's `base` is `/playusha/`. If the repository is renamed, change `BASE` in `vite.config.ts`.
+
+---
+
+## Credits / why this exists
+
+Built for a friend who is moving from Selenium to Playwright. I'm learning Playwright alongside her, and writing the lessons is how I do it.
