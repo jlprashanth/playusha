@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
 
 /** The tone rule: this word must never appear anywhere in the UI. */
 async function expectNoWrong(page: Page) {
@@ -811,4 +812,54 @@ test('works offline once loaded (service worker), including the lazy lesson and 
   await page.getByTestId('gym-input').press('Enter');
   await expect(page.getByTestId('gym-verdict')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+/* ---------- Module 12: a Do step whose answer is prose, not code ---------- */
+
+/** Every lesson id of Modules 1 to 11, read from the modules' index files, so Module 12 is open. */
+function lessonIdsBefore12(): string[] {
+  const dir = 'src/content/modules';
+  return readdirSync(dir)
+    .filter((d) => /^(0\d|1[01])-/.test(d))
+    .flatMap((d) => [...readFileSync(`${dir}/${d}/index.ts`, 'utf8').matchAll(/id: '(m\d\d-l\d\d-[^']+)'/g)].map((m) => m[1]));
+}
+
+test('Module 12: weak answers are edited in a plain text box, with a pointer for each missing part', async ({ page }) => {
+  await finishModule1(page, lessonIdsBefore12());
+  await expect(page.getByTestId('module-card').nth(11)).toHaveAttribute('data-state', 'open');
+  const editor = page.getByTestId('do-editor');
+  const status = page.getByRole('status');
+
+  // 12.1 (fix): the starting text is the weak answer, in a text box and not a code editor
+  await toDoStep(page, 'm12-l01-your-project');
+  await expect(page.getByText('Notes about a suite I worked on')).toBeVisible();
+  await expect(editor).toHaveValue(/I work on test automation for a shop website/);
+  await expect(page.locator('.field--code')).toHaveCount(0);
+  await editor.fill('I work on a shop. We have a lot of tests, and I made them faster.');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(status).toContainText('there is no number in it yet');
+  await editor.fill(
+    'I worked on an online shop with 140 tests. A full run took 38 minutes, and 9 tests were flaky. I made each test reuse one login, because it ran 140 times. The run now takes 11 minutes.',
+  );
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(next(page)).toBeEnabled();
+  await expectNoWrong(page);
+
+  // 12.3 (choose): the option that looks before it spends
+  await toDoStep(page, 'm12-l03-scenario-questions');
+  await page.getByRole('radio', { name: /add more machines/ }).click();
+  await expect(status).toContainText('a fix with no evidence');
+  await page.getByRole('radio', { name: /where the 90 minutes go/ }).click();
+  await expect(next(page)).toBeEnabled();
+
+  // 12.5 (fix): six habits, each with its own pointer
+  await toDoStep(page, 'm12-l05-red-flags');
+  await expect(editor).toHaveValue(/waitForTimeout\(5000\)/);
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(status).toContainText('as the interviewer would hear it');
+  await editor.fill((await editor.inputValue()).replace('Honestly,', 'Frankly,'));
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(status).toContainText('fixed pause is still there');
+  await expect(page.locator('.field--code')).toHaveCount(0);
+  await expectNoWrong(page);
 });

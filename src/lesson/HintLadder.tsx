@@ -18,7 +18,7 @@ export function HintLadder({
   minLevel = 0,
 }: {
   hints: Hints;
-  answerLang?: 'ts' | 'bash';
+  answerLang?: 'ts' | 'bash' | 'text';
   typeIt: boolean;
   /** Open the ladder at least this far (the locator gym opens the nudge when nothing matched). */
   minLevel?: number;
@@ -50,7 +50,7 @@ export function HintLadder({
       {level >= 3 && (
         <div className="hint hint--answer enter" data-testid="hint-answer">
           <p className="hint__title t-label">{ui('theAnswer')}</p>
-          {answer.code && <CodeBlock code={answer.code} lang={answerLang ?? 'ts'} />}
+          {answer.code && <CodeBlock code={answer.code} lang={answerLang ?? 'ts'} wrap={answerLang === 'text'} />}
           {answer.text && <RichText text={t(answer.text)} className="t-body" />}
           <RichText text={t(answer.why)} className="t-body" />
           {typeIt && <p className="t-body-medium hint__note">{ui('typeItYourself')}</p>}

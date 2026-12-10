@@ -124,6 +124,10 @@ export default defineLesson({
 });
 ```
 
+### Prose answers (Module 12)
+
+A write or fix task can ask for sentences, not code, such as a weak interview answer she improves. For `write`, set `answerLang: 'text'`. For `fix`, give `buggy` the lang `'text'`. The app then shows a plain text box with its own wording, and the hint answer is shown as wrapped text. Add `wrap: true` to any `CodeSnippet` of prose so long lines wrap. The `check` regexes work as for code, usually with lookaheads, e.g. `/^(?=[\s\S]*\b38\b)(?=[\s\S]*\bI\b)/`. Note that normalisation does not change case, so use the `i` flag when case should not matter.
+
 ### How `check` works
 
 What she types is **normalised** before matching (`src/lesson/validate.ts`), so phone keyboards don't work against her:

@@ -68,6 +68,8 @@ export interface CodeSnippet {
   /** Code is never translated. Keep comments in English. */
   code: string;
   filename?: string;
+  /** Wrap long lines instead of scrolling sideways. For spoken answers written as prose (Module 12). */
+  wrap?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -152,7 +154,8 @@ export interface DoWrite extends DoBase {
   /** Read-only material to decide from: code, terminal output, a config. */
   context?: CodeSnippet;
   /** Language of her answer, for the editor font and placeholder. */
-  answerLang: 'ts' | 'bash';
+  /** 'text' is prose, such as a spoken interview answer: a plain text box, not code. */
+  answerLang: 'ts' | 'bash' | 'text';
   placeholder?: string;
   check: CodeCheck;
 }

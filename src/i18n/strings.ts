@@ -88,6 +88,8 @@ export const strings = {
   yourAnswer: { en: 'Your answer', te: 'Nee answer' },
   editTheCode: { en: 'Edit the code', te: 'Code ni edit cheyyi' },
   resetCode: { en: 'Start this code over', te: 'Code ni modhati nundi' },
+  editTheAnswer: { en: 'Edit the answer', te: 'Answer ni edit cheyyi' },
+  resetAnswer: { en: 'Start this answer over', te: 'Answer ni modhati nundi' },
   pickOne: { en: 'Pick one', te: 'Okati select cheyyi' },
   needHint: { en: 'Need a hint?', te: 'Hint kaavala?' },
   biggerHint: { en: 'A bigger hint', te: 'Inka konchem pedda hint' },
@@ -102,6 +104,10 @@ export const strings = {
   fixUnchanged: {
     en: "Nothing has changed yet. Read the code line by line and find the one that looks different from the others.",
     te: "Inka emi maarchaledu. Code ni line by line chadivi, migatha vaatiki different ga unna line ni kanipettu.",
+  },
+  fixUnchangedProse: {
+    en: 'Nothing has changed yet. Read the answer once, as the interviewer would hear it, and change what stands out.',
+    te: 'Inka emi maarchaledu. Answer ni okasari, interviewer vinnatlu chadivi, kanipinche daanini maarchu.',
   },
   almostGeneric: { en: 'Almost — look at this part again.', te: 'Daggaraki vachav — ee part inkosari chudu.' },
 

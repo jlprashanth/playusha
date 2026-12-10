@@ -56,6 +56,9 @@ function Feedback({ kind, text }: { kind: 'almost' | 'success'; text: Bi }) {
 
 function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean; onDone: () => void }) {
   const { ui } = useLang();
+  // A fix task whose starting text is prose (a weak interview answer) is edited as prose, not code.
+  const answerLang = step.task === 'write' ? step.answerLang : step.buggy.lang === 'text' ? 'text' : 'ts';
+  const isProse = answerLang === 'text';
   const initial = step.task === 'fix' ? step.buggy.code : '';
   const [code, setCode] = useState(initial);
   const [passed, setPassed] = useState(done);
@@ -65,7 +68,7 @@ function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean
   const onCheck = () => {
     setAttempt((a) => a + 1);
     if (step.task === 'fix' && code.trim() === initial.trim()) {
-      setAlmost(strings.fixUnchanged);
+      setAlmost(isProse ? strings.fixUnchangedProse : strings.fixUnchanged);
       return;
     }
     const r = checkCode(code, step.check);
@@ -79,20 +82,18 @@ function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean
     }
   };
 
-  const answerLang = step.task === 'write' ? step.answerLang : 'ts';
-
   return (
     <>
       {(step.task === 'write' || step.task === 'fix') && step.context && <CodeBlock {...step.context} />}
       <TextArea
-        code
-        label={step.task === 'fix' ? ui('editTheCode') : ui('yourAnswer')}
+        code={!isProse}
+        label={step.task === 'fix' ? ui(isProse ? 'editTheAnswer' : 'editTheCode') : ui('yourAnswer')}
         value={code}
         onChange={(v) => {
           setCode(v);
           setAlmost(null);
         }}
-        rows={step.task === 'fix' ? Math.min(14, step.buggy.code.split('\n').length + 1) : 2}
+        rows={step.task === 'fix' ? (isProse ? 9 : Math.min(14, step.buggy.code.split('\n').length + 1)) : isProse ? 5 : 2}
         placeholder={step.task === 'write' ? step.placeholder : undefined}
         readOnly={passed}
         data-testid="do-editor"
@@ -101,7 +102,7 @@ function CodeTask({ step, done, onDone }: { step: DoWrite | DoFix; done: boolean
         <div className="row row--between">
           {step.task === 'fix' && code !== initial ? (
             <Button variant="text" icon="replay" onClick={() => setCode(initial)}>
-              {ui('resetCode')}
+              {ui(isProse ? 'resetAnswer' : 'resetCode')}
             </Button>
           ) : (
             <span />
