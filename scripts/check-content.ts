@@ -27,7 +27,7 @@
  *    inline style), anchors unique, images exist under public/
  */
 import { JSDOM } from 'jsdom';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildCurriculum, loadLesson } from '../src/content/curriculum';
@@ -312,6 +312,23 @@ function checkPractice() {
   for (const id of Object.keys(alsoWorks)) if (!ids.has(id)) err('gym/practice alsoWorks', `no challenge "${id}"`);
 }
 
+/* ---------- README curriculum counts must match the real lessons ---------- */
+
+function checkReadmeCounts(modules: Module[]) {
+  const readme = readFileSync('README.md', 'utf8');
+  const total = modules.reduce((n, m) => n + m.lessons.length, 0);
+  const head = readme.match(/(\d+) lessons in (\d+) modules/);
+  if (!head) err('README.md', 'curriculum summary "N lessons in M modules" not found');
+  else if (+head[1] !== total || +head[2] !== modules.length)
+    err('README.md', `says ${head[1]} lessons in ${head[2]} modules; content has ${total} in ${modules.length}`);
+  const rows = [...readme.matchAll(/^(\d+)\. .*\((\d+)(?: lessons)?\)\s*$/gm)];
+  if (rows.length !== modules.length) err('README.md', `curriculum list has ${rows.length} modules; content has ${modules.length}`);
+  for (const r of rows) {
+    const m = modules[+r[1] - 1];
+    if (m && m.lessons.length !== +r[2]) err('README.md', `Module ${r[1]} listed with ${r[2]} lessons; content has ${m.lessons.length}`);
+  }
+}
+
 /* ---------- Load modules from disk (no Vite here) ---------- */
 
 async function main() {
@@ -346,6 +363,8 @@ async function main() {
   walk(gymMessages, 'gym-feedback');
   checkMockPages();
   checkPractice();
+
+  checkReadmeCounts(modules);
 
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
   console.log(

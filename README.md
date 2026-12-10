@@ -29,14 +29,14 @@
 
 ## The curriculum
 
-73 lessons in 12 modules. Each one opens once you have been through the one before.
+71 lessons in 12 modules. Each one opens once you have been through the one before.
 
 1. Setup and your first green test (5 lessons)
 2. Reading errors: break things on purpose (5)
 3. Locators: the big habit change from Selenium (6)
 4. Async and auto-waiting (5)
 5. Assertions (6)
-6. Actions and forms (10)
+6. Actions and forms 6)
 7. Debugging and the tools (6)
 8. Real-world situations (5)
 9. Test structure and fixtures (7)
