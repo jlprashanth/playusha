@@ -8,8 +8,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'A page object has three parts. Its locators are `readonly` fields, built in the constructor from the `page` it is given. Its methods are the things a user does, and each one `await`s every step. A method that moves the user to another page returns that page\'s object. The test then reads like the user\'s steps, and holds no locators at all.',
-        te: 'Page object ki moodu bhagalu untayi. Daani locators `readonly` fields, constructor lo daaniki ichina `page` nunchi build avthayi. Daani methods user chese pandulu, prathi method prathi step ni `await` chesthundi. User ni inko page ki teesukellae method, aa page object ni return chesthundi. Appudu test user steps laage chaduvukuntundi, asalu locators undavu.',
+        en: 'A page object has three parts. Its locators are `readonly` fields, built in the constructor from the `page` it is given. A page object that needs its `page` again in a method keeps it with `private readonly page: Page` in the constructor\'s parentheses, a shorthand that declares the field and stores the argument. Its methods are the things a user does, and each one `await`s every step. A method that moves the user to another page returns that page\'s object, and `Promise<OrdersPage>` after the parentheses says so. The test then reads like the user\'s steps, and holds no locators at all.',
+        te: 'Page object ki moodu bhagalu untayi. Daani locators `readonly` fields, constructor lo daaniki ichina `page` nunchi build avthayi. Oka page object ki tana `page` malli oka method lo kavalante, constructor brackets lo `private readonly page: Page` tho daanini pattukuntundi: adi field ni declare chesi, argument ni daanilo store chese shorthand. Daani methods user chese pandulu, prathi method prathi step ni `await` chesthundi. User ni inko page ki teesukellae method, aa page object ni return chesthundi, brackets tarvatha `Promise<OrdersPage>` adi cheptundi. Appudu test user steps laage chaduvukuntundi, asalu locators undavu.',
       },
       code: {
         lang: 'ts',
@@ -17,7 +17,7 @@ export default defineLesson({
         code: `export class OrdersPage {
   readonly heading: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {   // as in lesson 1: the page is used here and nowhere else
     this.heading = page.getByRole('heading', { name: 'Orders', exact: true });
   }
 }
@@ -26,14 +26,17 @@ export class DashboardPage {
   readonly heading: Locator;
   readonly ordersLink: Locator;
 
+  // \`private readonly page: Page\` declares a field called page and stores the argument in it.
+  // DashboardPage keeps its page because openOrders() needs it again.
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Welcome back' });
     this.ordersLink = page.getByRole('link', { name: 'Orders' });
   }
 
+  // : Promise<OrdersPage> is the return type: an OrdersPage, once the awaits are done
   async openOrders(): Promise<OrdersPage> {
     await this.ordersLink.click();
-    return new OrdersPage(this.page);
+    return new OrdersPage(this.page);   // a new page object, on the same page
   }
 }`,
       },
@@ -47,7 +50,7 @@ export class DashboardPage {
         },
         playwright: {
           lang: 'ts',
-          code: `async openOrders(): Promise<OrdersPage> {
+          code: `async openOrders(): Promise<OrdersPage> {   // the return type: an OrdersPage, once the awaits are done
   await this.ordersLink.click();
   return new OrdersPage(this.page);
 }`,

@@ -15,6 +15,7 @@ export default defineLesson({
         lang: 'ts',
         filename: 'playwright.config.ts',
         code: `export default defineConfig({
+  // reads "if the CI variable is set, 2, otherwise 0": two retries on a CI machine, none on your laptop
   retries: process.env.CI ? 2 : 0,
   use: {
     trace: 'on-first-retry',          // a full recording, but only when a test is retried

@@ -201,6 +201,8 @@ export class LoginPage {
   readonly password: Locator;
   readonly submit: Locator;
 
+  // private readonly page: Page declares a field called page and stores the argument in it,
+  // because goto() and signIn() use this.page again
   constructor(private readonly page: Page) {
     this.email = page.getByLabel('Email');
     this.password = page.getByLabel('Password');
@@ -211,6 +213,7 @@ export class LoginPage {
     await this.page.goto('/login');
   }
 
+  // : Promise<DashboardPage> is the return type: a DashboardPage, once the awaits are done
   async signIn(email: string, password: string): Promise<DashboardPage> {
     await this.email.fill(email);
     await this.password.fill(password);
@@ -237,7 +240,7 @@ export class DashboardPage {
 export class OrdersPage {
   readonly heading: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {   // the page is used here only, so it is not kept
     this.heading = page.getByRole('heading', { name: 'Orders', exact: true });
   }
 }`;
@@ -262,7 +265,7 @@ export const componentsFile = `import type { Locator, Page } from '@playwright/t
 
 // Every page has one nav bar, so the nav bar knows where it is.
 export class NavBar {
-  private readonly root: Locator;
+  private readonly root: Locator;   // private: only NavBar uses it, so a page object cannot reach it
 
   constructor(page: Page) {
     this.root = page.getByRole('navigation', { name: 'Main' });
@@ -277,10 +280,12 @@ export class NavBar {
 export class DataGrid {
   readonly rows: Locator;
 
+  // readonly root in the parentheses: declare a public field called root, and store the argument in it
   constructor(readonly root: Locator) {
     this.rows = root.getByRole('row');
   }
 
+  // : Locator after the parentheses is the type of what this method returns
   rowFor(text: string): Locator {
     return this.rows.filter({ hasText: text });
   }
@@ -289,12 +294,13 @@ export class DataGrid {
 export class Modal {
   readonly message: Locator;
 
+  // private readonly root: the same shorthand, but the field is private
   constructor(private readonly root: Locator) {
     this.message = root.getByRole('paragraph');
   }
 
   async confirm(name: string) {
-    await this.root.getByRole('button', { name }).click();
+    await this.root.getByRole('button', { name }).click();   // { name } is short for { name: name }
   }
 
   async cancel() {

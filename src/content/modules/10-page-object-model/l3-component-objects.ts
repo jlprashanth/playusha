@@ -8,45 +8,31 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Some parts of a page repeat across many pages: the nav bar, a data grid, a confirm dialog. A component object is a page object for one of them. A page object holds it as a field. The component takes a **root** locator and searches only inside it, so one `DataGrid` class works on any grid on any page. A page has a nav bar, and is not one. That is composition, and it is where the real reuse is.',
-        te: 'Page lo konni bhagalu chaala pages lo repeat avthayi: nav bar, data grid, confirm dialog. Component object ante aa okkadaaniki page object. Page object daanini field laaga pattukuntundi. Component oka **root** locator teesukuni, daani lopala matrame search chesthundi, so oka `DataGrid` class e page lo e grid ki ayina pani chesthundi. Page ki nav bar undi, adi nav bar kaadu. Idi composition, asalu reuse ikkade.',
+        en: 'Some parts of a page repeat on many pages: the nav bar, a data grid, a confirm dialog. A component object is a page object for one of them. It takes a **root** locator and searches only inside it, so one `DataGrid` class works on any grid on any page. `DataGrid` uses its root once, to build `rows`, so it does not keep it. `Modal` needs its root again in a method, so it keeps it with a shorthand: a keyword in the constructor\'s parentheses declares the field and stores the argument. A page holds components as fields, because it has a nav bar and is not one.',
+        te: 'Page lo konni bhagalu chaala pages lo repeat avthayi: nav bar, data grid, confirm dialog. Component object ante aa okkadaaniki page object. Adi oka **root** locator teesukuni, daani lopala matrame search chesthundi, so oka `DataGrid` class e page lo e grid ki ayina pani chesthundi. `DataGrid` tana root ni okkasari, `rows` build cheyyadaniki matrame vaadathundi, so daanini pattukodu. `Modal` ki root malli oka method lo kavali, so daanini oka shorthand tho pattukuntundi: constructor brackets lo oka keyword field ni declare chesi, argument ni daanilo store chesthundi. Page components ni fields laaga pattukuntundi, endukante page ki nav bar undi, adi nav bar kaadu.',
       },
       code: {
         lang: 'ts',
         filename: 'pom-tests/components.ts',
-        code: `export class NavBar {
-  private readonly root: Locator;
-
-  constructor(page: Page) {
-    this.root = page.getByRole('navigation', { name: 'Main' });
-  }
-
-  async goTo(name: string) {
-    await this.root.getByRole('link', { name }).click();
-  }
-}
-
-export class DataGrid {
+        code: `export class DataGrid {
   readonly rows: Locator;
 
-  constructor(readonly root: Locator) {
-    this.rows = root.getByRole('row');
-  }
-
-  rowFor(text: string): Locator {
-    return this.rows.filter({ hasText: text });
-  }
+  constructor(root: Locator) {
+    this.rows = root.getByRole('row');   // searches only inside the root
+  }                                      // the root is used here and nowhere else, so it is not kept
 }
 
 export class Modal {
   readonly message: Locator;
 
+  // \`private readonly root: Locator\` does two jobs: it declares a field called root,
+  // and it stores the argument in it. Modal keeps its root because confirm() needs it.
   constructor(private readonly root: Locator) {
     this.message = root.getByRole('paragraph');
   }
 
-  async confirm(name: string) {
-    await this.root.getByRole('button', { name }).click();
+  async confirm(name: string) {                                // name is a parameter, and : string is its type
+    await this.root.getByRole('button', { name }).click();    // { name } is short for { name: name }
   }
 }`,
       },
@@ -68,7 +54,7 @@ export class Modal {
           code: `export class DataGrid {
   readonly rows: Locator;
 
-  constructor(readonly root: Locator) {
+  constructor(root: Locator) {
     this.rows = root.getByRole('row');
   }
 }`,
@@ -234,8 +220,8 @@ export class Modal {
       steps: [
         {
           text: {
-            en: 'In `pom-tests`, make `components.ts`, paste this in and save.',
-            te: '`pom-tests` lo `components.ts` create chesi, idi paste chesi save chey.',
+            en: 'In `pom-tests`, make `components.ts`, paste this in and save. It adds three things to the two classes above. `DataGrid` here keeps its root as `readonly root`, a public field, so a page object can read it, while `Modal` keeps it `private`, so only the class can. `rowFor(text: string): Locator` names its return type after the parentheses. `NavBar` takes the `page` and finds its own root.',
+            te: '`pom-tests` lo `components.ts` create chesi, idi paste chesi save chey. Paina unna rendu classes ki idi moodu vishayalu add chesthundi. Ikkada `DataGrid` tana root ni `readonly root` ga, public field laaga pattukuntundi, so page object daanini chadavagaladu; `Modal` daanini `private` ga pattukuntundi, so aa class matrame vaadagaladu. `rowFor(text: string): Locator` return type ni brackets tarvatha cheptundi. `NavBar` `page` ni teesukuni, tana root ni tane dorikinchukuntundi.',
           },
           code: { lang: 'ts', filename: 'pom-tests/components.ts', code: componentsFile },
         },

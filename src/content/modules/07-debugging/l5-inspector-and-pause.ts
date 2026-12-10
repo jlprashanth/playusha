@@ -8,15 +8,18 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'The Inspector is a window that pauses a test so you can step through it. `await page.pause()` stops the test at that line and opens it, but only in a headed run: a headless run skips it. `npx playwright test --debug` opens the Inspector from the first line, runs headed, and removes the test timeout. In the window, Step over runs one line, Resume runs on, and Pick locator tries a locator on the live page. Pausing in every run gets in everyone\'s way, so guard it with an environment variable. Playwright Test has no `--slow-mo` flag, so set `slowMo` in the config and read it from the environment.',
-        te: 'Inspector test ni pause chesi step by step cheyyadaniki oka window. `await page.pause()` aa line daggara test ni aapi Inspector open chesthundi, kani headed run lo matrame: headless run daanini skip chesthundi. `npx playwright test --debug` modati line nundi Inspector open chesthundi, headed ga run chesthundi, test timeout teesesthundi. Window lo Step over oka line run chesthundi, Resume mundu ki velthundi, Pick locator live page meeda locator try chesthundi. Prathi run lo pause cheyyadam andariki aadankam, so environment variable tho guard cheyyi. Playwright Test ki `--slow-mo` flag ledu, so config lo `slowMo` pettu, environment nundi chaduvu.',
+        en: 'The Inspector is a window that pauses a test so you can step through it. `await page.pause()` stops the test at that line and opens it, but only in a headed run, because a headless run skips it. `npx playwright test --debug` opens the Inspector from the first line, runs headed, and removes the test timeout. In the window, Step over runs one line, Resume runs on, and Pick locator tries a locator on the live page. To keep the pause out of everyone\'s runs, guard it: `process.env.NAME` reads an environment variable, which is `undefined` until you set it, so an `if` on it stays false. Playwright Test has no `--slow-mo` flag, so `slowMo` goes in the config, where `?? 0` gives 0 when `SLOW_MO` is missing and `Number(…)` turns the text into a number.',
+        te: 'Inspector test ni pause chesi step by step cheyyadaniki oka window. `await page.pause()` aa line daggara test ni aapi Inspector open chesthundi, kani headed run lo matrame, endukante headless run daanini skip chesthundi. `npx playwright test --debug` modati line nundi Inspector open chesthundi, headed ga run chesthundi, test timeout teesesthundi. Window lo Step over oka line run chesthundi, Resume mundu ki velthundi, Pick locator live page meeda locator try chesthundi. Pause andari runs lo raakunda guard cheyyi: `process.env.NAME` oka environment variable ni chaduvuthundi, nuvvu set cheyyadam varaku adi `undefined`, so daani meeda `if` false ga untundi. Playwright Test ki `--slow-mo` flag ledu, so `slowMo` config lo untundi, akkada `?? 0` `SLOW_MO` lekapothe 0 istundi, `Number(…)` text ni number ga marchuthundi.',
       },
       code: {
         lang: 'ts',
         code: `// in the test: stops only when you ask for it
+// process.env.DEBUG_X is the variable DEBUG_X: text when you set it, undefined when you did not,
+// and undefined counts as false, so without the variable the pause is skipped
 if (process.env.DEBUG_X) await page.pause();
 
 // in playwright.config.ts: slow motion stays off unless SLOW_MO is set
+// ?? 0 means "or 0 if SLOW_MO is missing", and Number() turns the text "800" into the number 800
 use: { launchOptions: { slowMo: Number(process.env.SLOW_MO ?? 0) } },`,
       },
     },
