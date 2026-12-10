@@ -13,14 +13,14 @@ const curriculum = buildCurriculum(files);
 
 /**
  * Playwright 1.65.2 checks, before a click: the locator resolves to one element,
- * and the element is visible, stable, enabled, not inert and not covered
+ * and the element is visible, stable, receives events, enabled and not inert
  * (docs: https://playwright.dev/docs/actionability; "element is inert" and
  * "intercepts pointer events" come from the call log). `force: true` skips all of
  * them. Every lesson that lists the checks must list these, in this order, and
  * none may list "attached", which is the locator finding the element, not a check.
  */
-const LIST = 'visible, stable, enabled, not inert and not covered';
-const LIST_COMMA = 'visible, stable, enabled, not inert, not covered';
+const LIST = 'visible, stable, receives events, enabled and not inert';
+const LIST_COMMA = 'visible, stable, receives events, enabled, not inert';
 
 const lessonText = async (id: string) => {
   const ref = curriculum.flatMap((m) => m.lessons).find((l) => l.id === id)!;
@@ -32,8 +32,8 @@ test('2.5, 4.4, 6.1 and 12.2 list the same checks', async () => {
   for (const id of ['m02-l05-covered', 'm04-l04-auto-waiting', 'm06-l01-click-and-variants', 'm12-l02-questions-everyone-gets']) {
     const t = await lessonText(id);
     assert.ok(
-      t.includes(LIST) || t.includes(LIST_COMMA) || t.includes('visible, stable, enabled and not inert'),
-      `${id} does not list visible, stable, enabled, not inert, not covered`,
+      t.includes(LIST) || t.includes(LIST_COMMA) || t.includes('**visible**, **stable**, **receives events**, **enabled** and **not inert**') || t.includes('visible, stable, receives events, enabled and not inert'),
+      `${id} does not list visible, stable, receives events, enabled, not inert`,
     );
   }
 });

@@ -8,8 +8,8 @@ export default defineLesson({
     {
       kind: 'show',
       body: {
-        en: 'Before it clicks, Playwright finds the element, then checks that it is **visible**, **stable**, **enabled**, **not inert** and **not covered**. It keeps checking until all of them hold or the timeout runs out. **Stable** means the element has not moved for two animation frames in a row, so a button that is still sliding in is not clicked while it moves. **Not inert** means no `inert` attribute, on the element or a parent, is switching it off. **Not covered** means the topmost thing at the click point must be the element or something inside it. Otherwise something is covering it, and the log says `intercepts pointer events`. This waiting is part of the action itself, so the sleeps and `ExpectedConditions` you wrote in Selenium have no job here.',
-        te: 'Click cheyyadaniki mundu Playwright element ni kanukkuni, adi **visible**, **stable**, **enabled**, **not inert**, **not covered** ga undo check chesthundi. Anni kudiraye varaku leka timeout aipoye varaku check chesthune untundi. **Stable** ante element rendu animation frames varaku move avvaledu ani, so inka slide avthunna button move avthunnappudu click avvadu. **Not inert** ante element meeda leka daani parent meeda `inert` attribute daanini off cheyyaledu ani. **Not covered** ante click point daggara topmost ga edi undo adi aa element leka daani lopala edaina avvali. Lekapothe edo daanini kappesindi, log lo `intercepts pointer events` antundi. Ee waiting action lone bhaagam, so Selenium lo nuvvu raasina sleeps, `ExpectedConditions` ki ikkada pani ledu.',
+        en: 'Before it clicks, Playwright finds the element, then checks that it is **visible**, **stable**, **receives events**, **enabled** and **not inert**. It keeps checking until all of them hold or the timeout runs out. **Stable** means the element has not moved for two animation frames in a row, so a button that is still sliding in is not clicked while it moves. **Not inert** means no `inert` attribute, on the element or a parent, is switching it off. **Receives events** means the topmost thing at the click point must be the element or something inside it, so nothing is covering it. Otherwise something is covering it, and the log says `intercepts pointer events`. This waiting is part of the action itself, so the sleeps and `ExpectedConditions` you wrote in Selenium have no job here.',
+        te: 'Click cheyyadaniki mundu Playwright element ni kanukkuni, adi **visible**, **stable**, **receives events**, **enabled**, **not inert** ga undo check chesthundi. Anni kudiraye varaku leka timeout aipoye varaku check chesthune untundi. **Stable** ante element rendu animation frames varaku move avvaledu ani, so inka slide avthunna button move avthunnappudu click avvadu. **Not inert** ante element meeda leka daani parent meeda `inert` attribute daanini off cheyyaledu ani. **Receives events** ante click point daggara topmost ga edi undo adi aa element leka daani lopala edaina avvali, ante daanini evvaru kappaledu. Lekapothe edo daanini kappesindi, log lo `intercepts pointer events` antundi. Ee waiting action lone bhaagam, so Selenium lo nuvvu raasina sleeps, `ExpectedConditions` ki ikkada pani ledu.',
       },
       selenium: {
         java: {
@@ -61,8 +61,8 @@ test('C: a button with display none', async ({ page }) => {
 });`,
       },
       nudge: {
-        en: 'For each button, which of the five checks (visible, stable, enabled, not inert, not covered) is not true at first, and does it become true by itself?',
-        te: 'Prathi button ki, aidu checks (visible, stable, enabled, not inert, not covered) lo edi modata true kaadu, adi tane true avthunda?',
+        en: 'For each button, which of the five checks (visible, stable, receives events, enabled, not inert) is not true at first, and does it become true by itself?',
+        te: 'Prathi button ki, aidu checks (visible, stable, receives events, enabled, not inert) lo edi modata true kaadu, adi tane true avthunda?',
       },
       reveal: {
         en: '**A passes** after about 1.4 seconds. The click did not fire while the button was moving: it waited until the button had stayed in one place for two frames, then clicked it where it ended up. In Selenium this is where you get a click that lands on a spot the button has already left, or `ElementClickInterceptedException`.\n\n**B passes** straight away. Playwright counts an element as visible when it has a non-empty box and no `visibility: hidden`, and `opacity: 0` does neither, so the button is visible, and a click on it works. That is how many hidden-looking file inputs and custom checkboxes are made.\n\n**C stops after 2 seconds.** `display: none` gives the button no box at all, so the log repeats `element is not visible` until the timeout. Nothing is going to change, so waiting does not help.',
@@ -165,13 +165,13 @@ test('C: a button with display none', async ({ page }) => {
         te: 'Stable ante… mariyu move avthunna button ni click chesthe…',
       },
       modelAnswer: {
-        en: 'Stable means the element has stayed in the same place for two animation frames in a row. Playwright waits for that because a click happens at one point on the screen: if the button is still sliding, the click lands where the button was a moment ago, or on whatever it was passing over. So before every click it checks that the element is visible, stable, enabled, not inert and not covered, and it retries until they all hold or the timeout runs out. The log tells you which check kept failing.',
-        te: 'Stable ante element rendu animation frames varaku okate chota undadam. Playwright daani kosam wait chesthundi, endukante click screen lo oka point daggara jarugutundi: button inka slide avthunte, click button konchem mundu unna chota padutundi, leka daani meeda daatutunna daani meeda padutundi. So prathi click mundu element visible, stable, enabled, not inert, not covered ani check chesi, anni kudiraye varaku leka timeout varaku retry chesthundi. Edi aagipothundo log cheptundi.',
+        en: 'Stable means the element has stayed in the same place for two animation frames in a row. Playwright waits for that because a click happens at one point on the screen: if the button is still sliding, the click lands where the button was a moment ago, or on whatever it was passing over. So before every click it checks that the element is visible, stable, receives events (nothing covers it), enabled and not inert, and it retries until they all hold or the timeout runs out. The log tells you which check kept failing.',
+        te: 'Stable ante element rendu animation frames varaku okate chota undadam. Playwright daani kosam wait chesthundi, endukante click screen lo oka point daggara jarugutundi: button inka slide avthunte, click button konchem mundu unna chota padutundi, leka daani meeda daatutunna daani meeda padutundi. So prathi click mundu element visible, stable, receives events (daanini evvaru kappaledu), enabled, not inert ani check chesi, anni kudiraye varaku leka timeout varaku retry chesthundi. Edi aagipothundo log cheptundi.',
       },
       keyIdeas: [
         {
-          en: 'Playwright checks visible, stable, enabled, not inert and not covered before an action, and retries',
-          te: 'Action mundu Playwright visible, stable, enabled, not inert, not covered check chesi retry chesthundi',
+          en: 'Playwright checks visible, stable, receives events, enabled and not inert before an action, and retries',
+          te: 'Action mundu Playwright visible, stable, receives events, enabled, not inert check chesi retry chesthundi',
         },
         {
           en: 'Stable means unmoved for two animation frames, so the click lands where the element really is',

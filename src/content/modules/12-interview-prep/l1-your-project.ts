@@ -245,8 +245,8 @@ B  "I test an insurance claims form: 85 tests that took 30 minutes. I found that
             te: 'PowerShell `code` recognise cheyyadam ledu antundi',
           },
           fix: {
-            en: 'Open VS Code, choose File, then Open File, and create `playwright-interview.md` in your Documents folder. The notes work the same.',
-            te: 'VS Code open chesi, File, tarvatha Open File ennuko, Documents folder lo `playwright-interview.md` create chey. Notes ade laaga pani chesthayi.',
+            en: 'Open VS Code, choose File, then New Text File, and save it as `playwright-interview.md` in your Documents folder. The notes work the same.',
+            te: 'VS Code open chesi, File, tarvatha New Text File ennuko, Documents folder lo `playwright-interview.md` ga save chey. Notes ade laaga pani chesthayi.',
           },
         },
         {
