@@ -31,8 +31,8 @@ Stale element   Selenium holds a reference to one element. If the page redraws i
 Strict mode     A locator used for an action must match exactly one element. Two matches is an error
                 that lists them. It never clicks the first one quietly.
 
-Auto-waiting    Before a click, Playwright waits until the element is attached, visible, stable,
-                enabled and not covered. It retries until all of that holds or the timeout runs out.
+Auto-waiting    Before a click, Playwright waits until the element is visible, stable, enabled,
+                not inert and not covered. It retries until all of that holds or the timeout runs out.
 
 Locators        Role and name first, then label or text. A test id when the page gives no name.
                 CSS and XPath last.`,
@@ -138,13 +138,13 @@ Candidate:    "It is modern and faster, and everyone is moving to it."`,
         te: 'Action mundu, Playwright … varaku wait chesthundi. Okasari chadive vaatiki wait ledu, udaaharanaki…',
       },
       modelAnswer: {
-        en: 'Before an action like a click, Playwright waits until the element is attached, visible, stable, enabled and not covered by something else. It retries until all of that is true or the timeout runs out. Web-first assertions like `toHaveText` retry in the same way. Things that read the page once do not wait: `count()`, `all()`, `isVisible()`, and a plain `expect` on a value I already read. `textContent()` waits only for the element to exist, never for the text to change. For those I wait first with a web-first assertion, and then read.',
-        te: 'Click laanti action mundu, Playwright element attached, visible, stable, enabled ayyi, inkedi kappesi lekunda undevaraku wait chesthundi. Anni nijam ayye varaku leka timeout aipoye varaku retry chesthundi. `toHaveText` laanti web-first assertions kuda ade laaga retry chesthayi. Page ni okasari chadive vaatiki wait undadu: `count()`, `all()`, `isVisible()`, nenu mundu chadivina value meeda plain `expect`. `textContent()` element exist avvadaniki matrame wait chesthundi, text maaradaniki kaadu. Vaatiki mundu web-first assertion tho wait chesi, taruvata chaduvutanu.',
+        en: 'Before an action like a click, Playwright waits until the element is visible, stable, enabled, not inert and not covered by something else. It retries until all of that is true or the timeout runs out. Web-first assertions like `toHaveText` retry in the same way. Things that read the page once do not wait: `count()`, `all()`, `isVisible()`, and a plain `expect` on a value I already read. `textContent()` waits only for the element to exist, never for the text to change. For those I wait first with a web-first assertion, and then read.',
+        te: 'Click laanti action mundu, Playwright element visible, stable, enabled, not inert ayyi, inkedi kappesi lekunda undevaraku wait chesthundi. Anni nijam ayye varaku leka timeout aipoye varaku retry chesthundi. `toHaveText` laanti web-first assertions kuda ade laaga retry chesthayi. Page ni okasari chadive vaatiki wait undadu: `count()`, `all()`, `isVisible()`, nenu mundu chadivina value meeda plain `expect`. `textContent()` element exist avvadaniki matrame wait chesthundi, text maaradaniki kaadu. Vaatiki mundu web-first assertion tho wait chesi, taruvata chaduvutanu.',
       },
       keyIdeas: [
         {
-          en: 'The checks before an action: attached, visible, stable, enabled, not covered',
-          te: 'Action mundu checks: attached, visible, stable, enabled, kappabadaledu',
+          en: 'The checks before an action: visible, stable, enabled, not inert, not covered',
+          te: 'Action mundu checks: visible, stable, enabled, not inert, kappabadaledu',
         },
         {
           en: 'Two things that read once: for example `count()` and `isVisible()`',
