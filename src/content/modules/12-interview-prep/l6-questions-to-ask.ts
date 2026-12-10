@@ -61,8 +61,8 @@ the build is red we rerun it until it goes green. Then we merge."`,
       options: [
         {
           label: {
-            en: '"That is a lot of tests. Do you plan to add more?"',
-            te: '"That is a lot of tests. Do you plan to add more?" ani cheppadam',
+            en: '"That is a lot of tests. Do you plan to add more of them in the next few months?"',
+            te: '"That is a lot of tests. Do you plan to add more of them in the next few months?" ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -72,8 +72,8 @@ the build is red we rerun it until it goes green. Then we merge."`,
         },
         {
           label: {
-            en: '"When a test goes red the first time, who looks at it, and do you keep a list of the flaky ones?"',
-            te: '"When a test goes red the first time, who looks at it, and do you keep a list of the flaky ones?" ani cheppadam',
+            en: '"When a test first goes red, who looks at it, and is there a list of the flaky ones?"',
+            te: '"When a test first goes red, who looks at it, and is there a list of the flaky ones?" ani cheppadam',
           },
           correct: true,
           feedback: {
@@ -83,8 +83,8 @@ the build is red we rerun it until it goes green. Then we merge."`,
         },
         {
           label: {
-            en: '"Why don\'t you just fix the flaky tests?"',
-            te: '"Why don\'t you just fix the flaky tests?" ani cheppadam',
+            en: '"Why don\'t you just fix the flaky tests? It seems like the obvious thing to do."',
+            te: '"Why don\'t you just fix the flaky tests? It seems like the obvious thing to do." ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -94,8 +94,8 @@ the build is red we rerun it until it goes green. Then we merge."`,
         },
         {
           label: {
-            en: '"Thanks, that was clear. I have no more questions."',
-            te: '"Thanks, that was clear. I have no more questions." ani cheppadam',
+            en: '"Thanks, that was clear. I have no more questions about the tests, so we can move on."',
+            te: '"Thanks, that was clear. I have no more questions about the tests, so we can move on." ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -115,8 +115,8 @@ the build is red we rerun it until it goes green. Then we merge."`,
         },
         {
           text: {
-            en: 'The second option: who looks at a test the first time it goes red, and whether there is a list of flaky tests.',
-            te: 'Rendo option: test modati saari red ayinappudu evaru chustaro, flaky tests list undaa ani.',
+            en: 'Ask who looks at a test the first time it goes red, and whether there is a list of flaky tests.',
+            te: 'Test modati saari red ayinappudu evaru chustaro, flaky tests list undaa ani adugu.',
           },
           why: {
             en: 'It asks for specifics about the worrying part, and it blames nobody. That makes it easy for them to answer honestly.',

@@ -276,7 +276,7 @@ test('12.5: the real task prints the lines the two searches really printed', () 
 test('12.6: the follow-up that asks who looks and whether flaky tests are listed', () => {
   const right = chooseStep(6).options.filter((o) => o.correct);
   assert.equal(right.length, 1);
-  assert.match(right[0].label.en, /who looks at it, and do you keep a list of the flaky ones/);
+  assert.match(right[0].label.en, /who looks at it, and is there a list of the flaky ones/);
   assert.match(chooseStep(6).context!.code, /rerun it until it goes green/);
   // not the first option, and the blunt one is not praised
   assert.notEqual(chooseStep(6).options.findIndex((o) => o.correct), 0);

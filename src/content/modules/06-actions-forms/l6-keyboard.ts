@@ -104,17 +104,6 @@ test('D: a key name in lower case', async ({ page }) => {
       options: [
         {
           label: {
-            en: 'Wait one second before the first key: `await page.waitForTimeout(1000)`',
-            te: 'Modati key mundu oka second wait chey: `await page.waitForTimeout(1000)`',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — the page is loaded, and the retries in the output all read the same `1`. Waiting does not move focus onto the field, so the keys still go to the page.',
-            te: 'Daggaraki vachav — page load ayyindi, output lo retries anni ade `1` chaduvuthunnayi. Wait chesthe focus field meeda padadu, so keys inkaa page ki velthayi.',
-          },
-        },
-        {
-          label: {
             en: 'Press on the field: `await page.getByLabel(\'Quantity\').press(\'ArrowUp\')`, twice',
             te: 'Field meeda press chey: `await page.getByLabel(\'Quantity\').press(\'ArrowUp\')`, rendu sarlu',
           },
@@ -126,8 +115,19 @@ test('D: a key name in lower case', async ({ page }) => {
         },
         {
           label: {
-            en: 'Press more: `await page.keyboard.press(\'ArrowUp\')`, three times',
-            te: 'Ekkuva sarlu press chey: `await page.keyboard.press(\'ArrowUp\')`, moodu sarlu',
+            en: 'Wait one second before the first key, with `await page.waitForTimeout(1000)`, then press twice',
+            te: 'Modati key mundu oka second wait chey, `await page.waitForTimeout(1000)` tho, tarvatha rendu sarlu press chey',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — the page is loaded, and the retries in the output all read the same `1`. Waiting does not move focus onto the field, so the keys still go to the page.',
+            te: 'Daggaraki vachav — page load ayyindi, output lo retries anni ade `1` chaduvuthunnayi. Wait chesthe focus field meeda padadu, so keys inkaa page ki velthayi.',
+          },
+        },
+        {
+          label: {
+            en: 'Press more keys: `await page.keyboard.press(\'ArrowUp\')`, three times in all',
+            te: 'Ekkuva keys press chey: `await page.keyboard.press(\'ArrowUp\')`, motham moodu sarlu',
           },
           correct: false,
           feedback: {

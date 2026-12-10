@@ -65,17 +65,6 @@ export default defineLesson({
       options: [
         {
           label: {
-            en: 'Change the image tag to `v1.65.2-noble`, the version `package-lock.json` pins.',
-            te: 'Image tag ni `v1.65.2-noble` ki maarchu, `package-lock.json` pin chesina version.',
-          },
-          correct: true,
-          feedback: {
-            en: 'The message names the `required` tag, and it is the one that matches the package. The image then holds the browsers this Playwright looks for.',
-            te: 'Message `required` tag peru cheptundi, adi package ki match ayye daani. Appudu image lo ee Playwright vethike browsers untayi.',
-          },
-        },
-        {
-          label: {
             en: 'Add `npx playwright install` after `npm ci`, so the job downloads the right browsers.',
             te: '`npm ci` taruvata `npx playwright install` add chey, so job sarina browsers ni download chesthundi.',
           },
@@ -83,6 +72,17 @@ export default defineLesson({
           feedback: {
             en: 'Almost — look at the goal. That does make the job run, but it downloads the browsers on every run, and the image was there to hold them.',
             te: 'Daggaraki vachav — goal chudu. Adi job ni run chesthundi, kani prathi run lo browsers download avthayi, vaatini pettukovadaniki ne image undi.',
+          },
+        },
+        {
+          label: {
+            en: 'Change the image tag to `v1.65.2-noble`, the version `package-lock.json` pins.',
+            te: 'Image tag ni `v1.65.2-noble` ki maarchu, `package-lock.json` pin chesina version.',
+          },
+          correct: true,
+          feedback: {
+            en: 'The message names the `required` tag, and it is the one that matches the package. The image then holds the browsers this Playwright looks for.',
+            te: 'Message `required` tag peru cheptundi, adi package ki match ayye daani. Appudu image lo ee Playwright vethike browsers untayi.',
           },
         },
         {

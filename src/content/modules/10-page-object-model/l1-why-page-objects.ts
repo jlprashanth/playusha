@@ -108,24 +108,24 @@ await orders.goto();`,
       options: [
         {
           label: {
-            en: 'Move them into each method. The constructor runs before `goto()`, so the elements would not exist yet.',
-            te: 'Prathi method lo petti. Constructor `goto()` mundu run avthundi, so elements inka undavu.',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — look at the reason. Building a locator does not look for the element, so it does not matter that the page is blank. Nothing is searched until an action or an assertion uses the locator, and by then `goto()` has run.',
-            te: 'Daggaraki vachav — reason chudu. Locator build cheyyadam element ni vethakadu, so page blank ga undadam pattinchukoledu. Action leka assertion locator ni vaadevaraku emi search avvadu, appatiki `goto()` run ayyindi.',
-          },
-        },
-        {
-          label: {
-            en: 'Leave them. A locator stores how to find the element, and nothing is searched until `click`, `fill` or an `expect` uses it. By then `goto()` has run.',
-            te: 'Alage vadilei. Locator element ni ela dorikinchukovalo store chesthundi, `click`, `fill`, `expect` vaadevaraku emi search avvadu. Appatiki `goto()` run ayyindi.',
+            en: 'Leave them. A locator only stores how to find the element; nothing is searched until it is used.',
+            te: 'Alage vadilei. Locator element ni ela dorikinchukovalo matrame store chesthundi; vaadevaraku emi search avvadu.',
           },
           correct: true,
           feedback: {
             en: 'A locator is a recipe, and the page is searched when something uses it. That is why one class can build every locator in its constructor, before the page is open.',
             te: 'Locator oka recipe, edaina vaadinappude page search avthundi. Anduke oka class anni locators ni constructor lo, page open avvakamundu build cheyyagaladu.',
+          },
+        },
+        {
+          label: {
+            en: 'Move them into each method, because the constructor runs before `goto()`, so the elements would not exist yet.',
+            te: 'Prathi method lo petti, endukante constructor `goto()` mundu run avthundi, so elements inka undavu.',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — look at the reason. Building a locator does not look for the element, so it does not matter that the page is blank. Nothing is searched until an action or an assertion uses the locator, and by then `goto()` has run.',
+            te: 'Daggaraki vachav — reason chudu. Locator build cheyyadam element ni vethakadu, so page blank ga undadam pattinchukoledu. Action leka assertion locator ni vaadevaraku emi search avvadu, appatiki `goto()` run ayyindi.',
           },
         },
         {
@@ -141,8 +141,8 @@ await orders.goto();`,
         },
         {
           label: {
-            en: 'Leave them. The constructor waits for the page to load before it builds the locators.',
-            te: 'Alage vadilei. Constructor page load ayye varaku wait chesi tarvatha locators build chesthundi.',
+            en: 'Leave them. The constructor waits for the page to finish loading before it builds the locators.',
+            te: 'Alage vadilei. Constructor page load ayyaka maatrame locators build chesthundi, adi aa varaku wait chesthundi.',
           },
           correct: false,
           feedback: {

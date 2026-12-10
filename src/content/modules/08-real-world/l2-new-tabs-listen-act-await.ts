@@ -112,29 +112,7 @@ test('D: both at once, click first', async ({ page }) => {
       options: [
         {
           label: {
-            en: 'Add `await popup.waitForLoadState();` before the `expect`',
-            te: '`expect` mundu `await popup.waitForLoadState();` add chey',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — look at which object the `expect` asks. A tab that loads slowly would change how long the heading takes to show up, not which tab the check looks in.',
-            te: 'Daggaraki vachav — `expect` ye object ni adugutundo chudu. Tab slow ga load ayite heading raavadaniki pattey time maruthundi, check ye tab lo chustundo kaadu.',
-          },
-        },
-        {
-          label: {
-            en: 'Call `await popup.bringToFront();` before the `expect`',
-            te: '`expect` mundu `await popup.bringToFront();` call chey',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — bringing a tab to the front changes which tab is on screen. The `expect` still asks `page`, because a locator belongs to the page it was made from, whichever tab is showing.',
-            te: 'Daggaraki vachav — tab ni munduki teste screen meeda ye tab undo maruthundi. `expect` inkaa `page` ne adugutundi, endukante locator ye page nunchi create ayyindo adi daanike chendutundi, ye tab chupisthunnaa.',
-          },
-        },
-        {
-          label: {
-            en: 'Ask the new tab: `popup.getByRole(\'heading\', { name: \'Terms of service\' })`',
+            en: 'Ask the new tab, not `page`: `popup.getByRole(\'heading\', { name: \'Terms of service\' })`',
             te: 'Kotha tab ni adugu: `popup.getByRole(\'heading\', { name: \'Terms of service\' })`',
           },
           correct: true,
@@ -145,8 +123,30 @@ test('D: both at once, click first', async ({ page }) => {
         },
         {
           label: {
-            en: 'Give the `expect` more time: `{ timeout: 15000 }`',
-            te: '`expect` ki ekkuva time ivvu: `{ timeout: 15000 }`',
+            en: 'Add `await popup.waitForLoadState();` before the `expect`, so the new tab has loaded first',
+            te: '`expect` mundu `await popup.waitForLoadState();` add chey, so kotha tab mundu load avthundi',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — look at which object the `expect` asks. A tab that loads slowly would change how long the heading takes to show up, not which tab the check looks in.',
+            te: 'Daggaraki vachav — `expect` ye object ni adugutundo chudu. Tab slow ga load ayite heading raavadaniki pattey time maruthundi, check ye tab lo chustundo kaadu.',
+          },
+        },
+        {
+          label: {
+            en: 'Call `await popup.bringToFront();` before the `expect`, so the new tab is the one showing',
+            te: '`expect` mundu `await popup.bringToFront();` call chey, so kotha tab ne screen meeda untundi',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — bringing a tab to the front changes which tab is on screen. The `expect` still asks `page`, because a locator belongs to the page it was made from, whichever tab is showing.',
+            te: 'Daggaraki vachav — tab ni munduki teste screen meeda ye tab undo maruthundi. `expect` inkaa `page` ne adugutundi, endukante locator ye page nunchi create ayyindo adi daanike chendutundi, ye tab chupisthunnaa.',
+          },
+        },
+        {
+          label: {
+            en: 'Give the `expect` more time, `{ timeout: 15000 }`, in case the new tab is slow to show it',
+            te: '`expect` ki ekkuva time ivvu, `{ timeout: 15000 }`, kotha tab slow ga chupisthe',
           },
           correct: false,
           feedback: {

@@ -73,7 +73,10 @@ export default defineLesson({
       },
       options: [
         {
-          label: { en: 'Add `force: true` to the click', te: 'Click ki `force: true` add cheyyi' },
+          label: {
+            en: 'Add `force: true` to the click, so it skips the checks and goes through',
+            te: 'Click ki `force: true` add cheyyi, appudu adi checks ni vadilesi munduku velthundi',
+          },
           correct: false,
           feedback: {
             en: 'Almost — look at what is in the way: a dialog. `force` would skip the check, but the dialog would still be on top, so the click would land on the dialog and Add to cart would never be pressed, just as in the Predict step.',
@@ -81,17 +84,9 @@ export default defineLesson({
           },
         },
         {
-          label: { en: 'Give the click more time: `{ timeout: 30000 }`', te: 'Click ki inka time ivvu: `{ timeout: 30000 }`' },
-          correct: false,
-          feedback: {
-            en: 'Almost — the call log shows 23 tries over 10 seconds, every one blocked by the same dialog. It is not going away by itself, so more time only means a longer wait for the same error.',
-            te: 'Daggaraki vachav — call log lo 10 seconds lo 23 tries, prathi okkatini same dialog aapindi. Adi tanantha tane pothundi ani ledu — inka time isthe same error kosam inka ekkuva wait anthe.',
-          },
-        },
-        {
           label: {
-            en: 'First close the newsletter dialog the way a user would, by clicking **No thanks**, then click Add to cart',
-            te: 'Mundu user laage newsletter dialog close cheyyi — **No thanks** click chesi — tarvatha Add to cart click cheyyi',
+            en: 'Close the newsletter dialog as a user would, with **No thanks**, then click Add to cart',
+            te: 'Newsletter dialog ni **No thanks** tho close chesi, Add to cart click cheyyi',
           },
           correct: true,
           feedback: {
@@ -101,8 +96,19 @@ export default defineLesson({
         },
         {
           label: {
-            en: 'Change the locator; it has found a different button',
-            te: 'Locator maarchu; adi vere button ni kanipettindi',
+            en: 'Give the click more time: `{ timeout: 30000 }`, so the dialog has time to go away',
+            te: 'Click ki inka time ivvu: `{ timeout: 30000 }`, dialog povadaniki time dorukuthundi',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — the call log shows 23 tries over 10 seconds, every one blocked by the same dialog. It is not going away by itself, so more time only means a longer wait for the same error.',
+            te: 'Daggaraki vachav — call log lo 10 seconds lo 23 tries, prathi okkatini same dialog aapindi. Adi tanantha tane pothundi ani ledu — inka time isthe same error kosam inka ekkuva wait anthe.',
+          },
+        },
+        {
+          label: {
+            en: 'Change the locator, because it has found a different button from the one the test meant',
+            te: 'Locator maarchu, endukante test anukunna button kakunda vere button dorikindi',
           },
           correct: false,
           feedback: {

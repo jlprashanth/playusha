@@ -62,24 +62,13 @@ test('todo app has the right title', async ({ page }) => {
       options: [
         {
           label: {
-            en: 'The Installation page has a typo in its heading',
-            te: 'Installation page heading lo typo undi',
+            en: 'The Installation page has a typo in its heading, so the text is close but misspelled',
+            te: 'Installation page heading lo typo undi, so text daggaraga undi kaani spelling teda',
           },
           correct: false,
           feedback: {
             en: 'Almost — look at `Received` again. It is not any spelling of "Installation". It is a whole sentence about web automation. Which page has a heading like that?',
             te: 'Daggaraki vachav — `Received` inkosari chudu. Adi "Installation" ki e spelling kaadu. Web automation gurinchi oka motham sentence. Alanti heading e page lo untundi?',
-          },
-        },
-        {
-          label: {
-            en: 'The test never left the home page, so it read the home page\'s big heading',
-            te: 'Test home page nundi bayataki vellaledu, so home page lo pedda heading ni chadivindi',
-          },
-          correct: true,
-          feedback: {
-            en: 'Yes. The code frame shows `goto`, then straight to the check, with no click on Get started. The call log confirms it: the locator resolved to `<h1 class="hero__title …">`, the big heading on the home page, all 14 times. The site is fine; the test is missing a step.',
-            te: 'Avunu. Code frame lo `goto`, tarvatha straight ga check — Get started click ledu. Call log kuda ade cheptundi: locator 14 sarlu `<h1 class="hero__title …">` ki resolve ayyindi, adi home page lo pedda heading. Site baagane undi; test lo oka step miss ayyindi.',
           },
         },
         {
@@ -95,13 +84,24 @@ test('todo app has the right title', async ({ page }) => {
         },
         {
           label: {
-            en: 'The locator matched more than one heading',
-            te: 'Locator okati kanna ekkuva headings ni match chesindi',
+            en: 'The locator matched more than one heading, so Playwright could not tell which one to read',
+            te: 'Locator okati kanna ekkuva headings ni match chesindi, so edi chadavalo Playwright ki teliyaledu',
           },
           correct: false,
           feedback: {
             en: 'Almost — the call log shows one element: `locator resolved to <h1 …>`. It found exactly one heading. The question is which one.',
             te: 'Daggaraki vachav — call log lo okate element undi: `locator resolved to <h1 …>`. Adi exactly okka heading ni kanipettindi. Question enti ante — adi e heading?',
+          },
+        },
+        {
+          label: {
+            en: 'The test never left the home page, so it read the home page\'s big heading',
+            te: 'Test home page nundi bayataki vellaledu, so home page lo pedda heading ni chadivindi',
+          },
+          correct: true,
+          feedback: {
+            en: 'Yes. The code frame shows `goto`, then straight to the check, with no click on Get started. The call log confirms it: the locator resolved to `<h1 class="hero__title …">`, the big heading on the home page, all 14 times. The site is fine; the test is missing a step.',
+            te: 'Avunu. Code frame lo `goto`, tarvatha straight ga check — Get started click ledu. Call log kuda ade cheptundi: locator 14 sarlu `<h1 class="hero__title …">` ki resolve ayyindi, adi home page lo pedda heading. Site baagane undi; test lo oka step miss ayyindi.',
           },
         },
       ],

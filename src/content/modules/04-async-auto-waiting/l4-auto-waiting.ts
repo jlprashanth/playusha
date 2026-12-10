@@ -95,19 +95,8 @@ test('C: a button with display none', async ({ page }) => {
         },
         {
           label: {
-            en: 'The button keeps moving, so the `stable` check can never pass; a pause before the click would not change that',
-            te: 'Button move avthune undi, so `stable` check eppatiki pass avvadu; click mundu pause pedithe adi maaradu',
-          },
-          correct: true,
-          feedback: {
-            en: 'Yes. Every retry says `element is not stable`: the check is doing its job, because a click on a moving target lands wherever the button happens to be at that instant. What has to change is the page, here an animation that never stops, or how the test treats it. More waiting cannot help.',
-            te: 'Avunu. Prathi retry `element is not stable` antundi: check tana pani chesthundi, endukante move avthunna target meeda click aa instant lo button ekkada unte akkada padutundi. Maaralsindi page, ikkada eppudu aagani animation, leka test daanini ela treat chesthundo. Inka wait cheyyadam help cheyyadu.',
-          },
-        },
-        {
-          label: {
-            en: 'The button is disabled, so the click has to wait for the app to enable it',
-            te: 'Button disabled, so app daanini enable chese varaku click wait cheyyali',
+            en: 'The button is disabled, so the click waits for the app to enable it, which can take a while',
+            te: 'Button disabled, so app daanini enable chese varaku click wait chesthundi, adi konchem time pattochu',
           },
           correct: false,
           feedback: {
@@ -117,13 +106,24 @@ test('C: a button with display none', async ({ page }) => {
         },
         {
           label: {
-            en: 'Something is covering the button, so the click cannot reach it',
-            te: 'Edo button ni kappesindi, so click daanini cheraledu',
+            en: 'Something is covering the button, so the click cannot reach it until that goes away',
+            te: 'Edo button ni kappesindi, so adi povadam varaku click daanini cheraledu',
           },
           correct: false,
           feedback: {
             en: 'Almost — a covered button is reported as `<div …> intercepts pointer events`, as in Module 2. This log never gets that far: it stops at `element is not stable`.',
             te: 'Daggaraki vachav — kappabadina button `<div …> intercepts pointer events` ani vasthundi, Module 2 laage. Ee log antha daaka raadu: `element is not stable` daggare aagipothundi.',
+          },
+        },
+        {
+          label: {
+            en: 'The button keeps moving, so the `stable` check never passes, and a pause changes nothing',
+            te: 'Button move avthune undi, so `stable` check eppatiki pass avvadu, pause pedithe emi maaradu',
+          },
+          correct: true,
+          feedback: {
+            en: 'Yes. Every retry says `element is not stable`: the check is doing its job, because a click on a moving target lands wherever the button happens to be at that instant. What has to change is the page, here an animation that never stops, or how the test treats it. More waiting cannot help.',
+            te: 'Avunu. Prathi retry `element is not stable` antundi: check tana pani chesthundi, endukante move avthunna target meeda click aa instant lo button ekkada unte akkada padutundi. Maaralsindi page, ikkada eppudu aagani animation, leka test daanini ela treat chesthundo. Inka wait cheyyadam help cheyyadu.',
           },
         },
       ],

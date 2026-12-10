@@ -635,7 +635,7 @@ test('Module 7 opens after Module 6, and its Do steps read real traces, output a
   await toDoStep(page, 'm07-l03-ui-mode');
   await page.getByRole('radio', { name: /run npx playwright test --ui in the Java project/ }).click();
   await expect(status).toContainText('starts the TypeScript test runner');
-  await page.getByRole('radio', { name: /Record a trace on the CI run/ }).click();
+  await page.getByRole('radio', { name: /record a trace on the CI run/ }).click();
   await expect(next(page)).toBeEnabled();
 
   // 7.4 (write): a recording with no check and a click before every fill

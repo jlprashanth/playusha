@@ -88,8 +88,8 @@ export const test = base.extend<{}, { apiToken: string }>({
       options: [
         {
           label: {
-            en: '`cart`: an empty cart that each test adds products to',
-            te: '`cart`: prathi test products add chese empty cart',
+            en: '`cart`: an empty cart that each test fills with its own products and then totals',
+            te: '`cart`: prathi test tana sontha products tho fill chesi, tarvatha total check chese empty cart',
           },
           correct: false,
           feedback: {
@@ -99,19 +99,8 @@ export const test = base.extend<{}, { apiToken: string }>({
         },
         {
           label: {
-            en: '`priceList`: prices parsed once from a large CSV file, which tests only read',
-            te: '`priceList`: pedda CSV file nunchi okkasari parse chesina prices, tests chaduvuthayi matrame',
-          },
-          correct: true,
-          feedback: {
-            en: 'Nothing changes it, so one test cannot affect the next, and the slow parse happens once per worker. A shared fixture is safe when tests only read it.',
-            te: 'Daanini evaru maarcharu, so oka test inkodaanni prabhavitam cheyyadu, slow parse worker ki okkasari jarugutundi. Tests chaduvuthe matrame unte shared fixture safe.',
-          },
-        },
-        {
-          label: {
-            en: '`signedInPage`: a `page` that has already signed in',
-            te: '`signedInPage`: appatike sign in ayina `page`',
+            en: '`signedInPage`: a `page` that has already signed in, ready for the test to use',
+            te: '`signedInPage`: appatike sign in ayi, prathi test vaadukodaniki ready ga unna `page`',
           },
           correct: false,
           feedback: {
@@ -121,13 +110,24 @@ export const test = base.extend<{}, { apiToken: string }>({
         },
         {
           label: {
-            en: '`order`: a new order that each test edits and then checks',
-            te: '`order`: prathi test edit chesi check chese kotha order',
+            en: '`order`: a new order that each test edits, and then checks the result of',
+            te: '`order`: prathi test edit chesi, tarvatha result check chese kotha order',
           },
           correct: false,
           feedback: {
             en: 'Almost — each test edits it, so the next test starts from the last one\'s edits. Tests that run in a different order, or on another worker, would see different data.',
             te: 'Daggaraki vachav — prathi test edit chesthundi, so next test mundu test edits tho start avthundi. Veru order lo, leka inkoka worker lo run ayye tests veru data chusthayi.',
+          },
+        },
+        {
+          label: {
+            en: '`priceList`: prices parsed once from a large CSV file, which tests only read',
+            te: '`priceList`: CSV nunchi okkasari parse chesina prices, tests chaduvuthayi matrame',
+          },
+          correct: true,
+          feedback: {
+            en: 'Nothing changes it, so one test cannot affect the next, and the slow parse happens once per worker. A shared fixture is safe when tests only read it.',
+            te: 'Daanini evaru maarcharu, so oka test inkodaanni prabhavitam cheyyadu, slow parse worker ki okkasari jarugutundi. Tests chaduvuthe matrame unte shared fixture safe.',
           },
         },
       ],

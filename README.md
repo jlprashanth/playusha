@@ -33,6 +33,8 @@ This is enforced in two ways:
 1. `DoStep.decision` is a **required** author-facing field. Write one sentence saying what she has to decide. If you can't, the step is recall.
 2. `npm run check:content` **fails** if a Do answer appears verbatim in the same lesson's Show step.
 
+**Choose steps must not give the answer away.** Spread the correct option across A to D, and make every option as substantial as the right one: a distractor is a real misconception with its own reason, not a short filler. `npm run check:content` fails when the correct option is the single longest label in more than half of a module's choose steps, in either language.
+
 ---
 
 ## Content architecture

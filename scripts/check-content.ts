@@ -9,8 +9,10 @@
  *  - every lesson runs the full 5-step loop in order
  *  - Do steps: the answer in the hint ladder passes its own check; a fix
  *    task's buggy code does NOT pass; a choose task has exactly one correct
- *    option; and the answer is not sitting verbatim in the Show step
- *    (Do must require a decision, not recall)
+ *    option, which is not the single longest label in more than half of a
+ *    module's choose steps (she could pass by length alone); and the answer
+ *    is not sitting verbatim in the Show step (Do must require a decision,
+ *    not recall)
  *  - a Show step's `selenium.note` never refers to position (right, left,
  *    above, below, side by side; Tenglish pakkana, kinda, paina), because
  *    the layout changes and content must not assume it
@@ -189,6 +191,32 @@ function checkLesson(m: Module, l: Lesson) {
   }
 }
 
+/* ---------- Choose steps: the right answer must not give itself away ---------- */
+
+/**
+ * If the correct option is the single longest label in more than about half of
+ * a module's choose steps, she can pass by picking the longest one without
+ * reading. A tie is not "longest". A module with one choose step has no pattern
+ * to speak of, so it needs at least two. Checked in each language on its own.
+ */
+function checkChooseTells(m: Module, lessons: Lesson[]) {
+  const steps = lessons.flatMap((l) => (l.loop[2].task === 'choose' ? [{ id: l.id, step: l.loop[2] }] : []));
+  if (steps.length < 2) return;
+  for (const lang of ['en', 'te'] as const) {
+    const longest = steps.filter(({ step }) => {
+      const lens = step.options.map((o) => o.label[lang].length);
+      const max = Math.max(...lens);
+      const right = step.options.findIndex((o) => o.correct);
+      return lens[right] === max && lens.filter((n) => n === max).length === 1;
+    });
+    if (longest.length * 2 > steps.length)
+      err(
+        `module ${m.number}`,
+        `the correct option is the longest label (${lang}) in ${longest.length} of ${steps.length} choose steps (${longest.map((x) => x.id).join(', ')}): make the other options as substantial as the right one`,
+      );
+  }
+}
+
 /* ---------- Locator gym ---------- */
 
 /** Mounts a mock page in jsdom: the same engine she runs, on the same HTML. */
@@ -306,7 +334,12 @@ async function main() {
     if (m.number !== i + 1) warn(m.id, `module numbers should run 1..n without gaps (found ${m.number} at position ${i + 1})`);
   });
   // Lesson steps are lazy in the app; the checker loads them all.
-  for (const m of modules) for (const ref of m.lessons) checkLesson(m, await loadLesson(ref));
+  for (const m of modules) {
+    const lessons: Lesson[] = [];
+    for (const ref of m.lessons) lessons.push(await loadLesson(ref));
+    for (const l of lessons) checkLesson(m, l);
+    checkChooseTells(m, lessons);
+  }
 
   walk(strings, 'ui-strings');
   // Locator gym messages are feedback she sees after trying a locator

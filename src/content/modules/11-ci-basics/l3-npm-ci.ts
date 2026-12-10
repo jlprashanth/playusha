@@ -74,8 +74,8 @@ package-lock.json   @playwright/test 1.60.0    (committed last month)`,
       options: [
         {
           label: {
-            en: 'Change the step to `npm install`, so CI installs whatever it can.',
-            te: 'Step ni `npm install` ki maarchu, appudu CI ki dorikinadi install chesthundi.',
+            en: 'Change the step to `npm install`, so CI installs whatever versions it can.',
+            te: 'Step ni `npm install` ki maarchu, appudu CI ki dorikina versions install chesthundi.',
           },
           correct: false,
           feedback: {
@@ -85,8 +85,8 @@ package-lock.json   @playwright/test 1.60.0    (committed last month)`,
         },
         {
           label: {
-            en: 'Delete `package-lock.json` and commit without it.',
-            te: '`package-lock.json` delete chesi, adi lekunda commit chey.',
+            en: 'Delete `package-lock.json` and commit without it, so there is nothing to disagree.',
+            te: '`package-lock.json` delete chesi adi lekunda commit chey, appudu disagree ayye daani ledu.',
           },
           correct: false,
           feedback: {
@@ -96,24 +96,24 @@ package-lock.json   @playwright/test 1.60.0    (committed last month)`,
         },
         {
           label: {
-            en: 'On your laptop run `npm install`, check what changed in `package-lock.json`, commit it and push.',
-            te: 'Nee laptop lo `npm install` run chesi, `package-lock.json` lo emi maarindo chusi, commit chesi push chey.',
-          },
-          correct: true,
-          feedback: {
-            en: 'The lock file was the file behind. Regenerating it and committing makes both files agree, and `npm ci` goes green on the version you meant to test.',
-            te: 'Venuka padina file lock file. Daanini regenerate chesi commit chesthe rendu files agree avthayi, nuvvu test cheyyalanukunna version meeda `npm ci` green avthundi.',
-          },
-        },
-        {
-          label: {
-            en: 'Re-run the job. It may go green the second time.',
-            te: 'Job ni malli run chey. Rendosaari green avvachu.',
+            en: 'Re-run the job, because it may go green the second time without any change.',
+            te: 'Job ni malli run chey, endukante e maarpu lekundane rendosaari green avvachu.',
           },
           correct: false,
           feedback: {
             en: 'Almost — look at the inputs. Both files are the same on the second run, so `npm ci` reads the same disagreement and stops at the same place.',
             te: 'Daggaraki vachav — inputs chudu. Rendosaari kuda rendu files same, so `npm ci` same disagreement chadivi, same chota aagipothundi.',
+          },
+        },
+        {
+          label: {
+            en: 'Run `npm install` on your laptop, check `package-lock.json`, commit it and push.',
+            te: 'Nee laptop lo `npm install` run chesi, `package-lock.json` chusi, commit chesi push chey.',
+          },
+          correct: true,
+          feedback: {
+            en: 'The lock file was the file behind. Regenerating it and committing makes both files agree, and `npm ci` goes green on the version you meant to test.',
+            te: 'Venuka padina file lock file. Daanini regenerate chesi commit chesthe rendu files agree avthayi, nuvvu test cheyyalanukunna version meeda `npm ci` green avthundi.',
           },
         },
       ],

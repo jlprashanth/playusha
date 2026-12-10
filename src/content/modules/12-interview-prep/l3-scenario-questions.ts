@@ -59,8 +59,8 @@ Weak answer: "I would add more machines."`,
       options: [
         {
           label: {
-            en: '"I would add more machines, so more tests run at the same time."',
-            te: '"I would add more machines, so more tests run at the same time." ani cheppadam',
+            en: '"I would add more machines, so more tests run at the same time and the run ends sooner."',
+            te: '"I would add more machines, so more tests run at the same time and the run ends sooner." ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -70,19 +70,8 @@ Weak answer: "I would add more machines."`,
         },
         {
           label: {
-            en: '"I would first look at where the 90 minutes go: the slowest tests, how many run at once, and what each test repeats. Then I would fix the biggest cost first."',
-            te: '"I would first look at where the 90 minutes go: the slowest tests, how many run at once, and what each test repeats. Then I would fix the biggest cost first." ani cheppadam',
-          },
-          correct: true,
-          feedback: {
-            en: 'This one looks before it spends. One slow test or one repeated login would change what you do next, so you want to know which it is.',
-            te: 'Idi kharchu cheyyakamunde chusthundi. Oka slow test leka oka repeat avuthunna login nuvvu taruvata em chestavo maarustundi, so edo telusukovali.',
-          },
-        },
-        {
-          label: {
-            en: '"I would delete the slowest tests, so the run is shorter."',
-            te: '"I would delete the slowest tests, so the run is shorter." ani cheppadam',
+            en: '"I would delete the slowest tests, so the run is shorter and nobody waits for them."',
+            te: '"I would delete the slowest tests, so the run is shorter and nobody waits for them." ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -92,8 +81,19 @@ Weak answer: "I would add more machines."`,
         },
         {
           label: {
-            en: '"I would turn on more workers and add retries."',
-            te: '"I would turn on more workers and add retries." ani cheppadam',
+            en: '"I would first look at where the 90 minutes go, and then fix the biggest cost first."',
+            te: '"I would first look at where the 90 minutes go, and then fix the biggest cost first." ani cheppadam',
+          },
+          correct: true,
+          feedback: {
+            en: 'This one looks before it spends. One slow test or one repeated login would change what you do next, so you want to know which it is.',
+            te: 'Idi kharchu cheyyakamunde chusthundi. Oka slow test leka oka repeat avuthunna login nuvvu taruvata em chestavo maarustundi, so edo telusukovali.',
+          },
+        },
+        {
+          label: {
+            en: '"I would turn on more workers and add retries, so the slow tests finish and pass."',
+            te: '"I would turn on more workers and add retries, so the slow tests finish and pass." ani cheppadam',
           },
           correct: false,
           feedback: {
@@ -113,8 +113,8 @@ Weak answer: "I would add more machines."`,
         },
         {
           text: {
-            en: 'The second option: look at where the 90 minutes go, then fix the biggest cost.',
-            te: 'Rendo option: 90 minutes ekkada veltunnayo chusi, taruvata pedda cost ni fix cheyyadam.',
+            en: 'Look at where the 90 minutes go first, then fix the biggest cost.',
+            te: 'Mundu 90 minutes ekkada veltunnayo chusi, taruvata pedda cost ni fix cheyyadam.',
           },
           why: {
             en: 'It is the only one that starts with evidence. The others spend money, lose tests, or add workers before they know what is slow.',

@@ -47,8 +47,8 @@ export default defineLesson({
       options: [
         {
           label: {
-            en: 'Yes, add `--ui` to the Maven command that runs the tests',
-            te: 'Avunu, tests run chese Maven command ki `--ui` add cheyyandi',
+            en: 'Yes, add `--ui` to the Maven command that runs the tests, and watch the failing test run',
+            te: 'Avunu, tests run chese Maven command ki `--ui` add chesi, aagipoyina test run avvadam chudandi',
           },
           correct: false,
           feedback: {
@@ -58,8 +58,8 @@ export default defineLesson({
         },
         {
           label: {
-            en: 'Yes, run `npx playwright test --ui` in the Java project',
-            te: 'Avunu, Java project lo `npx playwright test --ui` run cheyyandi',
+            en: 'Yes, run `npx playwright test --ui` in the Java project, and watch the failing test run',
+            te: 'Avunu, Java project lo `npx playwright test --ui` run chesi, aagipoyina test run avvadam chudandi',
           },
           correct: false,
           feedback: {
@@ -69,24 +69,24 @@ export default defineLesson({
         },
         {
           label: {
-            en: 'No UI Mode in Java. Record a trace on the CI run and open it in the Trace Viewer, which has the same action list, call log and snapshots',
-            te: 'Java lo UI Mode ledu. CI run lo trace record chesi Trace Viewer lo open cheyyandi, daanilo ade action list, call log, snapshots untayi',
-          },
-          correct: true,
-          feedback: {
-            en: 'Java has the Trace Viewer, and it shows the panels you would use in UI Mode. It also fits the problem: the test stops on CI, and a trace records what happened there. UI Mode on a laptop would run the test somewhere it may pass.',
-            te: 'Java lo Trace Viewer undi, UI Mode lo vaade panels chupistundi. Problem ki kuda saripothundi: test CI lo aagipothundi, trace akkada jarigindi record chesthundi. Laptop lo UI Mode test ni pass ayye chota run chesthundi.',
-          },
-        },
-        {
-          label: {
-            en: 'Use Codegen to replay the failing test',
-            te: 'Aagipoyina test ni replay cheyyadaniki Codegen vaadandi',
+            en: 'Use Codegen to record the failing test again, then replay it on your laptop to see it',
+            te: 'Aagipoyina test ni malli record cheyyadaniki Codegen vaadi, nee laptop lo replay chesi chudandi',
           },
           correct: false,
           feedback: {
             en: 'Almost — Codegen records what you do and writes it as code. It does not replay an existing test, and it would not show what happened on CI.',
             te: 'Daggaraki vachav — Codegen nuvvu chesindi record chesi code ga rasthundi. Unna test ni replay cheyyadu, CI lo emi jarigindo kuda chupinchadu.',
+          },
+        },
+        {
+          label: {
+            en: 'No UI Mode in Java: record a trace on the CI run and open that trace in the Trace Viewer',
+            te: 'Java lo UI Mode ledu: CI run lo trace record chesi, aa trace ni Trace Viewer lo open cheyyandi',
+          },
+          correct: true,
+          feedback: {
+            en: 'Java has the Trace Viewer, and it shows the panels you would use in UI Mode. It also fits the problem: the test stops on CI, and a trace records what happened there. UI Mode on a laptop would run the test somewhere it may pass.',
+            te: 'Java lo Trace Viewer undi, UI Mode lo vaade panels chupistundi. Problem ki kuda saripothundi: test CI lo aagipothundi, trace akkada jarigindi record chesthundi. Laptop lo UI Mode test ni pass ayye chota run chesthundi.',
           },
         },
       ],

@@ -76,8 +76,8 @@ ${checkoutRequests}`,
       options: [
         {
           label: {
-            en: 'Give the click more time with `click({ timeout: 30_000 })`',
-            te: '`click({ timeout: 30_000 })` tho click ki ekkuva time ivvu',
+            en: 'Give the click more time with `click({ timeout: 30_000 })`, so the button has time to turn on',
+            te: '`click({ timeout: 30_000 })` tho click ki ekkuva time ivvu, button on avvadaniki time dorukuthundi',
           },
           correct: false,
           feedback: {
@@ -87,19 +87,8 @@ ${checkoutRequests}`,
         },
         {
           label: {
-            en: 'Click with `{ force: true }` so it does not wait',
-            te: 'Wait cheyyakunda `{ force: true }` tho click chey',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — `force` skips the checks, so the click would go through. But a disabled button does nothing when it is clicked, and the test would stop later, at the `expect`, with the cause hidden.',
-            te: 'Daggaraki vachav — `force` checks ni skip chesthundi, so click velthundi. Kani disabled button click chesina emi cheyyadu, test tarvatha `expect` daggara aagipothundi, cause daagipothundi.',
-          },
-        },
-        {
-          label: {
-            en: 'The address check returned 500, so the button never turned on. Report that request, or fix the test setup that serves it',
-            te: 'Address check 500 ichindi, so button on avvaledu. Aa request ni report chey, leka daani serve chese test setup ni fix chey',
+            en: 'The address check returned 500, so the button never turned on: report that request',
+            te: 'Address check 500 ichindi, so button on avvaledu: aa request ni report chey',
           },
           correct: true,
           feedback: {
@@ -109,8 +98,19 @@ ${checkoutRequests}`,
         },
         {
           label: {
-            en: 'The button locator does not match, so change it',
-            te: 'Button locator match avvadam ledu, daanini marchu',
+            en: 'Click with `{ force: true }`, so it does not wait for the button to turn on',
+            te: 'Button on avvadaniki wait cheyyakunda `{ force: true }` tho click chey',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — `force` skips the checks, so the click would go through. But a disabled button does nothing when it is clicked, and the test would stop later, at the `expect`, with the cause hidden.',
+            te: 'Daggaraki vachav — `force` checks ni skip chesthundi, so click velthundi. Kani disabled button click chesina emi cheyyadu, test tarvatha `expect` daggara aagipothundi, cause daagipothundi.',
+          },
+        },
+        {
+          label: {
+            en: 'The button locator does not match the page, so change it to a better one',
+            te: 'Button locator page tho match avvadam ledu, so daanini inkoka manchi daaniki marchu',
           },
           correct: false,
           feedback: {

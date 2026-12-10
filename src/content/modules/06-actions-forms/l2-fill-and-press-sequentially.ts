@@ -106,17 +106,6 @@ test('D: fill, one key, then the suggestions', async ({ page }) => {
         },
         {
           label: {
-            en: 'Press the digits as keys: `pressSequentially(\'9876543210\')`',
-            te: 'Digits ni keys laaga press chey: `pressSequentially(\'9876543210\')`',
-          },
-          correct: true,
-          feedback: {
-            en: 'Each digit is a key press and release, so the page\'s `keyup` handler runs ten times and the field formats itself the way it does for a user.',
-            te: 'Prathi digit oka key press, release, so page `keyup` handler paduni sarlu run ayyi field user ki laage format chesukuntundi.',
-          },
-        },
-        {
-          label: {
             en: 'Keep `fill(\'9876543210\', { force: true })`',
             te: '`fill(\'9876543210\', { force: true })` alaage unchu',
           },
@@ -135,6 +124,17 @@ test('D: fill, one key, then the suggestions', async ({ page }) => {
           feedback: {
             en: 'Almost — look at the retry line in the output: every retry reads the same digits. Nothing is slow. The formatter never ran, so more time will not change what the field holds.',
             te: 'Daggaraki vachav — output lo retry line chudu: prathi retry ade digits chaduvutundi. Emi slow ga ledu. Formatter run avvaledu, so ekkuva time ichina field lo value maradu.',
+          },
+        },
+        {
+          label: {
+            en: 'Press the digits as keys: `pressSequentially(\'9876543210\')`',
+            te: 'Digits ni keys laaga press chey: `pressSequentially(\'9876543210\')`',
+          },
+          correct: true,
+          feedback: {
+            en: 'Each digit is a key press and release, so the page\'s `keyup` handler runs ten times and the field formats itself the way it does for a user.',
+            te: 'Prathi digit oka key press, release, so page `keyup` handler paduni sarlu run ayyi field user ki laage format chesukuntundi.',
           },
         },
       ],

@@ -102,6 +102,17 @@ export default defineLesson({
         },
         {
           label: {
+            en: 'Take the `expect` out of `signIn`. Each test makes its own check after the call.',
+            te: '`signIn` nunchi `expect` teesey, prathi test tana check tane chesukuntundi.',
+          },
+          correct: true,
+          feedback: {
+            en: 'The method does what the user does and nothing more, so any test can use it. The success test checks the dashboard, the refusal test checks the alert, and the locked test checks its message.',
+            te: 'Method user chese pani matrame chesthundi, so e test ayina vaadochu. Success test dashboard check chesthundi, refusal test alert, locked test tana message.',
+          },
+        },
+        {
+          label: {
             en: 'Add a third parameter, `shouldSucceed`, and run the `expect` only when it is true.',
             te: 'Moodo parameter `shouldSucceed` add chesi, adi true unnappude `expect` run chey.',
           },
@@ -120,17 +131,6 @@ export default defineLesson({
           feedback: {
             en: 'Almost — the `catch` also hides every real problem on that line, so a sign-in that breaks for another reason passes silently. A check that can never stop the test is not checking anything.',
             te: 'Daggaraki vachav — `catch` aa line lo prathi nijamaina problem ni kuda daachesthundi, so vere karanam tho break ayye sign-in silent ga pass avthundi. Test ni eppudu aapaleni check emi check cheyyadu.',
-          },
-        },
-        {
-          label: {
-            en: 'Take the `expect` out of `signIn`. Each test makes its own check after the call.',
-            te: '`signIn` nunchi `expect` teesey. Prathi test call tarvatha tana check tanu chesukuntundi.',
-          },
-          correct: true,
-          feedback: {
-            en: 'The method does what the user does and nothing more, so any test can use it. The success test checks the dashboard, the refusal test checks the alert, and the locked test checks its message.',
-            te: 'Method user chese pani matrame chesthundi, so e test ayina vaadochu. Success test dashboard check chesthundi, refusal test alert, locked test tana message.',
           },
         },
       ],

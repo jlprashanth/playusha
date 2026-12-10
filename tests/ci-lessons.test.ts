@@ -83,7 +83,7 @@ test('11.1: Team C is the only one that has all three parts', () => {
 test('11.3: the right fix regenerates and commits the lock file', () => {
   const right = chooseStep(3).options.filter((o) => o.correct);
   assert.equal(right.length, 1);
-  assert.match(right[0].label.en, /run `npm install`.*commit it and push/);
+  assert.match(right[0].label.en, /Run `npm install` on your laptop.*commit it and push/);
   assert.match(chooseStep(3).context!.code, /Invalid: lock file's @playwright\/test@1\.60\.0 does not satisfy/);
 });
 

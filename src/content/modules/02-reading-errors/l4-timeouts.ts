@@ -74,19 +74,8 @@ export default defineLesson({
       options: [
         {
           label: {
-            en: 'The teammate is right: 5 seconds was not enough for the count to update',
-            te: 'Teammate cheppindi nijame: count update avvadaniki 5 seconds saripoledu',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — look at the `14 ×` line again. Playwright read the count 14 times, and every time it said `2 items left`. A slow page would show the value changing between reads; this one never changed.',
-            te: 'Daggaraki vachav — `14 ×` line inkosari chudu. Playwright count ni 14 sarlu chadivindi, prathi sari `2 items left` eh. Page slow aithe reads madhyalo value maaruthundi; idi okkasari kuda maaraledu.',
-          },
-        },
-        {
-          label: {
-            en: 'The count was steady at `2 items left` the whole time; the expected text is one letter off, so no amount of time will help',
-            te: 'Count motham time `2 items left` daggare steady ga undi; expected text lo okka letter teda undi, so entha time ichhina help avvadu',
+            en: 'The count never changed from `2 items left`; the expected text is one letter off',
+            te: 'Count `2 items left` nunchi maaralaledu; expected text lo okka letter teda undi',
           },
           correct: true,
           feedback: {
@@ -96,8 +85,19 @@ export default defineLesson({
         },
         {
           label: {
-            en: 'The test ran out of time, so raise the test timeout instead',
-            te: 'Test ki time aipoyindi, so test timeout penchali',
+            en: 'The teammate is right: the app is slow, and 5 seconds was not enough for the count to update',
+            te: 'Teammate cheppindi nijame: app slow ga undi, count update avvadaniki 5 seconds saripoledu',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — look at the `14 ×` line again. Playwright read the count 14 times, and every time it said `2 items left`. A slow page would show the value changing between reads; this one never changed.',
+            te: 'Daggaraki vachav — `14 ×` line inkosari chudu. Playwright count ni 14 sarlu chadivindi, prathi sari `2 items left` eh. Page slow aithe reads madhyalo value maaruthundi; idi okkasari kuda maaraledu.',
+          },
+        },
+        {
+          label: {
+            en: 'The whole test ran out of time, so the test timeout is what needs raising',
+            te: 'Motham test ki time aipoyindi, so penchalsindi test timeout',
           },
           correct: false,
           feedback: {
@@ -107,8 +107,8 @@ export default defineLesson({
         },
         {
           label: {
-            en: 'The locator found nothing, so the test id is misspelled',
-            te: 'Locator emi kanipettaledu, so test id spelling teda undi',
+            en: 'The locator found nothing, so the test id in the selector is misspelled',
+            te: 'Locator emi kanipettaledu, so selector lo test id spelling teda undi',
           },
           correct: false,
           feedback: {

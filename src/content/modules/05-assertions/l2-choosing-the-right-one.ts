@@ -105,19 +105,8 @@ test('F: toHaveValue on an input', async ({ page }) => {
       options: [
         {
           label: {
-            en: 'The double-click did not start editing, so a pause before the assertion is needed',
-            te: 'Double-click edit start cheyyaledu, so assertion mundu pause kavali',
-          },
-          correct: false,
-          feedback: {
-            en: 'Almost — look at the `Received:` line. It contains `editing`, so editing did start, and the log shows the same value on every re-read. A pause would only wait before reading the same thing.',
-            te: 'Daggaraki vachav — `Received:` line chudu. Daanilo `editing` undi, so editing start ayindi, log lo prathi malli-chaduvu lo same value undi. Pause chaduvuthundi mundu wait chesthundi anthe, same vishayanni.',
-          },
-        },
-        {
-          label: {
-            en: '`toHaveClass(\'editing\')` compares the whole class attribute, which is `completed editing`; asking for one class among several is `toContainClass(\'editing\')`',
-            te: '`toHaveClass(\'editing\')` motham class attribute ni compare chesthundi, adi `completed editing`; konni lo oka class adagadam `toContainClass(\'editing\')`',
+            en: 'Switch to `toContainClass(\'editing\')`, because `toHaveClass` compares the whole class attribute',
+            te: '`toContainClass(\'editing\')` ki maarchu: `toHaveClass` motham class attribute ni compare chesthundi',
           },
           correct: true,
           feedback: {
@@ -127,8 +116,19 @@ test('F: toHaveValue on an input', async ({ page }) => {
         },
         {
           label: {
-            en: 'The class is about to change, so raise the timeout and let Playwright wait longer',
-            te: 'Class marabothundi, so timeout penchi Playwright ni ekkuva sepu wait cheyyanivvali',
+            en: 'The double-click did not start editing, so a pause before the assertion gives it time to',
+            te: 'Double-click edit start cheyyaledu, so assertion mundu pause pedithe daaniki time dorukuthundi',
+          },
+          correct: false,
+          feedback: {
+            en: 'Almost — look at the `Received:` line. It contains `editing`, so editing did start, and the log shows the same value on every re-read. A pause would only wait before reading the same thing.',
+            te: 'Daggaraki vachav — `Received:` line chudu. Daanilo `editing` undi, so editing start ayindi, log lo prathi malli-chaduvu lo same value undi. Pause chaduvuthundi mundu wait chesthundi anthe, same vishayanni.',
+          },
+        },
+        {
+          label: {
+            en: 'The class is about to change, so raise the assertion timeout and let Playwright wait longer',
+            te: 'Class marabothundi, so assertion timeout penchi Playwright ni ekkuva sepu wait cheyyanivvu',
           },
           correct: false,
           feedback: {
@@ -138,8 +138,8 @@ test('F: toHaveValue on an input', async ({ page }) => {
         },
         {
           label: {
-            en: 'Loosen it to a pattern, `toHaveClass(/edit/)`, which also matches',
-            te: 'Daanini pattern ga marchu, `toHaveClass(/edit/)`, adi kuda match avthundi',
+            en: 'Loosen it to a pattern, `toHaveClass(/edit/)`, because a pattern also matches the longer attribute',
+            te: 'Daanini pattern ga marchu, `toHaveClass(/edit/)`, endukante pattern podavaina attribute ni kuda match chesthundi',
           },
           correct: false,
           feedback: {

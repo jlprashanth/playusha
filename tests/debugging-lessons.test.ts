@@ -108,7 +108,7 @@ test('7.3: exactly one choice is correct, and it is the trace, not UI Mode', () 
   const step = chooseStep(3);
   const right = step.options.filter((o) => o.correct);
   assert.equal(right.length, 1);
-  assert.match(right[0].label.en, /Record a trace on the CI run/);
+  assert.match(right[0].label.en, /record a trace on the CI run/);
 });
 
 /* ---------- 7.4: Codegen output, rewritten ---------- */
