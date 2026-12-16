@@ -239,3 +239,32 @@ test('the listen, act, await order is taught in lesson 2 and named again in less
   assert.match(show(3), /no `await` step/i);
   assert.match(show(4), /same way as a popup/);
 });
+
+test('8.1: exact: true on the Approve button also passes', () => {
+  const card = "frameLocator('iframe[title=\"Card payment\"]')";
+  const bank = "frameLocator('iframe[title=\"Bank check\"]')";
+  assert.equal(verdict(1, `await page.${card}.${bank}.getByRole('button', { name: 'Approve', exact: true }).click();`), 'pass');
+  assert.equal(verdict(1, `const bank = page.${card}.${bank};\nawait bank.getByRole('button', { name: 'Approve', exact: true }).click();`), 'pass');
+  assert.equal(verdict(1, `await page.${card}.${bank}.getByText('Approve', { exact: true }).click();`), 'pass');
+  // one frame step is still not enough
+  assert.notEqual(verdict(1, `await page.${bank}.getByRole('button', { name: 'Approve', exact: true }).click();`), 'pass');
+});
+
+test('8.5: the handler may take the banner as a parameter and use it, and blank lines are fine', () => {
+  const withParam = (param: string, inner: string) =>
+    `await page.addLocatorHandler(page.getByRole('dialog', { name: 'Cookies' }), async ${param} => {\n${inner}\n});`;
+  assert.equal(verdict(5, withParam('(overlay)', `${manage}\n${save}`)), 'pass');
+  assert.equal(
+    verdict(5, withParam('(overlay)', "  await overlay.getByRole('button', { name: 'Manage choices' }).click();\n  await overlay.getByRole('button', { name: 'Save and close' }).click();")),
+    'pass',
+  );
+  assert.equal(verdict(5, withParam('banner', `${manage}\n  await banner.getByText('Save and close').click();`)), 'pass');
+  assert.equal(verdict(5, handler(`\n${manage}\n\n${save}\n`)), 'pass');
+  // the parameter does not excuse a missing second click
+  assert.notEqual(verdict(5, withParam('(overlay)', "  await overlay.getByRole('button', { name: 'Manage choices' }).click();")), 'pass');
+  // and an unrelated name is not the banner
+  assert.notEqual(
+    verdict(5, withParam('(overlay)', "  await other.getByRole('button', { name: 'Manage choices' }).click();\n" + save)),
+    'pass',
+  );
+});

@@ -118,3 +118,39 @@ test('5.6: the click and the look are retried together, with both timeouts', () 
   assert.match(String(verdict(6, wrap(`${click}\n  ${look()}`, ''))), /30 seconds/);
   assert.match(String(verdict(6, `await page.waitForTimeout(3000);\n${click}\n${look('')}`)), /already retried|pause/);
 });
+
+test('5.1: toContainText with the whole "Total: $45.00" also passes', () => {
+  const head =
+    "await page.getByLabel('Discount code').fill('SAVE5');\nawait page.getByRole('button', { name: 'Apply' }).click();\n";
+  const total = "await expect(page.getByTestId('total'))";
+  assert.equal(verdict(1, head + `${total}.toContainText('Total: $45.00');`), 'pass');
+  assert.equal(verdict(1, head + `${total}.toContainText(/Total: \\$45\\.00/);`), 'pass');
+  // the bare amount was already fine, and still is
+  assert.equal(verdict(1, head + `${total}.toContainText('$45.00');`), 'pass');
+  assert.equal(verdict(1, head + `${total}.toContainText('45.00');`), 'pass');
+  // the broken total is still caught
+  assert.match(String(verdict(1, head + `${total}.toContainText('Total: $50.00');`)), /broken app shows now/);
+});
+
+test('5.4: an absence check on the real id may come before OR after the Saved assertion', () => {
+  const click = "await page.getByRole('button', { name: 'Save' }).click();\n";
+  const log = "console.log(await page.locator('body').innerText());";
+  const saved = "await expect(page.getByRole('status')).toHaveText('Saved');";
+  const loading = "await expect(page.getByTestId('loading')).toBeHidden();";
+  assert.equal(verdict(4, click + saved + '\n' + loading), 'pass');
+  assert.equal(verdict(4, click + saved + '\n' + loading + '\n' + log), 'pass');
+  assert.equal(verdict(4, click + saved + '\n' + log + '\n' + loading), 'pass');
+  assert.equal(verdict(4, click + "await expect(page.getByText('Saved')).toBeVisible();\nawait expect(page.getByTestId('loading')).not.toBeVisible();"), 'pass');
+  assert.equal(verdict(4, click + loading + '\n' + saved), 'pass');
+  // the buggy answer, and an absence check alone on the old id, still fail
+  assert.match(String(verdict(4, doStep(4).buggy.code)), /Is anything on it called `spinner`/);
+  assert.match(String(verdict(4, click + "await expect(page.getByTestId('spinner')).toBeHidden();")), /Is anything on it called `spinner`/);
+});
+
+test('5.6: any look of a second or less passes, short ones included', () => {
+  const click = "await page.getByRole('button', { name: 'Refresh' }).click();";
+  const look = (ms: string) => `await expect(page.getByTestId('status')).toHaveText('Done', { timeout: ${ms} });`;
+  const wrap = (inner: string) => `await expect(async () => {\n  ${inner}\n}).toPass({ timeout: 10_000 });`;
+  for (const ms of ['50', '99', '250', '500', '1000']) assert.equal(verdict(6, wrap(`${click}\n  ${look(ms)}`)), 'pass', ms);
+  assert.match(String(verdict(6, doStep(6).buggy.code)), /already retried for the whole 5 seconds/);
+});

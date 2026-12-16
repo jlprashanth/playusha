@@ -42,8 +42,8 @@ export const practice: PracticeChallenge[] = [
         },
       ],
       success: {
-        en: 'That matched the Sign in button and nothing else. Role plus name finds a button the way a user, or a screen reader, does.',
-        te: 'Idi Sign in button ni matrame match chesindi. Role plus name user, screen reader button ni ela kanukkuntaro alaage kanukkuntundi.',
+        en: 'That matched the Sign in button and nothing else. The locator to reach for first is role plus name: it finds a button the way a user, or a screen reader, does.',
+        te: 'Idi Sign in button ni matrame match chesindi. Modata try cheyyalsina locator role plus name: user, screen reader button ni ela kanukkuntaro alaage adi kanukkuntundi.',
       },
     },
   },

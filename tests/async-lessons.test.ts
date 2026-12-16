@@ -83,3 +83,37 @@ test('4.4: exactly one choice is correct, and it names the stable check', () => 
   assert.equal(right.length, 1);
   assert.match(right[0].label.en, /stable/);
 });
+
+/* Blank lines between statements (phone keyboards, a habit of spacing code out) do not reject a correct fix. */
+test('4.1, 4.2, 4.3, 4.5: a blank line between the lines of a correct fix still passes', () => {
+  assert.equal(verdict(1, "const title = await page.title();\n\nconsole.log('Title is', title);"), 'pass');
+  assert.equal(verdict(1, "const title = page.title();\n  \nconsole.log('Title is', await title);"), 'pass');
+  const click = "page.getByRole('link', { name: 'Terms' }).click()";
+  assert.equal(
+    verdict(2, `const popupPromise = page.waitForEvent('popup');\n\nawait ${click};\n\nconst popup = await popupPromise;\n\nawait expect(popup).toHaveURL(/terms/);`),
+    'pass',
+  );
+  assert.equal(
+    verdict(2, `const [popup] = await Promise.all([page.waitForEvent('popup'), ${click}]);\n\nawait expect(popup).toHaveURL(/terms/);`),
+    'pass',
+  );
+  assert.equal(
+    verdict(2, `const [, popup] = await Promise.all([${click}, page.waitForEvent('popup')]);\n\n\nawait expect(popup).toHaveURL(/terms/);`),
+    'pass',
+  );
+  assert.equal(
+    verdict(
+      3,
+      "await page.goto('http://example.test/app');\n\nconst heading = page.getByRole('heading', { name: 'Dashboard' });\nawait expect(heading).toBeVisible();\n\nconst refresh = page.getByRole('button', { name: 'Refresh' });\n\nawait refresh.click();",
+    ),
+    'pass',
+  );
+  const search = "await page.getByRole('button', { name: 'Search' }).click();";
+  assert.equal(verdict(5, `${search}\n\nconst rows = page.getByRole('row');\n\nawait expect(rows).toHaveCount(4);`), 'pass');
+  assert.equal(verdict(5, `${search}\n\nconst rows = page.getByRole('row');\nawait expect(page.getByRole('row')).toHaveCount(4);`), 'pass');
+  assert.equal(verdict(5, `${search}\n\nawait expect(page.getByRole('row')).toHaveCount(4);`), 'pass');
+  // the bugs are still caught with blank lines around them
+  assert.match(String(verdict(1, "const title = page.title();\n\nconsole.log('Title is', title);")), /Promise \{ <pending> \}/);
+  assert.match(String(verdict(3, "page.goto('http://example.test/app');\n\nconst heading = page.getByRole('heading', { name: 'Dashboard' });\nawait expect(heading).toBeVisible();\nconst refresh = page.getByRole('button', { name: 'Refresh' });\nawait refresh.click();")), /error points at the `expect`/);
+  assert.match(String(verdict(5, `${search}\n\nconst rows = page.getByRole('row');\n\nexpect(await rows.count()).toBe(4);`)), /reads the table once/);
+});

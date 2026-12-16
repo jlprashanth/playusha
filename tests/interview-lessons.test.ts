@@ -303,3 +303,60 @@ test('the notes file sits outside the repository, so nothing private is pushed',
   assert.ok(opens.length >= 3);
   for (const c of opens) assert.equal(c, 'code $HOME\\Documents\\playwright-interview.md');
 });
+
+test('12.1: a lower-case "i", as a phone keyboard may leave it, still counts as saying what you did', () => {
+  assert.equal(
+    verdict(1, 'i work on a suite of 140 tests. it took 38 minutes and 9 were flaky. i reused the login because it ran every time. now it takes 11 minutes.'),
+    'pass',
+  );
+  assert.equal(verdict(1, 'I have 140 tests. 38 minutes down to 11, with 9 flaky ones. i did it Because logins repeated.'), 'pass');
+  // a lower-case "i" is never told to "say I"
+  assert.doesNotMatch(verdict(1, 'i have 140 tests. 38 minutes down to 11. 9 flaky.'), /with "I"/);
+  // with nobody doing the work, the pointer is still there
+  assert.match(verdict(1, 'We have 140 tests, 38 minutes down to 11, 9 flaky, because of logins.'), /with "I"/);
+});
+
+test('12.2: "old" in a plain description is not a slogan, and locators and routing count as mechanisms', () => {
+  assert.equal(
+    verdict(2, 'I moved our old Selenium suite because Playwright waits for each element before acting. The cost is no real Safari, only WebKit.'),
+    'pass',
+  );
+  for (const mechanism of [
+    'Its locators find elements by role, so I stopped writing XPath.',
+    'With getByRole I find the button the way a user does.',
+    'Strict mode stops a click that matches two buttons.',
+    'I can route the API calls and return my own data.',
+    'I intercept the network request and check what was sent.',
+  ]) {
+    assert.equal(verdict(2, `${mechanism} The cost is that the Java binding trails the TypeScript one.`), 'pass', mechanism);
+  }
+  // slogans and missing parts are still caught
+  assert.match(verdict(2, 'Playwright is modern. Its locators find elements by role. No real Safari.'), /still a slogan/);
+  assert.match(verdict(2, 'Selenium is old and Playwright is faster. It has no real Safari.'), /no mechanism/);
+});
+
+test('12.4: ruling a boast out is not a boast', () => {
+  const rest = ' I would keep Selenium for the IE mode pages, and Appium stays for the native apps.';
+  assert.equal(verdict(4, 'I would not move the whole team to Playwright.' + rest), 'pass');
+  assert.equal(verdict(4, "I wouldn't move the whole team at once." + rest), 'pass');
+  assert.equal(verdict(4, 'Playwright is not the best tool for everything here.' + rest), 'pass');
+  assert.equal(verdict(4, 'I would never replace everything in one go, and Selenium is not outdated.' + rest), 'pass');
+  // said as a claim, it is still pointed out
+  assert.match(verdict(4, 'I would move the whole team to Playwright.' + rest), /still in it/);
+  assert.match(verdict(4, 'Playwright is the best tool.' + rest), /still in it/);
+});
+
+test('12.5: getByText, getByPlaceholder and "user-facing" locators replace the XPath too', () => {
+  const xpathLine = 'Locators are getByRole first, then test ids.';
+  assert.ok(GOOD_FRAMEWORK.includes(xpathLine));
+  // the rest of the good answer must not already name a locator, or this test proves nothing
+  const without = GOOD_FRAMEWORK.replace(' ' + xpathLine, '');
+  assert.notEqual(verdict(5, without), 'pass');
+  for (const replacement of [
+    'Locators use getByText for what the user reads.',
+    'Locators use getByPlaceholder on the search box.',
+    'I use user-facing locators first.',
+  ]) {
+    assert.equal(verdict(5, without + ' ' + replacement), 'pass', replacement);
+  }
+});

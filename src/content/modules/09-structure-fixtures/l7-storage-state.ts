@@ -9,6 +9,9 @@ import {
 } from './specs';
 import { authNoDependency, authPassed, authTooEarly } from './real-output';
 
+/** The rest of one statement: characters on its line, and lines a formatter wraps it onto (not a new statement). */
+const STATEMENT = String.raw`(?:[^\n]|\n(?!await\b|const\b|let\b|\}))*`;
+
 export default defineLesson({
   loop: [
     /* 1. Show */
@@ -89,8 +92,13 @@ public void signIn() {
       buggy: { lang: 'ts', filename: 'auth-tests/auth.setup.ts', code: authSetupTooEarly },
       check: {
         accept: [
-          /^(?=[\s\S]*\.click\(\))(?=[\s\S]*await expect\((?=[^\n]*Welcome back)[^\n]*\)\.to(?:BeVisible|HaveText|ContainText)\([\s\S]*\.storageState\()(?![\s\S]*waitForTimeout)[\s\S]+$/,
-          /^(?=[\s\S]*\.click\(\))(?=[\s\S]*getBy\w+\([^\n]*Welcome back[^\n]*\)\.waitFor\([\s\S]*\.storageState\()(?![\s\S]*waitForTimeout)[\s\S]+$/,
+          // `S` is one statement: its first line, and any continuation lines a formatter wraps it onto.
+          new RegExp(
+            String.raw`^(?=[\s\S]*\.click\(\))(?=[\s\S]*await expect\((?=S*Welcome back)S*\)\n?\.to(?:BeVisible|HaveText|ContainText)\([\s\S]*\.storageState\()(?![\s\S]*waitForTimeout)[\s\S]+$`.replace(/S\*/g, STATEMENT),
+          ),
+          new RegExp(
+            String.raw`^(?=[\s\S]*\.click\(\))(?=[\s\S]*(?:getBy\w+|locator)\(S*Welcome backS*\)\n?\.waitFor\([\s\S]*\.storageState\()(?![\s\S]*waitForTimeout)[\s\S]+$`.replace(/S\*/g, STATEMENT),
+          ),
         ],
         almost: [
           {

@@ -272,3 +272,12 @@ test('lesson 5 opens with the situation, names the shape change, and explains th
   assert.match(fixture, /base\.extend<\{\}, \{ apiToken: string \}>/);
   assert.match(fixture, /first slot lists test-scoped[\s\S]*second lists worker-scoped[\s\S]*\{\} means none/);
 });
+
+test('9.7: the heading check still passes when a formatter wraps it over several lines', () => {
+  assert.equal(verdict(7, setupFile(`  await expect(page.getByRole('heading')).toHaveText(\n    'Welcome back'\n  );\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await expect(\n    page.getByRole('heading', { name: 'Welcome back' })\n  ).toBeVisible();\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await page\n    .getByRole('heading', { name: 'Welcome back' })\n    .waitFor();\n${save}`)), 'pass');
+  assert.equal(verdict(7, setupFile(`  await page.locator('h1', { hasText: 'Welcome back' }).waitFor();\n${save}`)), 'pass');
+  // the wrapped check after the save is still the wrong order
+  assert.match(String(verdict(7, setupFile(`${save}\n  await expect(page.getByRole('heading')).toHaveText(\n    'Welcome back'\n  );`))), /look at the order/);
+});

@@ -77,8 +77,8 @@ export default defineLesson({
         },
       ],
       success: {
-        en: 'That is the one checkbox, found through the row that has the customer\'s name. When the thing you want does not say who it belongs to, the container usually does.',
-        te: 'Idi aa okka checkbox, customer peru unna row dwara dorikindi. Neeku kaavalsina daaniki adi evarido cheppanappudu, container sadharanamga cheptundi.',
+        en: 'That is the one checkbox. The habit worth keeping is to reach it through the row that has the customer\'s name. When the thing you want does not say who it belongs to, the container usually does.',
+        te: 'Idi aa okka checkbox. Gurthu pettukovalsina alavatu: customer peru unna row dwara daaniki cheradam. Neeku kaavalsina daaniki adi evarido cheppanappudu, container sadharanamga cheptundi.',
       },
       alsoWorks: [
         "page.getByRole('row').filter({ hasText: 'Sana Shaikh' }).getByRole('checkbox')",
