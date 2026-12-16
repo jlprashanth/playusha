@@ -206,3 +206,20 @@ test('every run command in a real task points at the module\'s own config', () =
       if (step.command?.startsWith('npx playwright test'))
         assert.match(step.command, /--config=playwright\.pom\.config\.ts/, `lesson ${n}: ${step.command}`);
 });
+
+test('10.3: a part of the accessible name, such as Open and Shipped, also passes', () => {
+  assert.equal(verdict(3, wiring("page.getByRole('table', { name: 'Open' })", "page.getByRole('table', { name: 'Shipped' })")), 'pass');
+  assert.equal(verdict(3, wiring("page.getByRole('table', { name: 'open' })", "page.getByRole('table', { name: 'shipped orders' })")), 'pass');
+  assert.equal(verdict(3, wiring("page.getByLabel('Open')", "page.getByLabel('Shipped')")), 'pass');
+  // the two grids crossed over, or one left on every table, are still caught
+  assert.notEqual(verdict(3, wiring("page.getByRole('table', { name: 'Shipped' })", "page.getByRole('table', { name: 'Open' })")), 'pass');
+  assert.match(verdict(3, wiring("page.getByRole('table', { name: 'Open' })", "page.getByRole('table')")), /the other still points at every table/);
+});
+
+test('10.5: order renamed so the unused parameter is marked, as in { page, order: _order }, also passes', () => {
+  assert.equal(verdict(5, fixture('async ({ page, order: _order }, use)', `${build}\n${goto}\n${use}`)), 'pass');
+  assert.equal(verdict(5, fixture('async ({ order: _order, page }, use)', `${build}\n${goto}\n${use}`)), 'pass');
+  assert.equal(verdict(5, fixture('async ({ page, order:_ }, use)', `${build}\n${goto}\n${use}`)), 'pass');
+  // leaving order out is still pointed out
+  assert.match(verdict(5, fixture('async ({ page }, use)', `${build}\n${goto}\n${use}`)), /nothing here asks for `order`/);
+});

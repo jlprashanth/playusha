@@ -77,7 +77,7 @@ jobs:
       answerLang: 'bash',
       placeholder: '- run: …',
       check: {
-        accept: [/^(- )?(run: )?npx playwright install (--with-deps firefox|firefox --with-deps)$/],
+        accept: [/^(?:(?:- )?name: [^\n]*\n+)?(- )?(run: )?npx playwright install (--with-deps firefox|firefox --with-deps)$/],
         almost: [
           {
             when: /install-deps/,

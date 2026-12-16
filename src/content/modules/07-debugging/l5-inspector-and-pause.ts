@@ -73,7 +73,7 @@ await expect(page.getByRole('status')).toHaveText('Total: 36');`,
       },
       check: {
         accept: [
-          /^(?=[\s\S]*setContent\()(?=[\s\S]*if \(process\.env\.DEBUG_BASKET(?: === '1')?\) (?:await page\.pause\(\)|\{\s*await page\.pause\(\)\s*\}))(?=[\s\S]*setContent\([\s\S]*DEBUG_BASKET[\s\S]*Apply code[^\n]*\.click\(\))(?![\s\S]*(?:^|\n)await page\.pause\(\)(?!\n\}))[\s\S]+$/,
+          /^(?=[\s\S]*setContent\()(?=[\s\S]*if \(process\.env\.DEBUG_BASKET(?: === '1')?\) (?:await page\.pause\(\)|\{\s*await page\.pause\(\);?\s*\}))(?=[\s\S]*setContent\([\s\S]*DEBUG_BASKET[\s\S]*Apply code[^\n]*\.click\(\))(?![\s\S]*(?:^|\n)await page\.pause\(\)(?!\n\}))[\s\S]+$/,
         ],
         almost: [
           {

@@ -91,7 +91,7 @@ await page.getByLabel('Shipping').selectOption({ label: 'express (2 days)' });  
       placeholder: "await page.getByLabel('Plan')…",
       check: {
         accept: [
-          /^await page\.(?:getByLabel\('Plan'(?:, \{ exact: true \})?\)|locator\('select'\))\.selectOption\((?:'Pro \(annual\)'|'pro-y'|\{ ?label: ?'Pro \(annual\)' ?\}|\{ ?value: ?'pro-y' ?\}|\{ ?index: ?2 ?\})\)(?:\nawait expect\(page\.getByTestId\('price'\)\)\.toHaveText\('\$120 a year'\))?$/,
+          /^await page\.(?:getByLabel\('Plan'(?:, \{ exact: true \})?\)|getByRole\('combobox', \{ name: 'Plan'(?:, exact: true)? \}\)|locator\('select'\))\.selectOption\((?:'Pro \(annual\)'|'pro-y'|\{ ?label: ?'Pro \(annual\)' ?\}|\{ ?value: ?'pro-y' ?\}|\{ ?index: ?2 ?\})\)(?:\nawait expect\(page\.getByTestId\('price'\)\)\.toHaveText\('\$120 a year'\))?$/,
         ],
         almost: [
           {

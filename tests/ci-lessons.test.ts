@@ -363,3 +363,36 @@ test('every PowerShell command with a tag quotes it, because a bare @name is a v
     for (const step of realTask(n).steps)
       if (step.command) assert.doesNotMatch(step.command, /(?<!")@smoke(?!")/, `lesson ${n}: ${step.command}`);
 });
+
+test('11.2: a step name on the line before run: also passes', () => {
+  assert.equal(verdict(2, '- name: Install Firefox\n  run: npx playwright install --with-deps firefox'), 'pass');
+  assert.equal(verdict(2, '- name: Install Firefox and its libraries\n  run: npx playwright install firefox --with-deps'), 'pass');
+  assert.equal(verdict(2, 'name: Install Firefox\nrun: npx playwright install --with-deps firefox'), 'pass');
+  // a name does not excuse the missing libraries
+  assert.match(verdict(2, '- name: Install Firefox\n  run: npx playwright install firefox'), /also needs the libraries/);
+});
+
+test('11.4: trailing # comments, as the Show step writes them, also pass', () => {
+  const commented = [
+    '- uses: actions/upload-artifact@v7    # the upload action',
+    '  if: ${{ !cancelled() }}      # run after a red step too',
+    '  with:',
+    '    name: traces     # the name shown on the run page',
+    '    path: test-results/    # the folder to upload',
+    '    retention-days: 7          # GitHub deletes it after a week',
+  ].join('\n');
+  assert.equal(verdict(4, commented), 'pass');
+  assert.equal(verdict(4, traces({ ifLine: 'if: always() # even when red', days: "'7' # a week" })), 'pass');
+  // a comment does not make the wrong folder right
+  assert.match(verdict(4, commented.replace('path: test-results/', 'path: playwright-report/')), /look at `path`/);
+});
+
+test('11.5: forbidOnly as a ternary, and Boolean(process.env.CI), also pass', () => {
+  const buggy = (doStep(5) as DoFix).buggy.code;
+  const fixed = buggy.replace('forbidOnly: !inCI', 'forbidOnly: inCI').replace('retries: inCI ? 0 : 2', 'retries: inCI ? 2 : 0');
+  assert.equal(verdict(5, fixed.replace('forbidOnly: inCI', 'forbidOnly: inCI ? true : false')), 'pass');
+  assert.equal(verdict(5, fixed.replace('forbidOnly: inCI', 'forbidOnly: Boolean(process.env.CI)')), 'pass');
+  assert.equal(verdict(5, fixed.replace('retries: inCI ? 2 : 0', 'retries: Boolean(process.env.CI) ? 2 : 0')), 'pass');
+  // the inverted ternary is still the bug
+  assert.notEqual(verdict(5, fixed.replace('forbidOnly: inCI', 'forbidOnly: inCI ? false : true')), 'pass');
+});

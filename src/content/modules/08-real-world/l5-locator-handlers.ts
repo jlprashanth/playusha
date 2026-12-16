@@ -108,7 +108,9 @@ test('C: a handler', async ({ page }) => {
       },
       check: {
         accept: [
-          /^await page\.addLocatorHandler\(page\.getByRole\('dialog', \{ name: 'Cookies' \}\), async \(\) => \{\nawait page\.getByRole\('button', \{ name: 'Manage choices' \}\)\.click\(\)\nawait page\.(?:getByRole\('button', \{ name: 'Save and close' \}\)|getByText\('Save and close'\))\.click\(\)\n\}(?:, \{ times: \d+ \})?\)$/,
+          /^await page\.addLocatorHandler\(page\.getByRole\('dialog', \{ name: 'Cookies' \}\), async \(\) => \{\n+await page\.getByRole\('button', \{ name: 'Manage choices' \}\)\.click\(\)\n+await page\.(?:getByRole\('button', \{ name: 'Save and close' \}\)|getByText\('Save and close'\))\.click\(\)\n+\}(?:, \{ times: \d+ \})?\)$/,
+          // The handler is also handed the banner's locator: `async (banner) =>`, used for one or both clicks.
+          /^await page\.addLocatorHandler\(page\.getByRole\('dialog', \{ name: 'Cookies' \}\), async (?:\((\w+)\)|(\w+)) => \{\n+await (?:page|\1\2)\.getByRole\('button', \{ name: 'Manage choices' \}\)\.click\(\)\n+await (?:page|\1\2)\.(?:getByRole\('button', \{ name: 'Save and close' \}\)|getByText\('Save and close'\))\.click\(\)\n+\}(?:, \{ times: \d+ \})?\)$/,
         ],
         almost: [
           {

@@ -108,7 +108,7 @@ test('the new order is in the open grid', async ({ ordersPage, order }) => {
       placeholder: 'ordersPage: async ({ page }, use) => {',
       check: {
         accept: [
-          /^ordersPage: ?async \(\{ ?(?:page, ?order|order, ?page) ?\}, ?use\) ?=> ?\{(?=[\s\S]*(?:const|let) (\w+) = new OrdersPage\(page\))[\s\S]*?await \1\.goto\(\)[\s\S]*?await use\(\1\)[\s\S]*\},?$/,
+          /^ordersPage: ?async \(\{ ?(?:page, ?order(?:: ?\w+)?|order(?:: ?\w+)?, ?page) ?\}, ?use\) ?=> ?\{(?=[\s\S]*(?:const|let) (\w+) = new OrdersPage\(page\))[\s\S]*?await \1\.goto\(\)[\s\S]*?await use\(\1\)[\s\S]*\},?$/,
         ],
         almost: [
           {

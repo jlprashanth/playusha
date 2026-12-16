@@ -79,8 +79,8 @@ await page.getByTestId('checkout-submit').click();               // data-testid=
         },
       ],
       success: {
-        en: 'That is the tick box for #1044. Its name lives in an `aria-label`, so the label method reached it and plain text could not.',
-        te: 'Idi #1044 tick box. Daani name `aria-label` lo undi, so label method daanini cherukundi, plain text cherukoledu.',
+        en: 'That is the tick box for #1044. Its name lives in an `aria-label`, not in the page text, so `getByText` cannot reach it. The way to reach for first is that name itself, with `getByLabel` or `getByRole`.',
+        te: 'Idi #1044 tick box. Daani name `aria-label` lo undi, page text lo kaadu, so `getByText` daanini cherukoledu. Modata try cheyyalsindi aa name ne, `getByLabel` leka `getByRole` tho.',
       },
       alsoWorks: [
         "page.getByLabel('1044')",

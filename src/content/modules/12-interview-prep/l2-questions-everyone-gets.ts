@@ -2,12 +2,13 @@ import { defineLesson } from '../../curriculum';
 import { notesLesson2, weakWhy } from './specs';
 
 /** What a "mechanism" sounds like: something Playwright does that you have seen. */
-const MECHANISM = 'auto-?wait|actionab|waits? (?:for|until)|trace|browser contexts?|isolat|parallel|fixtures?';
+const MECHANISM =
+  'auto-?wait|actionab|waits? (?:for|until)|trace|browser contexts?|isolat|parallel|fixtures?|locator|getByRole|strict mode|route|intercept';
 /** A named cost: something Selenium has, or something Playwright does not. */
 const COST =
   'Safari|WebKit|Java|Grid|Internet Explorer|\\bIE\\b|real devices?|mobile|Appium|languages?|ecosystem|mature|existing|legacy|lags?|trails?|bundled';
 /** Words that make it a slogan. */
-const SLOGAN = '\\b(?:modern|outdated|obsolete|dead|trending|everyone|everybody|old)\\b';
+const SLOGAN = '\\b(?:modern|outdated|obsolete|dead|trending|everyone|everybody)\\b';
 
 export default defineLesson({
   loop: [
@@ -79,8 +80,8 @@ Candidate:    "It is modern and faster, and everyone is moving to it."`,
           {
             when: new RegExp(SLOGAN, 'i'),
             say: {
-              en: 'Almost — one of the words is still a slogan: "modern", "old", "everyone". Swap it for what Playwright actually does.',
-              te: 'Daggaraki vachav — oka maata inka slogan laage undi: "modern", "old", "everyone". Daani badulu Playwright asalu em chesthundo cheppu.',
+              en: 'Almost — one of the words is still a slogan: "modern", "outdated", "everyone". Swap it for what Playwright actually does.',
+              te: 'Daggaraki vachav — oka maata inka slogan laage undi: "modern", "outdated", "everyone". Daani badulu Playwright asalu em chesthundo cheppu.',
             },
           },
           {

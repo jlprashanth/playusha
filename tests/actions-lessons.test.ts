@@ -151,3 +151,11 @@ test('6.8: the click goes between the promise and its await', () => {
     /comes too late to hear the event/,
   );
 });
+
+test('6.4: the select found by its role, combobox, also passes', () => {
+  assert.equal(verdict(4, "await page.getByRole('combobox', { name: 'Plan' }).selectOption('pro-y');"), 'pass');
+  assert.equal(verdict(4, "await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'Pro (annual)' });"), 'pass');
+  assert.equal(verdict(4, "await page.getByRole('combobox', { name: 'Plan', exact: true }).selectOption('Pro (annual)');"), 'pass');
+  // the wrong option is still caught, whichever locator finds the select
+  assert.match(String(verdict(4, "await page.getByRole('combobox', { name: 'Plan' }).selectOption('Pro');")), /start of two labels/);
+});

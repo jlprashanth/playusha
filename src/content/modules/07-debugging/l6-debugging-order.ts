@@ -65,7 +65,7 @@ export default defineLesson({
       answerLang: 'ts',
       placeholder: '…: 5000,',
       check: {
-        accept: [/\bactionTimeout: (?:(?:[1-9]|1\d|2\d)_?\d{3}|(?:[1-9]|1\d|2\d) \* 1000)\b/],
+        accept: [/\bactionTimeout: ?(?:(?:[1-9]|1\d|2\d)_?\d{3}|[1-9]\d{2}|(?:[1-9]|1\d|2\d) ?\* ?1000)\b/],
         almost: [
           {
             when: /actionTimeout: ?(?:0\b|[3-9]\d_?\d{3}|\d{6,})/,
