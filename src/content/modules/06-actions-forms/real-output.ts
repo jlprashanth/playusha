@@ -343,7 +343,7 @@ Call log:
   39 | });
     at C:\\Users\\you\\playwright-practice\\tests\\select-task.spec.ts:38:53`;
 
-/** dropdown.spec.ts: selectOption on the trigger of a custom dropdown. */
+/** dropdown-task.spec.ts, test A: selectOption on the trigger of a custom dropdown. */
 export const buttonIsNotSelect = `Error: locator.selectOption: Error: Element is not a <select> element
 Call log:
   - waiting for getByRole('button', { name: 'Status' })
@@ -352,13 +352,14 @@ Call log:
     - waiting for element to be visible and enabled
 
 
-  43 | test('filter by status', async ({ page }) => {
+  43 | test('A: selectOption on a custom dropdown', async ({ page }) => {
   44 |   await page.setContent(ordersPage);
 > 45 |   await page.getByRole('button', { name: 'Status' }).selectOption('Shipped');
      |                                                      ^
   46 |   await expect(page.getByRole('row')).toHaveCount(3);
   47 | });
-    at C:\\Users\\you\\playwright-practice\\tests\\dropdown.spec.ts:45:54`;
+  48 |
+    at C:\\Users\\you\\playwright-practice\\tests\\dropdown-task.spec.ts:45:54`;
 
 /** dropdown-task.spec.ts, test B: the option looked up by text, after the list is open, on a page where the table says the same words. */
 export const optionIsNotUnique = `Error: locator.click: Error: strict mode violation: getByText('Shipped') resolved to 3 elements:

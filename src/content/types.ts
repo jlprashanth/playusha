@@ -73,11 +73,11 @@ export interface CodeSnippet {
 }
 
 /* ------------------------------------------------------------------ */
-/* 1. Show: one concept, 3–4 sentences maximum.                        */
+/* 1. Show: one concept, 7 sentences maximum.                          */
 /* ------------------------------------------------------------------ */
 export interface ShowStep {
   kind: 'show';
-  /** 3–4 sentences, no more (the content checker enforces this). */
+  /** At most 7 sentences of at most 30 words each (the content checker enforces both). */
   body: Bi;
   code?: CodeSnippet;
   /** Optional side-by-side: what she knows from Selenium and the Playwright way. */

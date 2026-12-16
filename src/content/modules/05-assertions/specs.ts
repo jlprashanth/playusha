@@ -222,7 +222,7 @@ test('4: one text missing from the list', async ({ page }) => {
   await expect(page.getByRole('listitem')).toHaveText(['Pay rent', 'Call Anu']);
 });
 
-test('5: the wrong count', async ({ page }) => {
+test('5: a count that does not match', async ({ page }) => {
   await page.setContent(tasksPage);
   await expect(page.getByRole('listitem')).toHaveCount(2);
 });`;
