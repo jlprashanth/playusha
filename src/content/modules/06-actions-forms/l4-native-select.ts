@@ -207,8 +207,8 @@ await page.getByLabel('Shipping').selectOption({ label: 'express (2 days)' });  
         },
         {
           text: {
-            en: 'In the second test, replace `[\'s\', \'l\']` with the labels, `[\'Small\', \'Large\']`, and make the assertion match. Run again: strings are compared with values and labels.',
-            te: 'Rendo test lo `[\'s\', \'l\']` ni labels tho, `[\'Small\', \'Large\']`, marchi assertion ni daaniki tagga marchu. Malli run cheyyi: strings values tho, labels tho compare avthayi.',
+            en: 'In the second test, change only the `selectOption(...)` call: replace its `[\'s\', \'l\']` with the labels, `[\'Small\', \'Large\']`. Leave `toHaveValues([\'s\', \'l\'])` as it is, because it always compares each option\'s `value`, never its label. Run again: `selectOption()` compares strings with values and labels.',
+            te: 'Rendo test lo `selectOption(...)` call ni matrame marchu: daani `[\'s\', \'l\']` ni labels tho, `[\'Small\', \'Large\']`, replace chey. `toHaveValues([\'s\', \'l\'])` ni alaage vadileyi, endukante adi eppudu prathi option `value` tho ne compare chesthundi, label tho kaadu. Malli run cheyyi: `selectOption()` strings ni values tho, labels tho compare chesthundi.',
           },
           command: 'npx playwright test select-task.spec.ts --project=chromium',
         },

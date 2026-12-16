@@ -272,7 +272,7 @@ export class DashboardPage {
             te: '`pom-tests` lo `signin.spec.ts` create chesi, idi paste chesi run cheyyi. Test lo locators levu.',
           },
           code: { lang: 'ts', filename: 'pom-tests/signin.spec.ts', code: signInSpec },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test signin.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
         {
           text: {
@@ -286,7 +286,7 @@ export class DashboardPage {
             en: 'Now the shop renames its button. In `shop-server.mjs`, change `<button id="go">Sign in</button>` to `<button id="go">Log in</button>`. Before you run, decide how many of your files need a fix, and which. Then run it.',
             te: 'Ippudu shop tana button peru maarchindi. `shop-server.mjs` lo `<button id="go">Sign in</button>` ni `<button id="go">Log in</button>` ga maarchu. Run cheyyakamundu, nee files lo enni ki fix kavali, ye avi decide chesuko. Tarvatha run cheyyi.',
           },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test signin.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
         {
           text: {
@@ -300,12 +300,19 @@ export class DashboardPage {
             en: 'In `pages.ts`, change `name: \'Sign in\'` to `name: \'Log in\'`, and nothing else. Run again.',
             te: '`pages.ts` lo `name: \'Sign in\'` ni `name: \'Log in\'` ga maarchu, inkemi maarchaku. Malli run cheyyi.',
           },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test signin.spec.ts --config=playwright.pom.config.ts --reporter=list',
+        },
+        {
+          text: {
+            en: 'Now put both back, because the next lessons expect `Sign in`. In `shop-server.mjs` and in `pages.ts`, change `Log in` back to `Sign in`. Run again.',
+            te: 'Ippudu rendu malli maarchu, endukante next lessons `Sign in` ne expect chesthayi. `shop-server.mjs` lo, `pages.ts` lo `Log in` ni malli `Sign in` ga maarchu. Malli run cheyyi.',
+          },
+          command: 'npx playwright test signin.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
       ],
       expect: {
-        en: 'First run: `1 passed`. After the rename: `1 failed` with `waiting for getByRole(\'button\', { name: \'Sign in\' })`, pointing at the `click` in `LoginPage.signIn`. After the one-line change in `pages.ts`: `1 passed`. The test file did not change.',
-        te: 'First run: `1 passed`. Rename tarvatha: `1 failed`, `waiting for getByRole(\'button\', { name: \'Sign in\' })` tho, `LoginPage.signIn` lo `click` ni chupisthundi. `pages.ts` lo oka line maarpu tarvatha: `1 passed`. Test file maaraledu.',
+        en: 'First run: `1 passed`. After the rename: `1 failed` with `waiting for getByRole(\'button\', { name: \'Sign in\' })`, pointing at the `click` in `LoginPage.signIn`. After the one-line change in `pages.ts`: `1 passed`. The test file did not change. After putting both back: `1 passed` again.',
+        te: 'First run: `1 passed`. Rename tarvatha: `1 failed`, `waiting for getByRole(\'button\', { name: \'Sign in\' })` tho, `LoginPage.signIn` lo `click` ni chupisthundi. `pages.ts` lo oka line maarpu tarvatha: `1 passed`. Test file maaraledu. Rendu malli maarchaka: malli `1 passed`.',
       },
       ifStuck: [
         {

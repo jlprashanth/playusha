@@ -238,7 +238,7 @@ export class Modal {
             te: '`pom-tests` lo `orders.spec.ts` create chesi, idi paste chesi run cheyyi. Moodo test API dwara tana sontha order create chesi, dialog dwara malli delete chesthundi.',
           },
           code: { lang: 'ts', filename: 'pom-tests/orders.spec.ts', code: ordersSpec },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test orders.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
         {
           text: {
@@ -252,7 +252,7 @@ export class Modal {
             en: 'Now rename the nav. In `shop-server.mjs`, change `aria-label="Main"` to `aria-label="Primary"`. Before you run, decide which tests stop, and how many of your own files need a fix. Then run it.',
             te: 'Ippudu nav peru maarchu. `shop-server.mjs` lo `aria-label="Main"` ni `aria-label="Primary"` ga maarchu. Run cheyyakamundu, ye tests aagipothayo, nee files lo enniti ki fix kavalo decide chesuko. Tarvatha run cheyyi.',
           },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test orders.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
         {
           text: {
@@ -266,7 +266,7 @@ export class Modal {
             en: 'In `components.ts`, change `name: \'Main\'` to `name: \'Primary\'`, and nothing else. Run again.',
             te: '`components.ts` lo `name: \'Main\'` ni `name: \'Primary\'` ga maarchu, inkemi maarchaku. Malli run cheyyi.',
           },
-          command: 'npx playwright test --config=playwright.pom.config.ts --reporter=list',
+          command: 'npx playwright test orders.spec.ts --config=playwright.pom.config.ts --reporter=list',
         },
       ],
       expect: {
