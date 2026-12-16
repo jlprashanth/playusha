@@ -55,7 +55,7 @@ jobs:
       },
       reveal: {
         en: '**Operating system libraries are missing.** Chromium is a large program. It needs files such as `libnss3` and `libasound` from the operating system. `npx playwright install` downloads the browser, but not those libraries.\n\n**The change is `--with-deps`.** It also installs the libraries with `apt`, the Linux package manager, using `sudo`. That is why it belongs in CI, where the machine is yours for one run.\n\nA machine without those libraries, such as a plain Ubuntu container, shows this box. You may also meet the raw form: `error while loading shared libraries: libnss3.so: cannot open shared object file`.',
-        te: '**Operating system libraries ledu.** Chromium oka pedda program. Daaniki operating system nunchi `libnss3`, `libasound` laanti files kavali. `npx playwright install` browser ni download chesthundi, kani aa libraries ni kaadu.\n\n**Maarpu `--with-deps`.** Adi `sudo` tho, Linux package manager ayina `apt` dwara aa libraries ni kuda install chesthundi. Anduke adi CI ki saripothundi, akkada machine oka run ki nee ide.\n\nAa libraries lenti machine lo, plain Ubuntu container laanti daanilo, ee box kanipisthundi. Raw form kuda kanipinchavachu: `error while loading shared libraries: libnss3.so: cannot open shared object file`.',
+        te: '**Operating system libraries ledu.** Chromium oka pedda program. Daaniki operating system nunchi `libnss3`, `libasound` laanti files kavali. `npx playwright install` browser ni download chesthundi, kani aa libraries ni kaadu.\n\n**Maarpu `--with-deps`.** Adi `sudo` tho, Linux package manager ayina `apt` dwara aa libraries ni kuda install chesthundi. Anduke adi CI ki saripothundi, akkada machine oka run ki nee ide.\n\nAa libraries leni machine lo, plain Ubuntu container laanti daanilo, ee box kanipisthundi. Raw form kuda kanipinchavachu: `error while loading shared libraries: libnss3.so: cannot open shared object file`.',
       },
     },
 
@@ -172,7 +172,7 @@ jobs:
       kind: 'realTask',
       intro: {
         en: 'Add the workflow to `ci-practice` and watch your first run. Then take the install line out on purpose, and see what a runner without browsers prints.',
-        te: '`ci-practice` ki workflow add chesi, nee modati run chudu. Tarvatha install line ni kavalane teesi, browsers lenti runner emi print chesthundo chudu.',
+        te: '`ci-practice` ki workflow add chesi, nee modati run chudu. Tarvatha install line ni kavalane teesi, browsers leni runner emi print chesthundo chudu.',
       },
       steps: [
         {
@@ -212,7 +212,7 @@ jobs:
         {
           text: {
             en: 'Open the new run. The test step turns red. The message is the one shown here, from a laptop with no browsers. On the runner, the path starts with `/home/runner/.cache/ms-playwright/`.',
-            te: 'Kotha run open chey. Test step red avthundi. Message ikkada chupinchina daaniti laage, browsers lenti laptop nunchi. Runner lo path `/home/runner/.cache/ms-playwright/` tho start avthundi.',
+            te: 'Kotha run open chey. Test step red avthundi. Message ikkada chupinchina daaniti laage, browsers leni laptop nunchi. Runner lo path `/home/runner/.cache/ms-playwright/` tho start avthundi.',
           },
           code: { lang: 'text', code: noBrowsersResult },
         },

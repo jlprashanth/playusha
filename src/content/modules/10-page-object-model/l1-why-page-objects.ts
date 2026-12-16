@@ -60,7 +60,7 @@ await page.getByRole('button', { name: 'Sign in' }).click();
       kind: 'predict',
       question: {
         en: 'This test builds two locators while the page is still blank. One is for a heading that exists after `goto`. The other is for a button that exists on no page at all. **Which lines print, and where does the test stop?** Does anything throw while the locators are built?',
-        te: 'Ee test page inka blank ga unnappude rendu locators build chesthundi. Okati `goto` tarvatha untey heading kosam. Inkokati asalu e page lo lenti button kosam. **Ye lines print avthayi, test ekkada aagipothundi?** Locators build ayye time lo emaina throw avthunda?',
+        te: 'Ee test page inka blank ga unnappude rendu locators build chesthundi. Okati `goto` tarvatha untey heading kosam. Inkokati asalu e page lo leni button kosam. **Ye lines print avthayi, test ekkada aagipothundi?** Locators build ayye time lo emaina throw avthunda?',
       },
       code: { lang: 'ts', filename: 'pom-tests/lazy.spec.ts', code: lazySpec },
       nudge: {
@@ -69,7 +69,7 @@ await page.getByRole('button', { name: 'Sign in' }).click();
       },
       reveal: {
         en: '**Both lines print:** `both locators built` and `heading found`. Nothing throws while the locators are built, even on a blank page, and even for a button that exists nowhere.\n\nThe test stops at `exportButton.click()` with `TimeoutError: locator.click: Timeout 3000ms exceeded`, and the call log says `waiting for getByRole(\'button\', { name: \'Export\' })`. That 3 seconds is the `actionTimeout` this lesson\'s config sets.\n\nA locator stores a recipe. The page is searched when an action or an assertion uses it, and again on every use. So the heading locator, built before the page existed, worked after `goto`.',
-        te: '**Rendu lines print avthayi:** `both locators built`, `heading found`. Locators build ayye time lo emi throw avvadu, blank page lo kuda, asalu ekkada lenti button ki kuda.\n\nTest `exportButton.click()` daggara `TimeoutError: locator.click: Timeout 3000ms exceeded` tho aagipothundi, call log lo `waiting for getByRole(\'button\', { name: \'Export\' })` untundi. Aa 3 seconds ee lesson config lo petti `actionTimeout`.\n\nLocator oka recipe ni store chesthundi. Action leka assertion vaadinappude page search avthundi, prathi saari malli. So page leni appudu build chesina heading locator, `goto` tarvatha pani chesindi.',
+        te: '**Rendu lines print avthayi:** `both locators built`, `heading found`. Locators build ayye time lo emi throw avvadu, blank page lo kuda, asalu ekkada leni button ki kuda.\n\nTest `exportButton.click()` daggara `TimeoutError: locator.click: Timeout 3000ms exceeded` tho aagipothundi, call log lo `waiting for getByRole(\'button\', { name: \'Export\' })` untundi. Aa 3 seconds ee lesson config lo petti `actionTimeout`.\n\nLocator oka recipe ni store chesthundi. Action leka assertion vaadinappude page search avthundi, prathi saari malli. So page leni appudu build chesina heading locator, `goto` tarvatha pani chesindi.',
       },
     },
 

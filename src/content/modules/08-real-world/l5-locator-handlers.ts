@@ -141,7 +141,7 @@ test('C: a handler', async ({ page }) => {
       hints: [
         {
           en: 'Read the last lines of the log. Did the handler run? And what is Playwright waiting for after it has finished?',
-          te: 'Log chivari lines chadivu. Handler run ayyinda? Mugisaka Playwright daani kosam wait chesthundi?',
+          te: 'Log chivari lines chadhuvu. Handler run ayyinda? Mugisaka Playwright daani kosam wait chesthundi?',
         },
         {
           en: 'The log says the handler finished and Playwright is waiting for the banner to be hidden, and it keeps finding it visible. After **Manage choices**, the banner is still on screen with its second panel. The handler has to do one more thing.',

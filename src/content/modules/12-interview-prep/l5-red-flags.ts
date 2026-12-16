@@ -98,7 +98,7 @@ export default defineLesson({
       kind: 'show',
       body: {
         en: 'Six phrases make an interviewer\'s pen move. None of them says you cannot do the work. Each is a habit of speaking, and each has a plain replacement. In the list, read the second half of each line as how the phrase is heard, not as what you did. Everyone says some of these before they hear them aloud.',
-        te: 'Aaru maatalu interviewer pen ni kadilistayi. Avi emi nuvvu pani cheyyalenu ani cheppavu. Prathidi maatladae oka alavatu, prathidaaniki oka saralamaina badulu undi. List lo prathi line rendo bhaagam ni nuvvu chesina daani laaga kaadu, aa maata ela vinipisthundo laaga chadivu. Andaru konni maatalu gattiga vinakamunde antaru.',
+        te: 'Aaru maatalu interviewer pen ni kadilistayi. Avi emi nuvvu pani cheyyalenu ani cheppavu. Prathidi maatladae oka alavatu, prathidaaniki oka saralamaina badulu undi. List lo prathi line rendo bhaagam ni nuvvu chesina daani laaga kaadu, aa maata ela vinipisthundo laaga chadhuvu. Andaru konni maatalu gattiga vinakamunde antaru.',
       },
       code: {
         lang: 'text',

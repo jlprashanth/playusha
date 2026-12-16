@@ -67,7 +67,7 @@ assertEquals("Pay rent", items.get(0).getText());`,
       kind: 'predict',
       question: {
         en: 'A page shows three tasks, but the list only arrives 800 ms after the page opens. Five tests. Which **pass** and which **stop**? For the loop in test 1, how many items did it really check?',
-        te: 'Oka page moodu tasks chupistundi, kaani list page open ayyaka 800 ms tarvatha vasthundi. Aidu tests. Edi **pass** avthundi, edi **aagipothundi**? Test 1 lo loop nijanga ennu items check chesindi?',
+        te: 'Oka page moodu tasks chupistundi, kaani list page open ayyaka 800 ms tarvatha vasthundi. Aidu tests. Edi **pass** avthundi, edi **aagipothundi**? Test 1 lo loop nijanga enni items check chesindi?',
       },
       code: {
         lang: 'ts',
@@ -246,7 +246,7 @@ await expect(page.getByRole('listitem')).toHaveText(names);`,
         {
           text: {
             en: 'Read the output. The loop test passed, and printed how many items it checked. Then read the order failure. It looks like this.',
-            te: 'Output chadhuvu. Loop test pass ayindi, entha items check chesindo print chesindi. Tarvatha order failure chadhuvu. Idi laage untundi.',
+            te: 'Output chadhuvu. Loop test pass ayindi, enni items check chesindo print chesindi. Tarvatha order failure chadhuvu. Idi laage untundi.',
           },
           code: { lang: 'text', code: arrayOrder },
         },

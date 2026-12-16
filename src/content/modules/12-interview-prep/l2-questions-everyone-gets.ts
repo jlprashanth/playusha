@@ -100,7 +100,7 @@ Candidate:    "It is modern and faster, and everyone is moving to it."`,
         ],
         otherwise: {
           en: 'Almost — read it once more. It needs a real mechanism, and a named cost, and no slogan words.',
-          te: 'Daggaraki vachav — inkosari chadivu. Nijamaina mechanism, peru petti cheppina cost undali, slogan maatalu undakudadu.',
+          te: 'Daggaraki vachav — inkosari chadhuvu. Nijamaina mechanism, peru petti cheppina cost undali, slogan maatalu undakudadu.',
         },
       },
       hints: [
@@ -182,7 +182,7 @@ Candidate:    "It is modern and faster, and everyone is moving to it."`,
         {
           text: {
             en: 'Pick two and read them out loud with a timer on your phone. Aim for under 40 seconds each. Say them at the speed you would talk to a friend.',
-            te: 'Rendu teesuko, phone lo timer petti gattiga chadivu. Okkokkati 40 seconds lopu. Snehithuditho maatladinatlu speed lo cheppu.',
+            te: 'Rendu teesuko, phone lo timer petti gattiga chadhuvu. Okkokkati 40 seconds lopu. Snehithuditho maatladinatlu speed lo cheppu.',
           },
         },
       ],

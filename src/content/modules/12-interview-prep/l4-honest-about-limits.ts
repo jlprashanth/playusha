@@ -109,7 +109,7 @@ Java         Playwright for Java works. New features reach TypeScript first, and
         ],
         otherwise: {
           en: 'Almost — read the team once more. The answer needs the old pages, the native apps, and what you keep.',
-          te: 'Daggaraki vachav — team ni inkosari chadivu. Answer lo paata pages, native apps, em unchutavo undali.',
+          te: 'Daggaraki vachav — team ni inkosari chadhuvu. Answer lo paata pages, native apps, em unchutavo undali.',
         },
       },
       hints: [

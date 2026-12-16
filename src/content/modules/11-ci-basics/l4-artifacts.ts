@@ -177,7 +177,7 @@ export default defineLesson({
       kind: 'realTask',
       intro: {
         en: 'This is the task that makes CI real. You add the uploads, break a test on purpose, and open a trace from a machine that no longer exists.',
-        te: 'CI ni nijam chese task idi. Uploads add chesi, oka test ni kavalane break chesi, ippudu lenti machine nunchi vachina trace ni open chesthav.',
+        te: 'CI ni nijam chese task idi. Uploads add chesi, oka test ni kavalane break chesi, ippudu leni machine nunchi vachina trace ni open chesthav.',
       },
       steps: [
         {

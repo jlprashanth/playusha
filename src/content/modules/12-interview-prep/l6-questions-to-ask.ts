@@ -186,7 +186,7 @@ the build is red we rerun it until it goes green. Then we merge."`,
         {
           text: {
             en: 'Now read the whole file once, from the top: your project, six answers, a scenario, your limits, and these questions. Do not memorise it. Just see how much is already in your own words.',
-            te: 'Ippudu motham file ni okasari, paina nunchi chadivu: nee project, aaru answers, oka scenario, nee limits, ee questions. Gurtu pettukoku. Entha ippatike nee maatallo undo chudu.',
+            te: 'Ippudu motham file ni okasari, paina nunchi chadhuvu: nee project, aaru answers, oka scenario, nee limits, ee questions. Gurtu pettukoku. Entha ippatike nee maatallo undo chudu.',
           },
         },
         {
