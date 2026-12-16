@@ -75,7 +75,7 @@ export default defineLesson({
         {
           label: {
             en: 'The count never changed from `2 items left`; the expected text is one letter off',
-            te: 'Count `2 items left` nunchi maaralaledu; expected text lo okka letter teda undi',
+            te: 'Count `2 items left` nunchi maaraledu; expected text lo okka letter teda undi',
           },
           correct: true,
           feedback: {

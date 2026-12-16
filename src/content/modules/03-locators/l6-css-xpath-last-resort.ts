@@ -30,7 +30,7 @@ export default defineLesson({
       kind: 'predict',
       question: {
         en: 'Two tests click the same Sign in button, and both pass today. The release notes for the next version say: "Design refresh: the button class `btn-primary` is now `button-main`, and the form moved into a card. Nothing else changed, and the button still works." Which of the two goes red after the release? What does the red one tell you about the product?',
-        te: 'Rendu tests ade Sign in button ni click chesthayi, rendu ippudu pass avthayi. Next version release notes: "Design refresh: button class `btn-primary` ippudu `button-main`, form oka card lopalaki vellindi. Inkemi maaralyedu, button ippatiki pani chesthundi." Release tarvatha rendu lo edi red avthundi? Aa red daani gurinchi product gurinchi neeku emi cheptundi?',
+        te: 'Rendu tests ade Sign in button ni click chesthayi, rendu ippudu pass avthayi. Next version release notes: "Design refresh: button class `btn-primary` ippudu `button-main`, form oka card lopalaki vellindi. Inkemi maaraledu, button ippatiki pani chesthundi." Release tarvatha rendu lo edi red avthundi? Aa red daani gurinchi product gurinchi neeku emi cheptundi?',
       },
       code: {
         lang: 'ts',
@@ -46,7 +46,7 @@ await page.getByRole('button', { name: 'Sign in' }).click();`,
       },
       reveal: {
         en: 'Test A goes red. It waits until the time runs out, and its call log says only `waiting for locator(\'form .row > button.btn-primary\')`. The button is on the page and works, so the test is red for a reason no user would ever notice. Test B carries on passing, because it looks for a button called Sign in, and that did not change.\n\nIt works the other way too. If Test B ever goes red, the button probably lost its role or its words, which a user would notice. That red is worth a look.',
-        te: 'Test A red avthundi. Time aipoye varaku wait chesthundi, daani call log `waiting for locator(\'form .row > button.btn-primary\')` maatrame antundi. Button page lo undi, pani chesthundi, so test red avvadaniki kaaranam e user ki kanipinchadu. Test B pass avthune untundi, endukante adi Sign in ane button kosam chusthundi, adi maaralyedu.\n\nIdi ee vaipu kuda pani chesthundi. Test B eppudaina red aithe, button role leka words kolpoyindi ani artham, adi user ki kanipisthundi. Aa red chudataniki viluvaindi.',
+        te: 'Test A red avthundi. Time aipoye varaku wait chesthundi, daani call log `waiting for locator(\'form .row > button.btn-primary\')` maatrame antundi. Button page lo undi, pani chesthundi, so test red avvadaniki kaaranam e user ki kanipinchadu. Test B pass avthune untundi, endukante adi Sign in ane button kosam chusthundi, adi maaraledu.\n\nIdi ee vaipu kuda pani chesthundi. Test B eppudaina red aithe, button role leka words kolpoyindi ani artham, adi user ki kanipisthundi. Aa red chudataniki viluvaindi.',
       },
     },
 

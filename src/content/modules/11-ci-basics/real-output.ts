@@ -199,31 +199,31 @@ basics-a-click-adds-one-to-the-counter-chromium-retry2\\error-context.md`;
 /** Eight tests against a server nobody started, with `CI` set: `maxFailures: 5`, `retries: 2`, `--workers=1`. The error blocks are cut. */
 export const deadResult = `Running 8 tests using 1 worker
 
-  ✘  1 [chromium] › tests\\basics.spec.ts:4:3 › home page loads (1.1s)
-  ✘  2 [chromium] › tests\\basics.spec.ts:4:3 › home page loads (retry #1) (128ms)
-  ✘  3 [chromium] › tests\\basics.spec.ts:4:3 › home page loads (retry #2) (1.1s)
-  ✘  4 [chromium] › tests\\basics.spec.ts:4:3 › orders page loads (1.1s)
-  ✘  5 [chromium] › tests\\basics.spec.ts:4:3 › orders page loads (retry #1) (127ms)
-  ✘  6 [chromium] › tests\\basics.spec.ts:4:3 › orders page loads (retry #2) (1.1s)
-  ✘  7 [chromium] › tests\\basics.spec.ts:4:3 › profile page loads (1.1s)
-  ✘  8 [chromium] › tests\\basics.spec.ts:4:3 › profile page loads (retry #1) (127ms)
-  ✘  9 [chromium] › tests\\basics.spec.ts:4:3 › profile page loads (retry #2) (1.1s)
-  ✘  10 [chromium] › tests\\basics.spec.ts:4:3 › cart page loads (1.1s)
-  ✘  11 [chromium] › tests\\basics.spec.ts:4:3 › cart page loads (retry #1) (125ms)
-  ✘  12 [chromium] › tests\\basics.spec.ts:4:3 › cart page loads (retry #2) (1.1s)
-  ✘  13 [chromium] › tests\\basics.spec.ts:4:3 › search page loads (1.1s)
-  ✘  14 [chromium] › tests\\basics.spec.ts:4:3 › search page loads (retry #1) (126ms)
-  ✘  15 [chromium] › tests\\basics.spec.ts:4:3 › search page loads (retry #2) (1.1s)
+  ✘  1 [chromium] › tests\\dead.spec.ts:4:3 › home page loads (1.1s)
+  ✘  2 [chromium] › tests\\dead.spec.ts:4:3 › home page loads (retry #1) (109ms)
+  ✘  3 [chromium] › tests\\dead.spec.ts:4:3 › home page loads (retry #2) (1.1s)
+  ✘  4 [chromium] › tests\\dead.spec.ts:4:3 › orders page loads (1.1s)
+  ✘  5 [chromium] › tests\\dead.spec.ts:4:3 › orders page loads (retry #1) (113ms)
+  ✘  6 [chromium] › tests\\dead.spec.ts:4:3 › orders page loads (retry #2) (1.1s)
+  ✘  7 [chromium] › tests\\dead.spec.ts:4:3 › profile page loads (1.1s)
+  ✘  8 [chromium] › tests\\dead.spec.ts:4:3 › profile page loads (retry #1) (140ms)
+  ✘  9 [chromium] › tests\\dead.spec.ts:4:3 › profile page loads (retry #2) (1.1s)
+  ✘  10 [chromium] › tests\\dead.spec.ts:4:3 › cart page loads (1.1s)
+  ✘  11 [chromium] › tests\\dead.spec.ts:4:3 › cart page loads (retry #1) (118ms)
+  ✘  12 [chromium] › tests\\dead.spec.ts:4:3 › cart page loads (retry #2) (1.1s)
+  ✘  13 [chromium] › tests\\dead.spec.ts:4:3 › search page loads (1.1s)
+  ✘  14 [chromium] › tests\\dead.spec.ts:4:3 › search page loads (retry #1) (120ms)
+  ✘  15 [chromium] › tests\\dead.spec.ts:4:3 › search page loads (retry #2) (1.1s)
 Testing stopped early after 5 maximum allowed failures.
 
   …
 
   5 failed
-    [chromium] › tests\\basics.spec.ts:4:3 › home page loads ────────────────────────────────────────
-    [chromium] › tests\\basics.spec.ts:4:3 › orders page loads ──────────────────────────────────────
-    [chromium] › tests\\basics.spec.ts:4:3 › profile page loads ─────────────────────────────────────
-    [chromium] › tests\\basics.spec.ts:4:3 › cart page loads ────────────────────────────────────────
-    [chromium] › tests\\basics.spec.ts:4:3 › search page loads ──────────────────────────────────────
+    [chromium] › tests\\dead.spec.ts:4:3 › home page loads ──────────────────────────────────────────
+    [chromium] › tests\\dead.spec.ts:4:3 › orders page loads ────────────────────────────────────────
+    [chromium] › tests\\dead.spec.ts:4:3 › profile page loads ───────────────────────────────────────
+    [chromium] › tests\\dead.spec.ts:4:3 › cart page loads ──────────────────────────────────────────
+    [chromium] › tests\\dead.spec.ts:4:3 › search page loads ────────────────────────────────────────
   3 did not run
   1 error was not a part of any test, see above for details`;
 

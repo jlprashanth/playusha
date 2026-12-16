@@ -77,7 +77,7 @@ test('UI', async ({ page }) => { /* … */ });`,
         'Show says `page` and `context` are new per test and `browser` is one per worker, but never says how to get two separate sessions. She has to see that `page` and `context` each give exactly one session, that two users need two contexts, and that only `browser` can make more of them. An option with `page` plus `browser` is left out on purpose, so exactly one answer is right.',
       prompt: {
         en: 'A test signs in two users at the same time, to check that a message from one reaches the other. Each user needs their own cookies. **Which first line fits?**',
-        te: 'Oka test iddaru users ni ookesari sign in chesthundi, okari message inkokariki cherutundo check cheyyadaniki. Prathi user ki sontham cookies kavali. **Ye first line saripothundi?**',
+        te: 'Oka test iddaru users ni okesari sign in chesthundi, okari message inkokariki cherutundo check cheyyadaniki. Prathi user ki sontham cookies kavali. **Ye first line saripothundi?**',
       },
       options: [
         {

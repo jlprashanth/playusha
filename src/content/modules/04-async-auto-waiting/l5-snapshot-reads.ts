@@ -156,7 +156,7 @@ await expect(rows).toHaveCount(4);`,
       ],
       success: {
         en: 'The page did not change; the test stopped taking one reading and started watching. A sleep would have guessed a time, and this waits for the rows themselves.',
-        te: 'Page maaralaledu; test okka reading teesukodam aapi chusthune undadam start chesindi. Sleep oka time ni guess chesedi, idi rows kosame wait chesthundi.',
+        te: 'Page maaraledu; test okka reading teesukodam aapi chusthune undadam start chesindi. Sleep oka time ni guess chesedi, idi rows kosame wait chesthundi.',
       },
     },
 

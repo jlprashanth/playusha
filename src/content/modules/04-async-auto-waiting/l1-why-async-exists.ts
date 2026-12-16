@@ -49,7 +49,7 @@ const text = page.textContent('h1');    // a Promise<string | null>, not a strin
       },
       nudge: {
         en: 'Line 3 calls `setContent`. What does that call give you back, and does it give it back before or after the page is ready?',
-        te: 'Line 3 `setContent` ni call chesthundi. Aa call nee ki emi istundi, page ready ayye mundaa tarvata aa?',
+        te: 'Line 3 `setContent` ni call chesthundi. Aa call neeku emi istundi, page ready ayye mundaa tarvata aa?',
       },
       reveal: {
         en: 'It prints `A`, then `B Promise { <pending> }`, then `C`. The call to `setContent` started the work and came back immediately with a placeholder, so at line B the page may not be set up yet, and what `p` holds is the Promise itself, still pending.\n\nOnly the `await p` line waits for the work to finish. A Promise is always in one of three states: pending (not done yet), fulfilled (done, with a value), or rejected (done, with an error). `await` is how you ask for the outcome: the value, or the error thrown at that line.',

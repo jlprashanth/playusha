@@ -139,7 +139,7 @@ test('writes the report', async ({ scratch }) => {
             when: /^(?![\s\S]*mkdtemp)/,
             say: {
               en: 'Almost — the folder has to be made first. `mkdtemp` creates a new folder with a name nobody else has.',
-              te: 'Daggaraki vachav — mundu folder create cheyyali. `mkdtemp` evariki lenti peru tho kotha folder create chesthundi.',
+              te: 'Daggaraki vachav — mundu folder create cheyyali. `mkdtemp` evariki leni peru tho kotha folder create chesthundi.',
             },
           },
         ],

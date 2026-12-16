@@ -9,7 +9,7 @@ export default defineLesson({
       kind: 'show',
       body: {
         en: 'The first question is almost always about your project. It is not a trap: they want to hear one thing you did, told clearly. Use four parts: **context**, **your part**, **a decision** and **an outcome**. Context is what the suite tests and how big it is. Your part is what you personally changed, and a decision is what you chose and why. The outcome is a number before and a number after. You already know all this, so here you practise saying it.',
-        te: 'Modati question daadapu eppudu nee project gurinche. Adi trap kaadu: nuvvu chesina oka vishayam clear ga cheppadam vinalani anukuntaru. Nalugu bhaagalu vaadu: **context**, **nee part**, **oka decision**, **oka outcome**. Context ante suite em test chesthundo, entha pedda daano. Nee part ante nuvvu personal ga em maarchavo, decision ante em ennukunnavo, enduku ennukunnavo. Outcome ante mundu oka number, taruvata oka number. Idi nee ki ippatike telusu, so ikkada cheppadam practise chesthav.',
+        te: 'Modati question daadapu eppudu nee project gurinche. Adi trap kaadu: nuvvu chesina oka vishayam clear ga cheppadam vinalani anukuntaru. Nalugu bhaagalu vaadu: **context**, **nee part**, **oka decision**, **oka outcome**. Context ante suite em test chesthundo, entha pedda daano. Nee part ante nuvvu personal ga em maarchavo, decision ante em ennukunnavo, enduku ennukunnavo. Outcome ante mundu oka number, taruvata oka number. Idi neeku ippatike telusu, so ikkada cheppadam practise chesthav.',
       },
       code: {
         lang: 'text',
@@ -122,7 +122,7 @@ B  "I test an insurance claims form: 85 tests that took 30 minutes. I found that
       hints: [
         {
           en: 'Read the notes like a stranger would. Which lines tell them how big it was, what you did, and what changed? The laptop and the ticket count do not.',
-          te: 'Notes ni oka kotha manishi laaga chadivu. Ye lines entha pedda daano, nuvvu em chesavo, em maarindo cheptayi? Laptop, ticket count cheppavu.',
+          te: 'Notes ni oka kotha manishi laaga chadhuvu. Ye lines entha pedda daano, nuvvu em chesavo, em maarindo cheptayi? Laptop, ticket count cheppavu.',
         },
         {
           en: 'Go in this order: the suite and its size, then what I did, then why I chose it, then the numbers before and after. Leave out the team size and the laptop.',
