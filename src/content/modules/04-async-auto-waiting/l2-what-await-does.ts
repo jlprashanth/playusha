@@ -14,13 +14,14 @@ export default defineLesson({
       selenium: {
         java: {
           lang: 'java',
-          code: `Future<?> saving = executor.submit(() -> page.click("#save"));   // started now
+          code: `Future<?> saving = executor.submit(
+    () -> driver.findElement(By.id("save")).click());   // started now
 // ... it runs while these lines run ...
 saving.get();   // wait here until it is done, and rethrow its error`,
         },
         playwright: {
           lang: 'ts',
-          code: `const saving = page.click('#save');   // started now
+          code: `const saving = page.locator('#save').click();   // started now
 // ... it runs while these lines run ...
 await saving;   // wait here until it is done, and throw its error`,
         },
