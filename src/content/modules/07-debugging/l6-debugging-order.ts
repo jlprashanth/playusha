@@ -9,7 +9,7 @@ export default defineLesson({
       kind: 'show',
       body: {
         en: 'When a test hangs, work through the same order every time. Read the error, then read the call log, which usually names the cause. Check for strict mode, a locator that matches more than one element. Check for an overlay, something covering the element. Check the frame, because an element inside an iframe is invisible to the page. Then run it headed and slow, and open the trace. Only after all that, consider the timeout, and raise it only for a reason you can point at.',
-        te: 'Test hang ayithe, prathi sari ade order lo velli. Error chadivi, tarvatha call log chadivu, adi chaala sarlu cause peru chepthundi. Strict mode check chey, ante okati kante ekkuva elements match ayye locator. Overlay check chey, ante element ni edaina kappesindemo. Frame check chey, endukante iframe lopala unna element page ki kanipinchadu. Tarvatha headed ga, slow ga run chesi, trace open chey. Ivanni ayyaka matrame timeout gurinchi alochinchu, daanini kuda nuvvu chupinchagala karanam unte matrame penchu.',
+        te: 'Test hang ayithe, prathi sari ade order lo velli. Error chadivi, tarvatha call log chadhuvu, adi chaala sarlu cause peru chepthundi. Strict mode check chey, ante okati kante ekkuva elements match ayye locator. Overlay check chey, ante element ni edaina kappesindemo. Frame check chey, endukante iframe lopala unna element page ki kanipinchadu. Tarvatha headed ga, slow ga run chesi, trace open chey. Ivanni ayyaka matrame timeout gurinchi alochinchu, daanini kuda nuvvu chupinchagala karanam unte matrame penchu.',
       },
       code: {
         lang: 'text',

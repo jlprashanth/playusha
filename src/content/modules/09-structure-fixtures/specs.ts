@@ -244,7 +244,7 @@ test('stops, and the teardown still runs', async ({ account }) => {
   expect(account).toBe('nobody@example.com');
 });`;
 
-/* ---------- Lesson 4: fixture scope ---------- */
+/* ---------- Lesson 5: fixture scope ---------- */
 
 /** Predict: a worker-scoped counter that three tests each increase, and each expects to be the first. */
 export const scopeSpec = `import { test as base, expect } from '@playwright/test';
@@ -273,7 +273,7 @@ test('third visit', async ({ visits }) => {
   expect(visits.count).toBe(1);
 });`;
 
-/* ---------- Lesson 5: parallelism, projects and retries ---------- */
+/* ---------- Lesson 6: parallelism, projects and retries ---------- */
 
 /** Predict: three tests in serial mode, the first of which stops. */
 export const serialSpec = `import { test, expect } from '@playwright/test';
@@ -312,7 +312,7 @@ test('a steady test', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('Ready');
 });`;
 
-/* ---------- Lesson 6: storageState ---------- */
+/* ---------- Lesson 7: storageState ---------- */
 
 /** A made-up app on https://app.test: a sign-in form that sets a cookie after a short wait, and a dashboard that reads it. */
 export const fakeAppFile = `import type { Page } from '@playwright/test';

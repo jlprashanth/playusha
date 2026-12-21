@@ -99,13 +99,11 @@ src/content/
    │  ├─ index.ts    ← module metadata + lesson list
    │  ├─ l1-why-playwright.ts
    │  └─ …
-   ├─ 02-reading-errors/index.ts   ← stub: lessons: []
    └─ … 12-interview-prep/index.ts
 ```
 
 **Adding a module means adding data files, and nothing else.** Every folder in `src/content/modules/` with an `index.ts` that default-exports a `Module` shows up on the home screen, sorted by `number`. No app code imports a specific module.
 
-- **To author Module 2:** add lesson files to `modules/02-reading-errors/` and list them in its `index.ts` as `{ id, title, minutes, load: () => import('./l1-…') }`. A module with `lessons: []` shows as "Coming soon".
 - **To add a 13th module:** create `modules/13-something/index.ts` with `number: 13`.
 - **Unlocking:** module N opens once every lesson in module N−1 has *any* status ("got it" **or** "coming back to this"). Coming back never blocks her.
 
@@ -134,7 +132,7 @@ import { defineLesson } from '../../curriculum';
 
 export default defineLesson({
   loop: [
-    { kind: 'show', body: { en: '3–4 sentences.', te: '…' }, code: { lang: 'ts', code: `…` } },
+    { kind: 'show', body: { en: 'Up to 7 short sentences.', te: '…' }, code: { lang: 'ts', code: `…` } },
 
     { kind: 'predict',
       question: { en: 'What will this do?', te: '…' },

@@ -213,7 +213,7 @@ Call log:
      |                                            ^
   35 | });
   36 |
-  37 | test('5: the wrong count', async ({ page }) => {
+  37 | test('5: a count that does not match', async ({ page }) => {
     at C:\\Users\\you\\playwright-practice\\tests\\tasks.spec.ts:34:44`;
 
 /** tasks.spec.ts, test 5: toHaveCount with the wrong number. */
@@ -233,7 +233,7 @@ Call log:
       - unexpected value "3"
 
 
-  37 | test('5: the wrong count', async ({ page }) => {
+  37 | test('5: a count that does not match', async ({ page }) => {
   38 |   await page.setContent(tasksPage);
 > 39 |   await expect(page.getByRole('listitem')).toHaveCount(2);
      |                                            ^
@@ -263,7 +263,7 @@ Call log:
   38 | test('E: still there, not.toBeVisible', async ({ page }) => {
     at C:\\Users\\you\\playwright-practice\\tests\\toast.spec.ts:35:47`;
 
-/** negation-task.spec.ts: .not.toHaveText on a banner that is not in the page. */
+/** negation.spec.ts: .not.toHaveText on a banner that is not in the page. */
 export const bannerNotHaveText = `Error: expect(locator).not.toHaveText(expected) failed
 
 Locator: getByTestId('error-banner')
@@ -282,9 +282,9 @@ Call log:
      |                                                      ^
   25 | });
   26 |
-    at C:\\Users\\you\\playwright-practice\\tests\\negation-task.spec.ts:24:54`;
+    at C:\\Users\\you\\playwright-practice\\tests\\negation.spec.ts:24:54`;
 
-/** beyond-task.spec.ts: expect.poll on what TodoMVC saves, asking for 4 when there are 3. */
+/** beyond-dom.spec.ts: expect.poll on what TodoMVC saves, asking for 4 when there are 3. */
 export const savedPollTimeout = `Error: expect(received).toBe(expected) // Object.is equality
 
 Expected: 4
@@ -300,7 +300,7 @@ Call Log:
   17 | });
   18 |
   19 | test('poll with a short timeout', async ({ page }) => {
-    at C:\\Users\\you\\playwright-practice\\tests\\beyond-task.spec.ts:16:45`;
+    at C:\\Users\\you\\playwright-practice\\tests\\beyond-dom.spec.ts:16:45`;
 
 /** toast.spec.ts, test E: .not.toBeVisible on a toast that never leaves. */
 export const toastStaysNot = `Error: expect(locator).not.toBeVisible() failed
