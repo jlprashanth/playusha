@@ -62,7 +62,7 @@ export default defineLesson({
       placeholder: '- uses: …',
       check: {
         accept: [
-          /^(?=[\s\S]*uses: actions\/upload-artifact@v\d+)(?=[\s\S]*(?:^|\n)(?:- )?if: (?:\$\{\{ ?(?:!cancelled\(\)|always\(\)|failure\(\)) ?\}\}|!cancelled\(\)|always\(\)|failure\(\))(?:\n|$))(?=[\s\S]*\nname: '?traces'?(?:\n|$))(?=[\s\S]*\npath: '?test-results\/?'?(?:\n|$))(?=[\s\S]*\nretention-days: '?7'?(?:\n|$))/,
+          /^(?=[\s\S]*uses: actions\/upload-artifact@v\d+)(?=[\s\S]*(?:^|\n)(?:- )?if: (?:\$\{\{ ?(?:!cancelled\(\)|always\(\)|failure\(\)) ?\}\}|!cancelled\(\)|always\(\)|failure\(\))(?: #[^\n]*)?(?:\n|$))(?=[\s\S]*\nname: '?traces'?(?: #[^\n]*)?(?:\n|$))(?=[\s\S]*\npath: '?test-results\/?'?(?: #[^\n]*)?(?:\n|$))(?=[\s\S]*\nretention-days: '?7'?(?: #[^\n]*)?(?:\n|$))/,
         ],
         almost: [
           {

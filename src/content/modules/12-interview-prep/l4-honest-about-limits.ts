@@ -3,7 +3,12 @@ import { bankTeam, notesLesson4, weakLimits } from './specs';
 import { browsersResult } from './real-output';
 
 /** Things that make it a boast, not a judgement. */
-const BOAST = 'outdated|best tool|supports everything|move (?:the )?whole|everything to Playwright|replace everything';
+const BOAST_WORDS = 'outdated|best tool|supports everything|move (?:the )?whole|everything to Playwright|replace everything';
+/**
+ * A boast only counts when it is said, not when it is ruled out: "I would not move the whole team"
+ * is the honest answer. So a boast phrase with a negation a few words before it is let through.
+ */
+const BOAST = `(?<!(?:\\bnot|\\bnever|n't|\\bcannot|\\bno|rather than|instead of)\\b[^.!?]{0,30})(?:${BOAST_WORDS})`;
 /** The old pages that only open in IE mode. */
 const IE = 'Internet Explorer|\\bIE\\b|legacy|old (?:admin )?pages';
 /** The native apps. */

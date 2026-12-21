@@ -6,6 +6,8 @@ import { bannerNotHaveText, savePassed } from './real-output';
 const saveHead = String.raw`^await page\.getByRole\('button', \{ name: 'Save' \}\)\.click\(\)\n(?:console\.log\(await page\.locator\('body'\)\.innerText\(\)\)\n)?`;
 const saveLog = String.raw`(?:\nconsole\.log\(await page\.locator\('body'\)\.innerText\(\)\))?$`;
 const absence = String.raw`(?:await expect\(page\.getByTestId\('(?:spinner|loading)'\)\)\.(?:toBeHidden\(\)|not\.toBeVisible\(\))\n)?(?:console\.log\(await page\.locator\('body'\)\.innerText\(\)\)\n)?`;
+/** The same absence check as a second line, after the outcome, which is where the lesson says it belongs. */
+const absenceAfter = String.raw`(?:\n(?:console\.log\(await page\.locator\('body'\)\.innerText\(\)\)\n)?await expect\(page\.getByTestId\('(?:spinner|loading)'\)\)\.(?:toBeHidden\(\)|not\.toBeVisible\(\)))?`;
 
 export default defineLesson({
   loop: [
@@ -128,6 +130,7 @@ console.log(await page.locator('body').innerText());`,
             saveHead +
               absence +
               String.raw`(?:await expect\(page\.getByRole\('status'\)\)\.(?:toHaveText|toContainText)\('Saved'\)|await expect\(page\.getByText\('Saved'\)\)\.toBeVisible\(\))` +
+              absenceAfter +
               saveLog,
           ),
           new RegExp(

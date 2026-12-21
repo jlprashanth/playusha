@@ -68,7 +68,8 @@ B  "I test an insurance claims form: 85 tests that took 30 minutes. I found that
       buggy: { lang: 'text', wrap: true, code: weakProject },
       check: {
         accept: [
-          /^(?=[\s\S]*\b140\b)(?=[\s\S]*\b38\b)(?=[\s\S]*\b11\b)(?=[\s\S]*\b9\b)(?=[\s\S]*\bI\b)(?=[\s\S]*(?:[Bb]ecause|[Ss]ince|so that|instead of|rather than|decided|chose))/,
+          // Case-insensitive: on a phone she may well type "i", and that is still her saying what she did.
+          /^(?=[\s\S]*\b140\b)(?=[\s\S]*\b38\b)(?=[\s\S]*\b11\b)(?=[\s\S]*\b9\b)(?=[\s\S]*\bI\b)(?=[\s\S]*(?:because|since|so that|instead of|rather than|decided|chose))/i,
         ],
         almost: [
           {
@@ -100,14 +101,14 @@ B  "I test an insurance claims form: 85 tests that took 30 minutes. I found that
             },
           },
           {
-            when: /^(?![\s\S]*\bI\b)/,
+            when: /^(?![\s\S]*\bI\b)/i,
             say: {
               en: 'Almost — who did the work? Say what **you** did, with "I". It is your project to talk about.',
               te: 'Daggaraki vachav — pani evaru chesaru? Nuvvu em chesavo "I" tho cheppu. Idi nee project, nuvve cheppali.',
             },
           },
           {
-            when: /^(?![\s\S]*(?:[Bb]ecause|[Ss]ince|so that|instead of|rather than|decided|chose))/,
+            when: /^(?![\s\S]*(?:because|since|so that|instead of|rather than|decided|chose))/i,
             say: {
               en: 'Almost — add the decision. What did you choose, and why? A word like "because" shows the reason.',
               te: 'Daggaraki vachav — decision add chey. Em ennukunnav, enduku? "because" laanti maata karanam chupisthundi.',

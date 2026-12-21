@@ -66,7 +66,7 @@ In CI, the same red test is reported at once, and there is never a trace.`,
       buggy: { lang: 'ts', code: configInverted },
       check: {
         accept: [
-          /^(?=[\s\S]*forbidOnly: (?:inCI|!!process\.env\.CI|process\.env\.CI)(?:,|\n|$))(?=[\s\S]*retries: (?:inCI|!!process\.env\.CI|process\.env\.CI) \? 2 : 0(?:,|\n|$))/,
+          /^(?=[\s\S]*forbidOnly: (?:inCI|!!process\.env\.CI|process\.env\.CI|Boolean\((?:process\.env\.CI|inCI)\))(?: \? true : false)?(?:,|\n|$))(?=[\s\S]*retries: (?:inCI|!!process\.env\.CI|process\.env\.CI|Boolean\((?:process\.env\.CI|inCI)\)) \? 2 : 0(?:,|\n|$))/,
         ],
         almost: [
           {

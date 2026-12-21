@@ -25,7 +25,7 @@ const FLAGS: { bad: string; need: string; ifBad: Bi; ifMissing: Bi }[] = [
   },
   {
     bad: '(?:^|[\\s"\'(])\\/\\/[\\w*\\[@.]|(?:^|[.!?:]\\s*)(?:i |we )?(?:use|write) xpath (?:for|on) (?:all|every)',
-    need: '[\\s\\S]*(?:getByRole|getByTestId|getByLabel|role)',
+    need: '[\\s\\S]*(?:getByRole|getByTestId|getByLabel|getByText|getByPlaceholder|user-facing|role)',
     ifBad: {
       en: 'Almost — there is still an XPath in it, like `//div[3]/button`. Which kind of locator do you try first?',
       te: 'Daggaraki vachav — daanilo inka XPath undi, `//div[3]/button` laanti. Nuvvu mundu ye locator try chestavu?',

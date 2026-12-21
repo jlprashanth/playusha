@@ -76,8 +76,8 @@ console.log('Title is', title);`,
       },
       check: {
         accept: [
-          /^const title = await page\.title\(\)\nconsole\.log\('Title is', title\)$/,
-          /^const title = page\.title\(\)\nconsole\.log\('Title is', await title\)$/,
+          /^const title = await page\.title\(\)\n+console\.log\('Title is', title\)$/,
+          /^const title = page\.title\(\)\n+console\.log\('Title is', await title\)$/,
           /^console\.log\('Title is', await page\.title\(\)\)$/,
         ],
         almost: [

@@ -9,7 +9,7 @@ const frameStep = (title: string) =>
   `|locator\\('(?:iframe|(?:iframe)?\\[title='${title}'\\])'\\)\\.contentFrame\\(\\))`;
 const OUTER = frameStep('Card payment');
 const INNER = frameStep('Bank check');
-const APPROVE = `\\.(?:getByRole\\('button', \\{ name: 'Approve' \\}\\)|getByText\\('Approve'\\)|getByRole\\('button'\\))\\.click\\(\\)`;
+const APPROVE = `\\.(?:getByRole\\('button', \\{ name: 'Approve'(?:, exact: true)? \\}\\)|getByText\\('Approve'(?:, \\{ exact: true \\})?\\)|getByRole\\('button'\\))\\.click\\(\\)`;
 
 export default defineLesson({
   loop: [

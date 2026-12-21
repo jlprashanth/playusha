@@ -96,9 +96,9 @@ expect(await rows.count()).toBe(4);`,
       },
       check: {
         accept: [
-          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\nconst rows = page\.getByRole\('row'\)\nawait expect\(rows\)\.toHaveCount\(4\)$/,
-          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\nconst rows = page\.getByRole\('row'\)\nawait expect\(page\.getByRole\('row'\)\)\.toHaveCount\(4\)$/,
-          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\nawait expect\(page\.getByRole\('row'\)\)\.toHaveCount\(4\)$/,
+          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\n+const rows = page\.getByRole\('row'\)\n+await expect\(rows\)\.toHaveCount\(4\)$/,
+          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\n+const rows = page\.getByRole\('row'\)\n+await expect\(page\.getByRole\('row'\)\)\.toHaveCount\(4\)$/,
+          /^await page\.getByRole\('button', \{ name: 'Search' \}\)\.click\(\)\n+await expect\(page\.getByRole\('row'\)\)\.toHaveCount\(4\)$/,
         ],
         almost: [
           {

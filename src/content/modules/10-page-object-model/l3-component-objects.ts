@@ -113,8 +113,8 @@ export class Modal {
             [
               '^',
               // each line is checked on its own, so the two grids can be fixed in different ways
-              "(?=[\\s\\S]*this\\.openOrders = new DataGrid\\(page\\.(?:getByRole\\('table', \\{ name: (?:'Open orders'|\\/[^/]*open[^/]*\\/i?)(?:, exact: true)? \\}\\)|getByLabel\\('Open orders'(?:, \\{ exact: true \\})?\\)|locator\\('(?:#open|table\\[aria-label='Open orders'\\])'\\)|getByRole\\('table'\\)\\.(?:first\\(\\)|nth\\(0\\)))\\))",
-              "(?=[\\s\\S]*this\\.shippedOrders = new DataGrid\\(page\\.(?:getByRole\\('table', \\{ name: (?:'Shipped orders'|\\/[^/]*shipped[^/]*\\/i?)(?:, exact: true)? \\}\\)|getByLabel\\('Shipped orders'(?:, \\{ exact: true \\})?\\)|locator\\('(?:#shipped|table\\[aria-label='Shipped orders'\\])'\\)|getByRole\\('table'\\)\\.(?:last\\(\\)|nth\\(1\\)))\\))",
+              "(?=[\\s\\S]*this\\.openOrders = new DataGrid\\(page\\.(?:getByRole\\('table', \\{ name: (?:(?:'Open orders'|\\/[^/]*open[^/]*\\/i?)(?:, exact: true)?|'[Oo]pen(?: [Oo]rders)?') \\}\\)|getByLabel\\((?:'Open orders'(?:, \\{ exact: true \\})?|'[Oo]pen(?: [Oo]rders)?')\\)|locator\\('(?:#open|table\\[aria-label='Open orders'\\])'\\)|getByRole\\('table'\\)\\.(?:first\\(\\)|nth\\(0\\)))\\))",
+              "(?=[\\s\\S]*this\\.shippedOrders = new DataGrid\\(page\\.(?:getByRole\\('table', \\{ name: (?:(?:'Shipped orders'|\\/[^/]*shipped[^/]*\\/i?)(?:, exact: true)?|'[Ss]hipped(?: [Oo]rders)?') \\}\\)|getByLabel\\((?:'Shipped orders'(?:, \\{ exact: true \\})?|'[Ss]hipped(?: [Oo]rders)?')\\)|locator\\('(?:#shipped|table\\[aria-label='Shipped orders'\\])'\\)|getByRole\\('table'\\)\\.(?:last\\(\\)|nth\\(1\\)))\\))",
               "(?![\\s\\S]*getByRole\\('table'\\)(?!\\.(?:first|last|nth)))",
               '[\\s\\S]*$',
             ].join(''),

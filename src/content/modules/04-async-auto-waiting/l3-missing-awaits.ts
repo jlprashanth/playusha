@@ -84,7 +84,7 @@ refresh.click();`,
       },
       check: {
         accept: [
-          /^await page\.goto\('http:\/\/example\.test\/app'\)\nconst heading = page\.getByRole\('heading', \{ name: 'Dashboard' \}\)\nawait expect\(heading\)\.toBeVisible\(\)\nconst refresh = page\.getByRole\('button', \{ name: 'Refresh' \}\)\nawait refresh\.click\(\)$/,
+          /^await page\.goto\('http:\/\/example\.test\/app'\)\n+const heading = page\.getByRole\('heading', \{ name: 'Dashboard' \}\)\n+await expect\(heading\)\.toBeVisible\(\)\n+const refresh = page\.getByRole\('button', \{ name: 'Refresh' \}\)\n+await refresh\.click\(\)$/,
         ],
         almost: [
           {

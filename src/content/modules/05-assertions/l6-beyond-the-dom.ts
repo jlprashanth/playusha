@@ -89,8 +89,8 @@ test('D: poll with its own timeout', async ({ page }) => {
       decision:
         'Diagnose from the log that the assertion did retry (many `locator resolved` lines) but the page can never change, because the status only updates when Refresh is clicked again. The fix is to put the click inside what is retried, and she has to place two different timeouts: half a second on each look, ten seconds on the whole block. Show only demonstrated `toPass` around an API request.',
       prompt: {
-        en: 'The report is ready about 2 seconds after the page opens, but the page only checks when someone clicks **Refresh**. Read the log: the assertion kept looking for the whole 5 seconds. **Rewrite the test** so the click is retried together with the check. Each look at the status should last at most **500 ms**, and the whole thing should give up after **10 seconds**.',
-        te: 'Report page open ayyaka daadaapu 2 seconds ki ready avthundi, kaani evaranna **Refresh** click chesinappude page check chesthundi. Log chadhuvu: assertion motham 5 seconds choosthune undi. Click ni check tho kalipi retry ayyela **test ni malli raayi**. Status ni prathi sari chuse sepu **500 ms** kante ekkuva undakoodadu, motham pani **10 seconds** tarvatha aagipovali.',
+        en: 'The report is ready about 2 seconds after the page opens, but the page only checks when someone clicks **Refresh**. Read the log: the assertion kept looking for the whole 5 seconds. **Rewrite the test** so the click is retried together with the check. Each look at the status should be short, about **500 ms** and no more than a second, and the whole thing should give up after **10 seconds**.',
+        te: 'Report page open ayyaka daadaapu 2 seconds ki ready avthundi, kaani evaranna **Refresh** click chesinappude page check chesthundi. Log chadhuvu: assertion motham 5 seconds choosthune undi. Click ni check tho kalipi retry ayyela **test ni malli raayi**. Status ni prathi sari chuse sepu takkuva ga undali, daadaapu **500 ms**, oka second kante ekkuva kaadu, motham pani **10 seconds** tarvatha aagipovali.',
       },
       context: { lang: 'text', filename: 'terminal: refresh.spec.ts', code: refreshPending },
       buggy: {
@@ -101,7 +101,7 @@ await expect(page.getByTestId('status')).toHaveText('Done');`,
       },
       check: {
         accept: [
-          /^await expect\(async \(\) => \{\nawait page\.getByRole\('button', \{ name: 'Refresh' \}\)\.click\(\)\nawait expect\(page\.getByTestId\('status'\)\)\.toHaveText\('Done', \{ timeout: (?:[1-9]\d{2}|1000|1_000) \}\)\n\}\)\.toPass\(\{ timeout: 10_?000 \}\)$/,
+          /^await expect\(async \(\) => \{\nawait page\.getByRole\('button', \{ name: 'Refresh' \}\)\.click\(\)\nawait expect\(page\.getByTestId\('status'\)\)\.toHaveText\('Done', \{ timeout: (?:[1-9]\d{0,2}|1000|1_000) \}\)\n\}\)\.toPass\(\{ timeout: 10_?000 \}\)$/,
         ],
         almost: [
           {

@@ -69,8 +69,8 @@ await expect(page.getByText('Wireless Headphones')).toBeVisible();`,
         },
       ],
       success: {
-        en: 'Exactly one button, on the card with that price. You picked the card by what it contains, and the order of the grid does not matter.',
-        te: 'Exactly okka button, aa price unna card meeda. Card ni daani lopala unna daani batti pattukunnav, grid order tho sambandham ledu.',
+        en: 'Exactly one button, on the card with that price. The sturdy way to get there is to pick the card by what it contains, with `filter({ hasText })`, so the order of the grid does not matter.',
+        te: 'Exactly okka button, aa price unna card meeda. Akkadiki cherukovadaniki gatti daari card ni daani lopala unna daani batti pattukovadam, `filter({ hasText })` tho, appudu grid order tho sambandham undadu.',
       },
       alsoWorks: [
         "page.getByRole('listitem').filter({ hasText: '₹1,799' }).getByRole('button')",

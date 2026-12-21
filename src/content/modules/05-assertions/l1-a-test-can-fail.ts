@@ -109,7 +109,7 @@ await expect(page.getByTestId('total')).toBeVisible();`,
         accept: [
           new RegExp(
             checkoutHead +
-              String.raw`\.(?:toHaveText\('Total: \$45\.00'\)|toContainText\('\$?45\.00'\)|toHaveText\(/(?:Total: )?(?:\\\$)?45\\\.00/\)|toContainText\(/(?:\\\$)?45\\\.00/\))$`,
+              String.raw`\.(?:toHaveText\('Total: \$45\.00'\)|toContainText\('(?:Total: )?\$?45\.00'\)|toHaveText\(/(?:Total: )?(?:\\\$)?45\\\.00/\)|toContainText\(/(?:Total: )?(?:\\\$)?45\\\.00/\))$`,
           ),
         ],
         almost: [

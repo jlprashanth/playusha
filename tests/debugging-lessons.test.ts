@@ -286,3 +286,25 @@ test('every kind of real output used is either run in the lesson or quoted from 
   assert.ok(specs.joinSpec.includes('server.listen(4320'));
   assert.match(out.codegenJoin, /localhost:4320/);
 });
+
+test('7.5: a braced guard on one line passes with the semicolon inside the braces', () => {
+  assert.equal(verdict(5, pauseBody('if (process.env.DEBUG_BASKET) { await page.pause(); }')), 'pass');
+  assert.equal(verdict(5, pauseBody('if (process.env.DEBUG_BASKET) { await page.pause() }')), 'pass');
+  assert.equal(verdict(5, pauseBody("if (process.env.DEBUG_BASKET === '1') { await page.pause(); }")), 'pass');
+  // an unguarded pause, and a guard before the page exists, are still caught
+  assert.match(String(verdict(5, pauseBody('await page.pause();'))), /runs every time, for everyone/);
+  assert.match(
+    String(verdict(5, "if (process.env.DEBUG_BASKET) { await page.pause(); }\nawait page.setContent(basketPage);\nawait page.getByRole('button', { name: 'Apply code' }).click();")),
+    /before the page exists/,
+  );
+});
+
+test('7.6: no space after the colon, and a timeout under a second, also pass', () => {
+  assert.equal(verdict(6, 'actionTimeout:5000,'), 'pass');
+  assert.equal(verdict(6, 'actionTimeout:5_000'), 'pass');
+  assert.equal(verdict(6, 'actionTimeout: 500,'), 'pass');
+  assert.equal(verdict(6, 'actionTimeout:750'), 'pass');
+  assert.equal(verdict(6, 'actionTimeout: 5*1000,'), 'pass');
+  // too long is still pointed out, with or without the space
+  assert.match(String(verdict(6, 'actionTimeout:30000,')), /as long as the test's own 30 seconds/);
+});

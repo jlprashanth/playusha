@@ -78,9 +78,9 @@ await expect(popup).toHaveURL(/terms/);`,
       },
       check: {
         accept: [
-          /^const (\w+) = page\.waitForEvent\('popup'\)\nawait page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\)\nconst popup = await \1\nawait expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
-          /^const \[popup\] = await Promise\.all\(\[\s*page\.waitForEvent\('popup'\),\s*page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\),?\s*\]\)\nawait expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
-          /^const \[, popup\] = await Promise\.all\(\[\s*page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\),\s*page\.waitForEvent\('popup'\),?\s*\]\)\nawait expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
+          /^const (\w+) = page\.waitForEvent\('popup'\)\n+await page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\)\n+const popup = await \1\n+await expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
+          /^const \[popup\] = await Promise\.all\(\[\s*page\.waitForEvent\('popup'\),\s*page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\),?\s*\]\)\n+await expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
+          /^const \[, popup\] = await Promise\.all\(\[\s*page\.getByRole\('link', \{ name: 'Terms' \}\)\.click\(\),\s*page\.waitForEvent\('popup'\),?\s*\]\)\n+await expect\(popup\)\.toHaveURL\(\/terms\/\)$/,
         ],
         almost: [
           {
