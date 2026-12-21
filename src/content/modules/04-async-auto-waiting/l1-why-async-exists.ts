@@ -14,13 +14,13 @@ export default defineLesson({
       selenium: {
         java: {
           lang: 'java',
-          code: `page.click("#save");                    // returns when the click is done
-String text = page.textContent("h1");   // a real String, ready to use`,
+          code: `driver.findElement(By.id("save")).click();                      // returns when the click is done
+String text = driver.findElement(By.tagName("h1")).getText();   // a real String, ready to use`,
         },
         playwright: {
           lang: 'ts',
-          code: `page.click('#save');                    // returns a Promise straight away
-const text = page.textContent('h1');    // a Promise<string | null>, not a string`,
+          code: `page.locator('#save').click();                   // returns a Promise straight away
+const text = page.locator('h1').textContent();   // a Promise<string | null>, not a string`,
         },
         note: {
           en: 'In Java the call and the waiting are one step. In TypeScript the call starts the work and gives you a Promise; the waiting is a separate step that you write yourself.',
