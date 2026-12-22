@@ -12,7 +12,7 @@ import { moduleAccent, moduleShape } from './accents';
 import { moduleAccess, nextUp } from './unlock';
 
 export function HomeScreen({ name }: { name: string }) {
-  const { t, ui } = useLang();
+  const { t, ui, tenglish } = useLang();
   const { progress, ready, resetAll } = useProgress();
   const access = moduleAccess(curriculum, progress);
   const up = ready ? nextUp(curriculum, progress, access) : undefined;
@@ -63,7 +63,7 @@ export function HomeScreen({ name }: { name: string }) {
           <a className="home-tile home-tile--how" href={href({ name: 'welcome' })} data-testid="how-card">
             <Icon name="lightbulb" />
             <span className="t-title">{ui('howHomeTitle')}</span>
-            <span className="t-body-medium">{ui('howHomeBody')}</span>
+            <span className="t-body-medium">{ui(tenglish ? 'howHomeBody' : 'howHomeBodyNoSwitch')}</span>
           </a>
         </div>
 

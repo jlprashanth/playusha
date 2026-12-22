@@ -227,6 +227,11 @@ export const strings = {
     en: 'The five steps, the language switch and what you need. Open any time.',
     te: 'Aa five steps, language switch, neeku kavalsinavi. Eppudaina open cheyyochu.',
   },
+  /** The same card when Tenglish is not available, so there is no switch to mention. */
+  howHomeBodyNoSwitch: {
+    en: 'The five steps and what you need. Open any time.',
+    te: 'Aa five steps, neeku kavalsinavi. Eppudaina open cheyyochu.',
+  },
 
   notFound: { en: "That page doesn't exist. Let's go home.", te: 'Aa page ledu. Home ki veldham.' },
 } satisfies Record<string, Bi>;
