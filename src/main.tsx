@@ -8,18 +8,32 @@ import './screens/screens.css';
 import './screens/welcome.css';
 import { App } from './App';
 import { LanguageProvider, loadInitialLang } from './i18n/LanguageContext';
+import { DEFAULT_NAME, resolveName, type Name } from './name';
 import { ProgressProvider } from './storage/ProgressContext';
-import { getSetting, requestPersistence } from './storage/db';
+import { getSetting, requestPersistence, setSetting } from './storage/db';
+
+/** The name in the link (`?for=`), saved for next time and then removed from the URL; else the saved one. */
+async function loadName(): Promise<Name> {
+  const url = new URL(window.location.href);
+  const fromLink = resolveName(url.searchParams.get('for'));
+  if (fromLink) await setSetting('name', fromLink);
+  if (url.searchParams.has('for')) {
+    url.searchParams.delete('for');
+    window.history.replaceState(window.history.state, '', url); // keeps the hash, which is the route
+  }
+  return fromLink ?? (await getSetting<Name>('name')) ?? DEFAULT_NAME;
+}
 
 async function boot() {
   // Read the saved language before the first paint, so there is no flash of the wrong language.
   const lang = await loadInitialLang();
   const welcomed = (await getSetting<boolean>('welcomed')) === true;
+  const name = await loadName();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <LanguageProvider initial={lang}>
         <ProgressProvider>
-          <App welcomed={welcomed} />
+          <App welcomed={welcomed} name={name} />
         </ProgressProvider>
       </LanguageProvider>
     </StrictMode>,

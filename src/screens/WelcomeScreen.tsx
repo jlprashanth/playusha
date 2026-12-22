@@ -3,8 +3,10 @@ import { STEP_META, STEP_ORDER } from '../lesson/stepMeta';
 import { RichText } from '../i18n/RichText';
 import { useLang } from '../i18n/LanguageContext';
 import type { StringKey } from '../i18n/strings';
+import type { Name } from '../name';
 import { Button } from '../ui/Button';
 import { CodeBlock } from '../ui/CodeBlock';
+import { FitLine } from '../ui/FitLine';
 import { Icon } from '../ui/Icon';
 import { SegmentedButton } from '../ui/SegmentedButton';
 import { Shape } from '../ui/Shape';
@@ -26,14 +28,27 @@ const SAMPLE_TE = 'Locator ante Playwright ki page lo ye element vaadalo cheppe 
  * One scrolling page: a full-bleed greeting, then the loop, the language
  * choice and what she needs. It is information only; nothing here gates her.
  */
-export function WelcomeScreen({ onStart }: { onStart: () => void }) {
+export function WelcomeScreen({ name, onStart }: { name: Name; onStart: () => void }) {
   const { lang, setLang, ui } = useLang();
 
   return (
     <main className="welcome" data-testid="welcome">
       <section className="welcome__greeting" aria-labelledby="welcome-hello">
         <h1 id="welcome-hello" className="welcome__hello">
-          <span>Hi</span> <span className="welcome__name">Prathyusha</span>
+          <span>Hi</span>{' '}
+          <FitLine className={`welcome__name ${name.te ? 'welcome__name--te' : ''}`}>
+            {name.te ? (
+              <>
+                <span className="welcome__name-en">{name.en}</span>
+                {/* Hidden from screen readers: the heading is read once, as "Hi" and the English name. */}
+                <span className="welcome__name-te" lang="te" aria-hidden="true">
+                  {name.te}
+                </span>
+              </>
+            ) : (
+              name.en
+            )}
+          </FitLine>
         </h1>
         <a className="welcome__cue t-label" href="#how-this-works" onClick={scrollToHow} data-testid="welcome-cue">
           <span>{ui('welcomeScroll')}</span>

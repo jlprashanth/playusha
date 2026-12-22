@@ -10,7 +10,7 @@ import type { Bi } from '../content/types';
 export const strings = {
   appName: { en: 'Playusha', te: 'Playusha' },
   tagline: { en: 'Playwright, one small step at a time.', te: 'Playwright, okko chinna step tho.' },
-  hello: { en: 'Hi Prathyusha', te: 'Hi Prathyusha' },
+  hello: { en: 'Hi {n}', te: 'Hi {n}' },
   homeIntro: {
     en: 'Every lesson asks you to guess, try, and explain in your own words. Take it slowly. Coming back to a lesson is part of the plan.',
     te: 'Prathi lesson lo nuvvu guess chesthav, try chesthav, nee maatallo explain chesthav. Nidhanamga chey. Oka lesson ki malli raavadam kuda plan lo bhaagame.',

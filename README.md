@@ -285,6 +285,16 @@ Icons are generated from `public/icon.svg` with `npm run icons`.
 
 `src/screens/WelcomeScreen.tsx`: one scrolling page (greeting, the five steps with the lesson player's icons, language choice with a sample of each, what she needs, Start). It shows in place of home until `welcomed` is set, and is reopened any time from the "How the app works" card on home (`#/welcome`). Deep links to a lesson or Practice are never interrupted. Its styles (`welcome.css`) and the home card's (`screens.css`) live in the main bundle. The e2e config starts every test already welcomed, from `e2e/state/welcomed.json`; `e2e/welcome.spec.ts` overrides that to test the first run.
 
+### Greeting by name
+
+The app greets "Hi Tester". To greet someone by name, share the link with `?for=YourName`:
+
+```
+https://jlprashanth.github.io/playusha/?for=YourName
+```
+
+The name can have letters and single spaces, up to 20 characters. Anything else is removed, and a name that is empty or too long after that is ignored. The app saves the name in the browser and takes `for` out of the URL, so later visits to the plain link still use it. A new `?for=` link replaces it. On iPhone an installed app does not share storage with Safari, so a name saved in Safari does not carry over to the Home Screen app.
+
 ### Design
 
 Material 3 Expressive, implemented as design tokens in `src/theme/tokens.css` (colour roles for light and dark, type scale, expressive shape and motion). Components in `src/ui/` are written against the tokens; `@material/web` is not used. The colour roles were generated once from HCT seeds (teal primary, saffron tertiary, warm neutrals) and hard-coded.
@@ -299,6 +309,7 @@ IndexedDB (`idb`), database `playusha`:
 | `answers` | `lessonId:step` | her predictions and say-it-back text, shown as "last time you wrote" |
 | `resume` | lessonId | which step she was on |
 | `settings` | `lang` | `en` / `te` |
+| `settings` | `name` | who to greet, from the `?for=` link; not set means "Tester" |
 | `settings` | `welcomed` | `true` once she has pressed Start on the welcome screen |
 
 ---

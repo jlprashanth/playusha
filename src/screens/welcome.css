@@ -30,8 +30,51 @@
 .welcome__hello > span {
   display: block;
 }
-.welcome__name {
-  white-space: nowrap;
+
+/* A name with a Telugu form: both spellings share one grid cell and baseline, so
+   nothing moves when they swap. The resting state is the Telugu one; the animation
+   only delays it. The English stays in the accessibility tree (opacity, not display). */
+.welcome__hello > .welcome__name--te {
+  display: grid;
+  align-items: baseline;
+  justify-items: start;
+}
+.welcome__name-en,
+.welcome__name-te {
+  grid-area: 1 / 1;
+}
+.welcome__name-en {
+  opacity: 0;
+  animation: welcome-name-out 700ms ease-in-out 1.5s backwards;
+}
+.welcome__name-te {
+  /* Roboto Flex has no Telugu: iOS and macOS, Windows, then Android and Linux. */
+  font-family: 'Kohinoor Telugu', 'Telugu Sangam MN', 'Nirmala UI', 'Noto Sans Telugu', sans-serif;
+  font-stretch: normal;
+  letter-spacing: normal;
+  line-height: 1.6; /* room for the marks above and below the letters */
+  animation: welcome-name-in 700ms ease-in-out 1.5s backwards;
+}
+@keyframes welcome-name-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -0.15em;
+  }
+}
+@keyframes welcome-name-in {
+  from {
+    opacity: 0;
+    translate: 0 0.15em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome__name-en,
+  .welcome__name-te {
+    animation: none;
+  }
 }
 
 .welcome__cue {

@@ -439,3 +439,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Text that must stay on one line; FitLine.tsx shrinks its font when it is too wide. */
+.fit-line {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+}
