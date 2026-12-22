@@ -17,6 +17,18 @@
     <meta name="format-detection" content="telephone=no" />
   </head>
   <body>
+    <script>
+      // iOS Home Screen apps do not share storage with Safari, so the personal link installs
+      // with a start_url that carries the name. This is in <body> because vite-plugin-pwa adds
+      // the manifest link at the end of <head>; the app (a deferred module) removes `for` later.
+      (function () {
+        var name = (new URLSearchParams(location.search).get('for') || '').trim().toLowerCase();
+        var link = document.querySelector('link[rel="manifest"]');
+        if (link && (name === 'yusha' || name === 'prathyusha')) {
+          link.href = link.href.replace('manifest.webmanifest', 'manifest-yusha.webmanifest');
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

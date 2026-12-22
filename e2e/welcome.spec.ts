@@ -8,7 +8,7 @@ const welcome = (page: import('@playwright/test').Page) => page.getByTestId('wel
 test('first load shows the welcome, Start dismisses it for good, and the home card reopens it', async ({ page }) => {
   await page.goto('./');
   await expect(welcome(page)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Hi Prathyusha', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hi Tester', level: 1 })).toBeVisible();
   await expect(page.getByTestId('module-card')).toHaveCount(0);
 
   await page.getByTestId('welcome-start').click();
@@ -67,7 +67,7 @@ test('a deep link to a lesson is not interrupted; the welcome waits for the next
   await expect(welcome(page)).toBeVisible();
 });
 
-test('the greeting leaves the next section peeking, and "Prathyusha" stays on one line at 320px', async ({ page }, info) => {
+test('the greeting leaves the next section peeking, and the name stays on one line at 320px', async ({ page }, info) => {
   await page.goto('./');
   await expect(welcome(page)).toBeVisible();
   const viewport = page.viewportSize()!;

@@ -4,17 +4,19 @@ import { LanguageToggle } from '../i18n/LanguageToggle';
 import { href } from '../router';
 import { useProgress } from '../storage/ProgressContext';
 import { Card } from '../ui/Card';
+import { FitLine } from '../ui/FitLine';
 import { Icon } from '../ui/Icon';
 import { Shape } from '../ui/Shape';
 import { TopAppBar } from '../ui/TopAppBar';
 import { moduleAccent, moduleShape } from './accents';
 import { moduleAccess, nextUp } from './unlock';
 
-export function HomeScreen() {
+export function HomeScreen({ name }: { name: string }) {
   const { t, ui } = useLang();
   const { progress, ready, resetAll } = useProgress();
   const access = moduleAccess(curriculum, progress);
   const up = ready ? nextUp(curriculum, progress, access) : undefined;
+  const [beforeName, afterName] = ui('hello').split('{n}');
   const started = Object.keys(progress).length > 0;
 
   return (
@@ -30,7 +32,11 @@ export function HomeScreen() {
       />
       <main className="page home">
         <section className="hero">
-          <h1 className="t-display">{ui('hello')}</h1>
+          <h1 className="t-display">
+            {beforeName}
+            <FitLine>{name}</FitLine>
+            {afterName}
+          </h1>
           <p className="t-reading t-muted">{ui('homeIntro')}</p>
         </section>
 

@@ -13,7 +13,7 @@ const next = (page: Page) => page.getByTestId('next');
 
 test('home shows 12 modules; Module 1 is open and the rest are locked', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hi Tester' })).toBeVisible();
   const cards = page.getByTestId('module-card');
   await expect(cards).toHaveCount(12);
   await expect(cards.nth(0)).toHaveAttribute('data-state', 'open');
@@ -134,7 +134,7 @@ test('lesson 1.4 Do: composing flags gets specific near-miss pointers', async ({
 /** Marks every Module 1 lesson as done in IndexedDB, the way finishing them would. */
 async function finishModule1(page: Page, extraIds: string[] = []) {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hi Tester' })).toBeVisible();
   await page.evaluate(
     (ids) =>
       new Promise<void>((resolve, reject) => {
@@ -774,7 +774,7 @@ test('works offline once loaded (service worker), including the lazy lesson and 
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hi Tester' })).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -800,7 +800,7 @@ test('works offline once loaded (service worker), including the lazy lesson and 
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Hi Prathyusha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hi Tester' })).toBeVisible();
   // A lesson: LessonPlayer plus that lesson's own chunk, neither ever fetched online
   await page.goto('./#/l/m01-l05-first-test');
   await expect(page.getByRole('heading', { name: 'Your first test, written by you' })).toBeVisible();

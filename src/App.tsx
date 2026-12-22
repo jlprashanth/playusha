@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { curriculum, findLesson } from './content';
 import { useLang } from './i18n/LanguageContext';
 import { strings } from './i18n/strings';
+import type { Name } from './name';
 import { navigate, useRoute } from './router';
 import { HomeScreen } from './screens/HomeScreen';
 import { ModuleScreen } from './screens/ModuleScreen';
@@ -16,7 +17,7 @@ import { Loading } from './ui/Loading';
 const LessonPlayer = lazy(() => import('./lesson/LessonPlayer').then((m) => ({ default: m.LessonPlayer })));
 const PracticeScreen = lazy(() => import('./screens/PracticeScreen').then((m) => ({ default: m.PracticeScreen })));
 
-export function App({ welcomed: seen }: { welcomed: boolean }) {
+export function App({ welcomed: seen, name }: { welcomed: boolean; name: Name }) {
   const route = useRoute();
   const [welcomed, setWelcomed] = useState(seen);
   const { t } = useLang();
@@ -35,10 +36,10 @@ export function App({ welcomed: seen }: { welcomed: boolean }) {
     window.scrollTo(0, 0);
   };
   if (route.name === 'welcome' || (route.name === 'home' && !welcomed)) {
-    page = <WelcomeScreen onStart={finishWelcome} />;
+    page = <WelcomeScreen name={name} onStart={finishWelcome} />;
     title = `${t(strings.howTitle)} · Playusha`;
   } else if (route.name === 'home') {
-    page = <HomeScreen />;
+    page = <HomeScreen name={name.en} />;
   } else if (route.name === 'practice') {
     // Practice is open from day one and keeps no progress.
     page = <PracticeScreen key={route.id ?? 'list'} id={route.id} />;
