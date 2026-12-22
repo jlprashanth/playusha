@@ -92,7 +92,7 @@ test('lesson 1.1 runs the full 5-step loop with gating', async ({ page }, info) 
 });
 
 test('language toggle switches to Tenglish and persists across reloads', async ({ page }) => {
-  await page.goto('./#/l/m01-l01-why-playwright');
+  await page.goto('./?for=yusha#/l/m01-l01-why-playwright');
   await expect(page.getByText('Step 1 of 5')).toBeVisible();
   await page.getByRole('radio', { name: 'Tenglish' }).click();
   await expect(page.getByText('Step 1 / 5')).toBeVisible();

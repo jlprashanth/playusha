@@ -29,7 +29,7 @@ test('first load shows the welcome, Start dismisses it for good, and the home ca
 });
 
 test('the welcome covers the five steps, no scoring, and what she needs (information, not a gate)', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?for=yusha');
   for (const step of ['Show', 'Predict', 'Do', 'Say it back', 'Real task']) {
     await expect(welcome(page).getByRole('heading', { name: new RegExp(`${step}$`) })).toBeAttached();
   }
@@ -46,7 +46,7 @@ test('the welcome covers the five steps, no scoring, and what she needs (informa
 });
 
 test('picking Tenglish on the welcome re-renders at once, persists, and home is Tenglish', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?for=yusha');
   await expect(welcome(page)).toContainText('Every lesson is the same five steps');
   await page.getByRole('radio', { name: 'Tenglish' }).click();
   await expect(welcome(page)).toContainText('Prathi lesson lo ide five steps');

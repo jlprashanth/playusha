@@ -8,7 +8,7 @@ import './screens/screens.css';
 import './screens/welcome.css';
 import { App } from './App';
 import { LanguageProvider, loadInitialLang } from './i18n/LanguageContext';
-import { DEFAULT_NAME, resolveName, type Name } from './name';
+import { DEFAULT_NAME, hasTenglish, resolveName, type Name } from './name';
 import { ProgressProvider } from './storage/ProgressContext';
 import { getSetting, requestPersistence, setSetting } from './storage/db';
 
@@ -25,13 +25,15 @@ async function loadName(): Promise<Name> {
 }
 
 async function boot() {
-  // Read the saved language before the first paint, so there is no flash of the wrong language.
-  const lang = await loadInitialLang();
-  const welcomed = (await getSetting<boolean>('welcomed')) === true;
+  // Settle the language before the first paint, so there is no flash of the wrong one. The name comes
+  // first: it decides whether Tenglish is available. If not, a saved 'te' is left alone for later.
   const name = await loadName();
+  const tenglish = hasTenglish(name);
+  const lang = tenglish ? await loadInitialLang() : 'en';
+  const welcomed = (await getSetting<boolean>('welcomed')) === true;
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <LanguageProvider initial={lang}>
+      <LanguageProvider initial={lang} tenglish={tenglish}>
         <ProgressProvider>
           <App welcomed={welcomed} name={name} />
         </ProgressProvider>

@@ -26,10 +26,11 @@ const SAMPLE_TE = 'Locator ante Playwright ki page lo ye element vaadalo cheppe 
 /**
  * First-run welcome, and the page the home "How the app works" card reopens.
  * One scrolling page: a full-bleed greeting, then the loop, the language
- * choice and what she needs. It is information only; nothing here gates her.
+ * choice (only when Tenglish is available) and what she needs. It is
+ * information only; nothing here gates her.
  */
 export function WelcomeScreen({ name, onStart }: { name: Name; onStart: () => void }) {
-  const { lang, setLang, ui } = useLang();
+  const { lang, setLang, tenglish, ui } = useLang();
 
   return (
     <main className="welcome" data-testid="welcome">
@@ -84,31 +85,33 @@ export function WelcomeScreen({ name, onStart }: { name: Name; onStart: () => vo
           <p className="welcome__note t-title">{ui('howNotScored')}</p>
         </section>
 
-        <section className="welcome__section" aria-labelledby="lang-title">
-          <h2 id="lang-title" className="t-headline">
-            {ui('welcomeLangTitle')}
-          </h2>
-          <p className="t-reading t-muted">{ui('welcomeLangIntro')}</p>
-          <SegmentedButton<Lang>
-            label={ui('language')}
-            value={lang}
-            onChange={setLang}
-            segments={[
-              { value: 'en', label: 'EN' },
-              { value: 'te', label: 'Tenglish' },
-            ]}
-          />
-          <div className="welcome__samples">
-            <p className={`welcome__sample ${lang === 'en' ? 'is-picked' : ''}`} lang="en">
-              <span className="t-label-medium">EN</span>
-              <span className="t-body">{SAMPLE_EN}</span>
-            </p>
-            <p className={`welcome__sample ${lang === 'te' ? 'is-picked' : ''}`} lang="te-Latn">
-              <span className="t-label-medium">Tenglish</span>
-              <span className="t-body">{SAMPLE_TE}</span>
-            </p>
-          </div>
-        </section>
+        {tenglish && (
+          <section className="welcome__section" aria-labelledby="lang-title">
+            <h2 id="lang-title" className="t-headline">
+              {ui('welcomeLangTitle')}
+            </h2>
+            <p className="t-reading t-muted">{ui('welcomeLangIntro')}</p>
+            <SegmentedButton<Lang>
+              label={ui('language')}
+              value={lang}
+              onChange={setLang}
+              segments={[
+                { value: 'en', label: 'EN' },
+                { value: 'te', label: 'Tenglish' },
+              ]}
+            />
+            <div className="welcome__samples">
+              <p className={`welcome__sample ${lang === 'en' ? 'is-picked' : ''}`} lang="en">
+                <span className="t-label-medium">EN</span>
+                <span className="t-body">{SAMPLE_EN}</span>
+              </p>
+              <p className={`welcome__sample ${lang === 'te' ? 'is-picked' : ''}`} lang="te-Latn">
+                <span className="t-label-medium">Tenglish</span>
+                <span className="t-body">{SAMPLE_TE}</span>
+              </p>
+            </div>
+          </section>
+        )}
 
         <section className="welcome__section" aria-labelledby="need-title">
           <h2 id="need-title" className="t-headline">

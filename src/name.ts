@@ -6,6 +6,9 @@ export interface Name {
 
 export const DEFAULT_NAME: Name = { en: 'Tester' };
 
+/** Whether this person can use the app in Tenglish. Everyone else gets English only, with no switch. */
+export const hasTenglish = (name: Name): boolean => name.te !== undefined;
+
 const MAX_LENGTH = 20;
 
 /** Names with a Telugu form. index.html matches the same keys to pick the web app manifest. */

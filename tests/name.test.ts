@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveName } from '../src/name';
+import { DEFAULT_NAME, hasTenglish, resolveName } from '../src/name';
 
 test('the known names resolve in any case, with their Telugu form', () => {
   const known = { en: 'Prathyusha', te: 'ప్రత్యూష' };
@@ -35,4 +35,11 @@ test('a name of 20 characters is kept, and one of 21 is ignored', () => {
 
 test('nothing usable, or no param at all, resolves to nothing', () => {
   for (const raw of ['!!!', '', '   ', '123', '\u0301', null]) assert.equal(resolveName(raw), undefined, String(raw));
+});
+
+test('Tenglish is only available to a name with a Telugu form', () => {
+  assert.equal(hasTenglish(DEFAULT_NAME), false); // Tester
+  assert.equal(hasTenglish(resolveName('keerthi')!), false);
+  assert.equal(hasTenglish(resolveName('yusha')!), true); // Prathyusha
+  assert.equal(hasTenglish(resolveName('prathyusha')!), true);
 });
